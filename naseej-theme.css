@@ -641,3 +641,72 @@ body.page-home #affiliate-banner-wrapper{
   display:block !important;
   background:var(--cream) !important;
 }
+
+/* ---------- 12) الرئيسية: شيل لوحة الدحيحة + هيدر مضغوط ---------- */
+body.page-home #leaderboard-container{ display:none !important; }
+
+/* هيدر الرئيسية: سطر واحد مضغوط */
+body.page-home header .liquid-glass{
+  padding:6px 8px !important;
+  gap:6px !important;
+}
+body.page-home header .hdr-chip{
+  height:32px !important;
+  padding:0 10px !important;
+  font-size:11.5px !important;
+  border-radius:10px !important;
+}
+body.page-home header .theme-toggle{ width:32px !important; height:32px !important; }
+
+@media (max-width:640px){
+  body.page-home header .hdr-chip .hdr-chip-label{ display:none !important; }
+  body.page-home header .hdr-chip,
+  body.page-home header .hdr-chip--icon-only{
+    width:32px !important; padding:0 !important; height:32px !important;
+  }
+  body.page-home header .theme-toggle{ width:32px !important; height:32px !important; }
+  body.page-home header .w-8{
+    width:26px !important; height:26px !important; border-radius:9px !important;
+  }
+  body.page-home header span.font-black{ font-size:12.5px !important; }
+  body.page-home header #header-mode-badge{
+    font-size:8px !important; padding:1px 5px !important;
+  }
+  body.page-home header .liquid-glass > div:first-child{ gap:6px !important; }
+}
+
+/* هيدر الرئيسية على الموبايل: سطر واحد مش سطرين */
+@media (max-width:640px){
+  body.page-home header > .liquid-glass{
+    flex-wrap:nowrap !important;
+    row-gap:0 !important;
+    gap:6px !important;
+    padding:5px 7px !important;
+  }
+  body.page-home header > .liquid-glass > div:first-child{
+    flex:0 1 auto !important;
+    min-width:0 !important;
+    gap:5px !important;
+  }
+  body.page-home header > .liquid-glass > div:last-child{
+    flex:0 0 auto !important;
+    flex-wrap:nowrap !important;
+    justify-content:flex-end !important;
+    gap:5px !important;
+  }
+  body.page-home header span.font-black{
+    font-size:12px !important;
+    max-width:104px !important;
+    overflow:hidden !important;
+    text-overflow:ellipsis !important;
+    white-space:nowrap !important;
+  }
+  body.page-home header .w-8{ width:24px !important; height:24px !important; }
+  body.page-home header .hdr-chip,
+  body.page-home header .hdr-chip--icon-only,
+  body.page-home header .theme-toggle{
+    width:30px !important; height:30px !important; padding:0 !important; border-radius:9px !important;
+  }
+  body.page-home header .hdr-chip .ic,
+  body.page-home header .theme-toggle .ic{ width:15px !important; height:15px !important; }
+}
