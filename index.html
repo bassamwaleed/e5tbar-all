@@ -141,6 +141,7 @@
     </style>
 <link rel="stylesheet" href="/naseej-theme.css">
     <script src="/theme.js"></script>
+    <script src="/ad-banner.js"></script>
 </head>
 <body class="page-home flex flex-col justify-between p-2.5 sm:p-4 gap-2">
 
@@ -733,7 +734,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getFirestore, collection, doc, setDoc, getDoc, getDocs, deleteDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-        import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
 
         function detectVisitorEnv() {
             const ua = navigator.userAgent || "";
@@ -829,6 +830,17 @@
         let currentAdIdx = 0;
         let adCarouselTimer = null;
         let rulesError = false;
+
+        // أي فشل في الكتابة على Firestore يظهر للمستخدم بدل ما يختفي في السكات
+        window.fsFail = function (e) {
+            console.error("Firestore write failed:", e);
+            const code = (e && (e.code || e.message)) || "unknown";
+            let msg = "تعذر الحفظ في قاعدة البيانات.";
+            if (String(code).indexOf("permission-denied") !== -1) msg = "مفيش صلاحية للحفظ. سجّل دخول الأدمن تاني وجرّب.";
+            else if (String(code).indexOf("unavailable") !== -1 || String(code).indexOf("network") !== -1) msg = "مشكلة في الاتصال. جرّب تاني.";
+            try { alert(msg + "\n(" + code + ")"); } catch (err) {}
+            return false;
+        };
         let adminStreamsStarted = false;
 
         // إدارة حالة قفل وفتح مواد الفرقة الأولى
@@ -859,15 +871,16 @@
         renderMainAdminY1Subjects();
 
         window.toggleMainSubjectStatus = async function(subKey) {
+            if (!db) { alert("قاعدة البيانات لسه بتجهز، استنى ثانية وجرّب."); return; }
             const isOpen = globalSubjectsStatus[subKey] !== false;
-            globalSubjectsStatus[subKey] = !isOpen;
-            localStorage.setItem("basmagia_subjects_status", JSON.stringify(globalSubjectsStatus));
-            renderMainAdminY1Subjects();
-            if (db) {
-                try {
-                    await setDoc(doc(db, 'platform_settings', 'subjects_status'), globalSubjectsStatus, { merge: true });
-                } catch (e) {}
-            }
+            const next = Object.assign({}, globalSubjectsStatus);
+            next[subKey] = !isOpen;
+            try {
+                await setDoc(doc(db, 'platform_settings', 'subjects_status'), next, { merge: true });
+                globalSubjectsStatus = next;
+                localStorage.setItem("basmagia_subjects_status", JSON.stringify(globalSubjectsStatus));
+                renderMainAdminY1Subjects();
+            } catch (e) { window.fsFail(e); }
         };
 
         let isFreeMode = localStorage.getItem("basmagia_free_mode") !== "false";
@@ -989,6 +1002,8 @@
                 const app = initializeApp(firebaseConfig);
                 db = getFirestore(app);
                 auth = getAuth(app);
+                window.__auth = auth;
+                window.__db = db;
 
                 // لو الجلسة بتقول أدمن ومفيش حساب أدمن مسجل دخول فعلاً، نلغيها
                 onAuthStateChanged(auth, (user) => {
@@ -996,6 +1011,10 @@
                     if (savedUser.role === "admin" && !isAdminAccount(user)) {
                         sessionStorage.removeItem("basmagia_user");
                         updateUIForMode();
+                    }
+                    // الطالب بيدخل بجلسة صامتة (مش حساب) عشان يقدر يكتب نتيجته ورأيه
+                    if (!user) {
+                        signInAnonymously(auth).catch((err) => console.warn("anon sign-in:", err && err.code));
                     }
                 });
 
@@ -1289,8 +1308,10 @@
 
         window.clearVisitsLog = async function() {
             if (!db || !confirm("هل أنت متأكد من تصفير وحذف سجل الزيارات بالكامل؟")) return;
-            const snap = await getDocs(collection(db, 'site_visits'));
-            snap.forEach(d => deleteDoc(doc(db, 'site_visits', d.id)));
+            try {
+                const snap = await getDocs(collection(db, 'site_visits'));
+                for (const d of snap.docs) await deleteDoc(doc(db, 'site_visits', d.id));
+            } catch (e) { window.fsFail(e); }
         };
 
         window.setPlatformMode = async function(freeState) {
@@ -1303,7 +1324,7 @@
                         isFreeMode: freeState,
                         updatedAt: new Date().toLocaleString("ar-EG")
                     });
-                } catch (e) {}
+                } catch (e) { window.fsFail(e); }
             }
         };
 
@@ -1317,6 +1338,7 @@
             wrapper.classList.remove("hidden");
             if (currentAdIdx >= affiliateAdsList.length) currentAdIdx = 0;
             showAdSlide(currentAdIdx);
+            window.prefetchAdBanners(affiliateAdsList);
 
             if (adCarouselTimer) clearInterval(adCarouselTimer);
             if (affiliateAdsList.length > 1) {
@@ -1331,7 +1353,7 @@
             if (!affiliateAdsList[idx]) return;
             currentAdIdx = idx;
             const ad = affiliateAdsList[idx];
-            document.getElementById("aff-img").src = ad.imgUrl;
+            window.applyAdBannerImage(document.getElementById("aff-img"), ad.imgUrl);
             document.getElementById("aff-link").href = ad.targetUrl || "#";
             const titleBar = document.getElementById("aff-title-bar");
             const titleTxt = document.getElementById("aff-title");
@@ -1389,13 +1411,13 @@
                 const img = new Image();
                 img.onload = function() {
                     const canvas = document.createElement("canvas");
-                    const maxW = 900;
+                    const maxW = 1600;
                     const scale = img.width > maxW ? maxW / img.width : 1;
                     canvas.width = img.width * scale;
                     canvas.height = img.height * scale;
                     const ctx = canvas.getContext("2d");
                     ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                    uploadedImageDataUrl = canvas.toDataURL("image/jpeg", 0.78);
+                    uploadedImageDataUrl = canvas.toDataURL("image/jpeg", 0.86);
                     document.getElementById("upload-preview-img").src = uploadedImageDataUrl;
                     document.getElementById("upload-preview-box").classList.remove("hidden");
                     document.getElementById("upload-preview-box").classList.add("flex");
@@ -1423,9 +1445,15 @@
             const btn = document.getElementById("save-ad-btn");
             btn.innerText = "جاري الحفظ...";
             const adId = "AD-" + Date.now();
-            await setDoc(doc(db, 'affiliate_banners', adId), {
-                imgUrl: finalImgUrl, targetUrl, title, createdAt: new Date().toLocaleDateString("ar-EG")
-            });
+            try {
+                await setDoc(doc(db, 'affiliate_banners', adId), {
+                    imgUrl: finalImgUrl, targetUrl, title, createdAt: new Date().toLocaleDateString("ar-EG")
+                });
+            } catch (e) {
+                btn.innerText = "+ حفظ الصورة والرابط";
+                window.fsFail(e);
+                return;
+            }
             btn.innerText = "+ حفظ الصورة والرابط";
             document.getElementById("ad-img-url").value = "";
             document.getElementById("ad-target-url").value = "";
@@ -1435,7 +1463,10 @@
 
         window.deleteAffiliateAd = async function(id) {
             if (!db) return;
-            await deleteDoc(doc(db, 'affiliate_banners', id));
+            if (!confirm("تحذف البانر ده؟")) return;
+            try {
+                await deleteDoc(doc(db, 'affiliate_banners', id));
+            } catch (e) { window.fsFail(e); }
         };
 
         function renderAdminAdsList() {
@@ -1784,21 +1815,23 @@
                 document.getElementById("new-code-note").value = "";
                 document.getElementById("custom-code-input").value = "";
             } catch (e) {
-                rulesError = true;
-                renderAdminCodesList();
+                window.fsFail(e);
             }
         };
 
         window.unlockDevice = async function(code) {
             if (!db) return;
-            const codeDocRef = doc(db, 'student_codes', code);
-            await updateDoc(codeDocRef, { lockedDevice: null, studentName: "" });
+            try {
+                await updateDoc(doc(db, 'student_codes', code), { lockedDevice: null, studentName: "" });
+            } catch (e) { window.fsFail(e); }
         };
 
         window.deleteCloudCode = async function(code) {
             if (!db) return;
-            const codeDocRef = doc(db, 'student_codes', code);
-            await deleteDoc(codeDocRef);
+            if (!confirm("تحذف الكود " + code + "؟")) return;
+            try {
+                await deleteDoc(doc(db, 'student_codes', code));
+            } catch (e) { window.fsFail(e); }
         };
 
         const subjectNamesMap = {
@@ -1814,7 +1847,7 @@
             const container = document.getElementById("codes-list");
             if (rulesError) {
                 container.innerHTML = `<div class="bg-rose-500/20 border border-rose-400/40 rounded-xl p-3 text-xs text-rose-200 leading-relaxed">
-                     <b>تنبيه هام:</b> تأكد من ضبط <b>Rules</b> في صفحة Firestore Database على <code>allow read, write: if true;</code> ثم اضغط <b>Publish</b>.
+                     <b>تعذر تحميل الأكواد.</b> سجّل دخول الأدمن تاني وجرّب.
                 </div>`;
                 return;
             }

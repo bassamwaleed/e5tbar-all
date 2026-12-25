@@ -516,6 +516,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyD8H-9qYQwmOxrc0KguLaMXC4TnEzkzVAE",
@@ -528,6 +529,24 @@
 
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
+
+        const auth = getAuth(app);
+        // جلسة صامتة للطالب: الكتابة على Firestore مسموحة للمستخدم المسجل بس
+        window.__authReady = new Promise((resolve) => {
+            const unsub = onAuthStateChanged(auth, (u) => {
+                if (u) { unsub(); resolve(u); return; }
+                signInAnonymously(auth).then((c) => { unsub(); resolve(c.user); }).catch(() => { unsub(); resolve(null); });
+            });
+        });
+        // أي فشل في الحفظ يظهر بدل ما يختفي
+        window.fsFail = window.fsFail || function (e) {
+            console.error("Firestore write failed:", e);
+            const code = (e && (e.code || e.message)) || "unknown";
+            let msg = "تعذر الحفظ في قاعدة البيانات.";
+            if (String(code).indexOf("permission-denied") !== -1) msg = "مفيش صلاحية للحفظ. سجّل دخول الأدمن تاني وجرّب.";
+            try { alert(msg + "\n(" + code + ")"); } catch (err) {}
+        };
+
         const savedUser = JSON.parse(sessionStorage.getItem("basmagia_user") || "{}");
         const fp = btoa(unescape(encodeURIComponent("DEV-" + navigator.userAgent.length + "-" + screen.width + "x" + screen.height))).substring(0, 16);
 

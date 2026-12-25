@@ -65,6 +65,7 @@
     </style>
 <link rel="stylesheet" href="/naseej-theme.css">
     <script src="/theme.js"></script>
+    <script src="/ad-banner.js"></script>
 </head>
 <body class="flex flex-col justify-between p-2 sm:p-4">
 
@@ -433,6 +434,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
 
         const isFreeMode = localStorage.getItem("basmagia_free_mode") !== "false";
         let savedUser = sessionStorage.getItem("basmagia_user");
@@ -676,7 +678,7 @@
             if (db) {
                 try {
                     await setDoc(doc(db, 'platform_settings', 'subjects_status'), subjectsDevStatus, { merge: true });
-                } catch (e) {}
+                } catch (e) { window.fsFail(e); }
             }
         };
 
@@ -727,6 +729,24 @@
             try {
                 const app = initializeApp(firebaseConfig);
                 db = getFirestore(app);
+
+                const auth = getAuth(app);
+                // جلسة صامتة للطالب: الكتابة على Firestore مسموحة للمستخدم المسجل بس
+                window.__authReady = new Promise((resolve) => {
+                    const unsub = onAuthStateChanged(auth, (u) => {
+                        if (u) { unsub(); resolve(u); return; }
+                        signInAnonymously(auth).then((c) => { unsub(); resolve(c.user); }).catch(() => { unsub(); resolve(null); });
+                    });
+                });
+                // أي فشل في الحفظ يظهر بدل ما يختفي
+                window.fsFail = window.fsFail || function (e) {
+                    console.error("Firestore write failed:", e);
+                    const code = (e && (e.code || e.message)) || "unknown";
+                    let msg = "تعذر الحفظ في قاعدة البيانات.";
+                    if (String(code).indexOf("permission-denied") !== -1) msg = "مفيش صلاحية للحفظ. سجّل دخول الأدمن تاني وجرّب.";
+                    try { alert(msg + "\n(" + code + ")"); } catch (err) {}
+                };
+
 
                 // 0. الاستماع لحالة فتح وقفل المواد مباشرة من السحابة
                 onSnapshot(doc(db, 'platform_settings', 'subjects_status'), (docSnap) => {
@@ -831,6 +851,7 @@
             wrapper.classList.remove("hidden");
             if (currentAdIdx >= affiliateAdsList.length) currentAdIdx = 0;
             showY1Slide(currentAdIdx);
+            window.prefetchAdBanners(affiliateAdsList);
             if (adCarouselTimer) clearInterval(adCarouselTimer);
             if (affiliateAdsList.length > 1) {
                 adCarouselTimer = setInterval(() => {
@@ -844,7 +865,7 @@
             if (!affiliateAdsList[idx]) return;
             currentAdIdx = idx;
             const ad = affiliateAdsList[idx];
-            document.getElementById("aff-img").src = ad.imgUrl;
+            window.applyAdBannerImage(document.getElementById("aff-img"), ad.imgUrl);
             document.getElementById("aff-link").href = ad.targetUrl || "#";
             const titleBar = document.getElementById("aff-title-bar");
             const titleTxt = document.getElementById("aff-title");
@@ -868,12 +889,12 @@
                 const img = new Image();
                 img.onload = function() {
                     const canvas = document.createElement("canvas");
-                    const maxW = 900;
+                    const maxW = 1600;
                     const scale = img.width > maxW ? maxW / img.width : 1;
                     canvas.width = img.width * scale;
                     canvas.height = img.height * scale;
                     canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-                    y1UploadedData = canvas.toDataURL("image/jpeg", 0.78);
+                    y1UploadedData = canvas.toDataURL("image/jpeg", 0.86);
                 };
                 img.src = ev.target.result;
             };
@@ -895,9 +916,11 @@
             const targetUrl = document.getElementById("y1-ad-link").value.trim();
             const title = document.getElementById("y1-ad-title").value.trim();
             if (!imgUrl || !targetUrl) return;
-            await setDoc(doc(db, 'affiliate_banners', "AD-" + Date.now()), {
-                imgUrl, targetUrl, title, createdAt: new Date().toLocaleDateString("ar-EG")
-            });
+            try {
+                await setDoc(doc(db, 'affiliate_banners', "AD-" + Date.now()), {
+                    imgUrl, targetUrl, title, createdAt: new Date().toLocaleDateString("ar-EG")
+                });
+            } catch (e) { window.fsFail(e); return; }
             y1UploadedData = "";
             document.getElementById("y1-ad-file").value = "";
             document.getElementById("y1-ad-img").value = "";
@@ -907,7 +930,8 @@
 
         window.deleteY1Banner = async function(id) {
             if (!db) return;
-            await deleteDoc(doc(db, 'affiliate_banners', id));
+            if (!confirm("تحذف البانر ده؟")) return;
+            try { await deleteDoc(doc(db, 'affiliate_banners', id)); } catch (e) { window.fsFail(e); }
         };
 
         function renderY1AdminList() {

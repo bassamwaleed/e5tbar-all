@@ -69,6 +69,7 @@
     </style>
 <link rel="stylesheet" href="/naseej-theme.css">
     <script src="/theme.js"></script>
+    <script src="/ad-banner.js"></script>
 </head>
 <body class="flex flex-col justify-between p-3 sm:p-5">
 
@@ -308,6 +309,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
 
         const savedUser = sessionStorage.getItem("basmagia_user");
         if (!savedUser) {
@@ -364,6 +366,24 @@
         try {
             const app = initializeApp(firebaseConfig);
             db = getFirestore(app);
+
+            const auth = getAuth(app);
+            // جلسة صامتة للطالب: الكتابة على Firestore مسموحة للمستخدم المسجل بس
+            window.__authReady = new Promise((resolve) => {
+                const unsub = onAuthStateChanged(auth, (u) => {
+                    if (u) { unsub(); resolve(u); return; }
+                    signInAnonymously(auth).then((c) => { unsub(); resolve(c.user); }).catch(() => { unsub(); resolve(null); });
+                });
+            });
+            // أي فشل في الحفظ يظهر بدل ما يختفي
+            window.fsFail = window.fsFail || function (e) {
+                console.error("Firestore write failed:", e);
+                const code = (e && (e.code || e.message)) || "unknown";
+                let msg = "تعذر الحفظ في قاعدة البيانات.";
+                if (String(code).indexOf("permission-denied") !== -1) msg = "مفيش صلاحية للحفظ. سجّل دخول الأدمن تاني وجرّب.";
+                try { alert(msg + "\n(" + code + ")"); } catch (err) {}
+            };
+
             onSnapshot(collection(db, 'affiliate_banners'), (snapshot) => {
                 affiliateAdsList = [];
                 snapshot.forEach(d => affiliateAdsList.push({ id: d.id, ...d.data() }));
@@ -382,6 +402,7 @@
             wrapper.classList.remove("hidden");
             if (currentAdIdx >= affiliateAdsList.length) currentAdIdx = 0;
             showAdSlide(currentAdIdx);
+            window.prefetchAdBanners(affiliateAdsList);
 
             if (adCarouselTimer) clearInterval(adCarouselTimer);
             if (affiliateAdsList.length > 1) {
@@ -396,7 +417,7 @@
             if (!affiliateAdsList[idx]) return;
             currentAdIdx = idx;
             const ad = affiliateAdsList[idx];
-            document.getElementById("aff-img").src = ad.imgUrl;
+            window.applyAdBannerImage(document.getElementById("aff-img"), ad.imgUrl);
             document.getElementById("aff-link").href = ad.targetUrl || "#";
             const titleBar = document.getElementById("aff-title-bar");
             if (ad.title) {
@@ -420,13 +441,13 @@
                 const img = new Image();
                 img.onload = function() {
                     const canvas = document.createElement("canvas");
-                    const maxW = 900;
+                    const maxW = 1600;
                     const scale = img.width > maxW ? maxW / img.width : 1;
                     canvas.width = img.width * scale;
                     canvas.height = img.height * scale;
                     const ctx = canvas.getContext("2d");
                     ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                    uploadedImageDataUrl = canvas.toDataURL("image/jpeg", 0.78);
+                    uploadedImageDataUrl = canvas.toDataURL("image/jpeg", 0.86);
                     document.getElementById("upload-preview-img").src = uploadedImageDataUrl;
                     document.getElementById("upload-preview-box").classList.remove("hidden");
                     document.getElementById("upload-preview-box").classList.add("flex");
@@ -453,7 +474,9 @@
 
             const btn = document.getElementById("save-ad-btn");
             btn.innerText = "جاري الحفظ...";
-            await setDoc(doc(db, 'affiliate_banners', "AD-" + Date.now()), { imgUrl: finalImgUrl, targetUrl, title });
+            try {
+                await setDoc(doc(db, 'affiliate_banners', "AD-" + Date.now()), { imgUrl: finalImgUrl, targetUrl, title });
+            } catch (e) { btn.innerText = "+ حفظ الصورة والرابط"; window.fsFail(e); return; }
             btn.innerText = "+ حفظ الصورة والرابط";
             document.getElementById("ad-img-url").value = "";
             document.getElementById("ad-target-url").value = "";
@@ -463,7 +486,8 @@
 
         window.deleteAffiliateAd = async function(id) {
             if (!db) return;
-            await deleteDoc(doc(db, 'affiliate_banners', id));
+            if (!confirm("تحذف البانر ده؟")) return;
+            try { await deleteDoc(doc(db, 'affiliate_banners', id)); } catch (e) { window.fsFail(e); }
         };
 
         function renderAdminAdsList() {
