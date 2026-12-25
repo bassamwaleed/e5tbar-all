@@ -577,3 +577,18 @@ html[data-theme="dark"] #live-broadcast-bar{background:rgba(51,195,172,.16) !imp
 #leaderboard-list > * > div{
   width:100% !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important;
 }
+
+/* ---------- 11) بانر الإعلان: الصورة تبان كاملة مش مقصوصة (موبايل وديسكتوب) ---------- */
+#affiliate-banner-wrapper a#aff-link{
+  height:auto !important;
+  aspect-ratio:900/137;
+  max-height:220px;
+  background:var(--cream) !important;
+}
+#aff-img{
+  width:100% !important;
+  height:100% !important;
+  object-fit:contain !important;
+  object-position:center !important;
+  background:var(--cream) !important;
+}
