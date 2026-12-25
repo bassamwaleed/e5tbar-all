@@ -140,8 +140,9 @@
         .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 <link rel="stylesheet" href="/naseej-theme.css">
+    <script src="/theme.js"></script>
 </head>
-<body class="flex flex-col justify-between p-2.5 sm:p-4 gap-2">
+<body class="page-home flex flex-col justify-between p-2.5 sm:p-4 gap-2">
 
     <!-- الخلفية المضيئة المتحركة -->
     <div class="ambient-canvas">
@@ -204,16 +205,15 @@
 
             <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
                 <!-- زر جروب الملخصات على الواتساب -->
-                <a href="https://chat.whatsapp.com/BY4cJX1PFKS0z4qyN7hR2X?s=cl&p=i&mlu=4&ilr=4&iam=2" target="_blank" onclick="markWhatsAppJoined()"
-                   class="text-[10px] sm:text-xs font-extrabold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-400/35 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl transition flex items-center gap-1 whitespace-nowrap">
+                <a href="https://chat.whatsapp.com/BY4cJX1PFKS0z4qyN7hR2X?s=cl&p=i&mlu=4&ilr=4&iam=2" target="_blank" onclick="markWhatsAppJoined()" class="hdr-chip hdr-chip--icon-only">
                     <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.5 5 4.5V18c3.5 0 5.5.5 7 2 1.5-1.5 3.5-2 7-2V4.5c-3.5 0-5.5.5-7 2z"/><path d="M12 6.5V20"/></svg></span>
-                    <span>جروب الملخصات</span>
+                    <span class="hdr-chip-label">جروب الملخصات</span>
                 </a>
+                <button type="button" data-theme-toggle onclick="toggleTheme()" class="theme-toggle" aria-label="الوضع الليلي"><svg class="ic tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="ic tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg></button>
 
-                  <a href="https://wa.me/201042047767?text=السلام%20عليكم،%20أريد%20الاستفسار%20عن%20منصة%20بوابة%20البصمجية" target="_blank"
-                   class="text-[10px] sm:text-xs font-extrabold bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl shadow-lg shadow-emerald-500/20 transition flex items-center gap-1 whitespace-nowrap">
+                  <a href="https://wa.me/201042047767?text=السلام%20عليكم،%20أريد%20الاستفسار%20عن%20منصة%20بوابة%20البصمجية" target="_blank" class="hdr-chip hdr-chip--solid">
                     <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 15.5a2.5 2.5 0 0 1-2.5 2.5H8l-4 3V6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5z"/></svg></span>
-                    <span id="header-cta-text">تواصل معنا </span>
+                    <span id="header-cta-text" class="hdr-chip-label">تواصل معنا</span>
                 </a>
             </div>
         </div>
@@ -725,7 +725,7 @@
     <footer class="w-full max-w-5xl mx-auto shrink-0 relative z-20">
         <div class="liquid-glass rounded-2xl px-4 py-2 flex items-center justify-between text-xs">
             <span onclick="triggerAdmin()" class="font-bold text-white cursor-pointer select-none hover:text-cyan-300 transition">تصميم وتطوير: لوجه الله  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 13.5h6L11 21l8-10.5h-6z"/></svg></span>
-            <span class="text-slate-400">صلِّ على النبي و ادعيلي <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.3-7-9.3A4.2 4.2 0 0 1 12 8a4.2 4.2 0 0 1 7 2.7c0 5-7 9.3-7 9.3z"/></svg> <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.3-7-9.3A4.2 4.2 0 0 1 12 8a4.2 4.2 0 0 1 7 2.7c0 5-7 9.3-7 9.3z"/></svg></span>
+            <span class="footer-note">صلِّ على النبي وادعيلي <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.3-7-9.3A4.2 4.2 0 0 1 12 8a4.2 4.2 0 0 1 7 2.7c0 5-7 9.3-7 9.3z"/></svg></span>
         </div>
     </footer>
 

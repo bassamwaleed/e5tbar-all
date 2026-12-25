@@ -277,3 +277,303 @@ header h1{max-width:none !important;}
   div:has(> h1.truncate){flex-wrap:wrap !important;row-gap:10px !important;}
   h1.truncate{flex:1 1 100% !important;order:-1;min-width:0 !important;text-align:center !important;padding-bottom:2px !important;}
 }
+
+/* ============================================================
+   v3 — لون تأكيد واحد (تركواز غامق) + تباين أوضح + تنسيق الهيدر وصفحة المواد
+   ============================================================ */
+:root{
+  --accent:#0E6B62;
+  --accent-dark:#0A4E48;
+  --accent-soft:rgba(14,107,98,.09);
+  --accent-line:rgba(14,107,98,.28);
+  --clay:#0E6B62;        /* كل العناصر التفاعلية كانت مبنية على --clay */
+  --clay-dark:#0A4E48;
+  --ink:#2B1E17;
+  --deep:#1F1510;
+  --muted:#7B6759;
+}
+
+/* 1) الأزرار: لون واحد غامق واضح */
+.glow-btn,.free-btn,
+button[class*="bg-gradient"],a[class*="bg-gradient"],
+.bg-emerald-500,.bg-emerald-600,.bg-teal-500{
+  background:var(--accent) !important;
+  color:#FFFDFB !important;
+  border-color:var(--accent) !important;
+}
+.glow-btn:hover,.free-btn:hover,button[class*="bg-gradient"]:hover,a[class*="bg-gradient"]:hover{
+  background:var(--accent-dark) !important;
+}
+
+/* 2) الأيقونات واللينكات */
+.ic,svg.ic{color:var(--accent) !important;stroke:var(--accent) !important;}
+.glow-btn .ic,.free-btn .ic,.glow-btn svg.ic,.free-btn svg.ic,
+button[class*="bg-gradient"] .ic,a[class*="bg-gradient"] .ic,
+button[class*="bg-gradient"] svg.ic,a[class*="bg-gradient"] svg.ic,
+.bg-emerald-500 .ic,.bg-emerald-500 svg.ic{
+  color:#FFFDFB !important;stroke:#FFFDFB !important;
+}
+a:not([class]){color:var(--accent-dark) !important;}
+
+/* 3) التوجلز والمدخلات */
+.setup-box.active{background:var(--accent-soft) !important;border-color:var(--accent) !important;color:var(--accent-dark) !important;}
+.setup-box.active .ic,.setup-box.active svg.ic{color:var(--accent-dark) !important;stroke:var(--accent-dark) !important;}
+.liquid-input:focus{border-color:var(--accent) !important;box-shadow:0 0 0 3px rgba(14,107,98,.12) !important;}
+:focus-visible{outline-color:rgba(14,107,98,.5) !important;}
+
+/* 4) التنبيهات والشرط: نفس لون التأكيد بدل الأصفر/الأخضر الباهت */
+.bg-amber-500\/20,.bg-amber-500\/15,.bg-amber-500\/10,
+.bg-emerald-500\/10,.bg-emerald-500\/15,.bg-emerald-500\/20{background:var(--accent-soft) !important;}
+.text-amber-300,.text-amber-400,.text-emerald-300,.text-emerald-400{color:var(--accent-dark) !important;}
+.border-amber-400\/30,.border-amber-400\/35,.border-amber-400\/40,
+.border-emerald-400\/30,.border-emerald-400\/40,.border-emerald-500\/25,
+.border-emerald-500\/30,.border-emerald-500\/40{border-color:var(--accent-line) !important;}
+
+/* 5) الهيدر: تنسيق وترتيب */
+header > .liquid-glass{padding:10px 14px !important;gap:10px !important;align-items:center !important;}
+header h1{letter-spacing:0 !important;line-height:1.45 !important;}
+header p{letter-spacing:0 !important;}
+header a,header button{border-radius:12px !important;}
+header > .liquid-glass > div:first-child{gap:10px !important;}
+header > .liquid-glass > div:last-child{gap:8px !important;}
+
+/* 6) صفحة المواد: كروت مرتبة ولوحة الدرجات منسقة معاها */
+main.justify-start > .grid{gap:10px !important;}
+main.justify-start > .grid > a{
+  border-radius:14px !important;
+  padding:14px 14px !important;
+  border:1px solid var(--line) !important;
+  background:var(--paper) !important;
+  box-shadow:var(--shadow-sm) !important;
+}
+main.justify-start > .grid > a:hover{border-color:var(--accent-line) !important;}
+main.justify-start > .grid > a h2{font-size:15px !important;line-height:1.5 !important;color:var(--deep) !important;}
+main.justify-start > .grid > a .ic{color:var(--accent) !important;stroke:var(--accent) !important;}
+
+#leaderboard-container{
+  border:1px solid var(--accent-line) !important;
+  padding:10px 12px !important;
+  border-radius:14px !important;
+  background:var(--paper) !important;
+}
+#leaderboard-container > div:first-child{margin-bottom:8px !important;}
+#leaderboard-container span{color:var(--accent-dark) !important;}
+#leaderboard-list{gap:8px !important;}
+#leaderboard-list > *{
+  border-radius:12px !important;
+  border:1px solid var(--accent-line) !important;
+  background:var(--accent-soft) !important;
+  padding:8px 10px !important;
+  min-width:104px !important;
+}
+
+/* لوحة الدرجات: الأسماء بالنص الغامق والنتيجة بلون التأكيد، ومفيش تراكب */
+#leaderboard-list > *{min-width:112px !important;max-width:148px !important;overflow:hidden !important;}
+#leaderboard-list > * *{color:var(--ink) !important;}
+#leaderboard-list > * strong,
+#leaderboard-list > * b,
+#leaderboard-list > * .text-cyan-300,
+#leaderboard-list > * span:last-child{color:var(--accent-dark) !important;}
+#leaderboard-list > * div{white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important;}
+
+
+/* ============================================================
+   v4 — دارك مود حقيقي + تنسيق الهيدر والفوتر + حالات المواد + لوحة الدرجات
+   ============================================================ */
+
+/* ---------- 1) لوحة ألوان الوضع الليلي ---------- */
+html[data-theme="dark"]{
+  --sand:#0D1310;
+  --cream:#141C18;
+  --paper:#1A241F;
+  --ink:#E9E2D8;
+  --deep:#FBF7F1;
+  --muted:#A79A8B;
+  --line:rgba(233,226,216,.11);
+  --line-strong:rgba(233,226,216,.24);
+  --accent:#33C3AC;
+  --accent-dark:#79DDCA;
+  --accent-soft:rgba(51,195,172,.15);
+  --accent-line:rgba(51,195,172,.36);
+  --clay:#33C3AC;
+  --clay-dark:#79DDCA;
+  --ok:#7DD8A8;
+  --bad:#F2937B;
+  --gold:#D9B784;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.35);
+  --shadow:0 8px 24px rgba(0,0,0,.35);
+  --shadow-lg:0 16px 40px rgba(0,0,0,.45);
+}
+html[data-theme="dark"] body{background:var(--sand) !important;color:var(--ink) !important;}
+html[data-theme="dark"] .ambient-canvas{background:linear-gradient(180deg,#111A16 0%,#0D1310 100%) !important;}
+
+/* أسطح */
+html[data-theme="dark"] .liquid-glass,
+html[data-theme="dark"] .liquid-card,
+html[data-theme="dark"] .setup-box,
+html[data-theme="dark"] .option-btn,
+html[data-theme="dark"] #leaderboard-container{background:var(--paper) !important;border-color:var(--line) !important;}
+html[data-theme="dark"] .liquid-card:hover{border-color:var(--line-strong) !important;}
+html[data-theme="dark"] .liquid-input{background:var(--cream) !important;color:var(--ink) !important;border-color:var(--line) !important;}
+html[data-theme="dark"] .liquid-input:focus{background:#1F2A24 !important;border-color:var(--accent) !important;}
+html[data-theme="dark"] .setup-box.active{background:var(--accent-soft) !important;border-color:var(--accent) !important;color:var(--accent-dark) !important;}
+html[data-theme="dark"] .option-btn.correct{background:rgba(125,216,168,.14) !important;border-color:rgba(125,216,168,.5) !important;color:#C6F2DA !important;}
+html[data-theme="dark"] .option-btn.wrong{background:rgba(242,147,123,.14) !important;border-color:rgba(242,147,123,.5) !important;color:#FFD6C9 !important;}
+
+/* أزرار بلون التأكيد: النص غامق في الوضع الليلي لأن اللون بقى فاتح */
+html[data-theme="dark"] .glow-btn,
+html[data-theme="dark"] .free-btn,
+html[data-theme="dark"] button[class*="bg-gradient"],
+html[data-theme="dark"] a[class*="bg-gradient"],
+html[data-theme="dark"] .bg-emerald-500,
+html[data-theme="dark"] .bg-emerald-600,
+html[data-theme="dark"] .bg-teal-500{background:var(--accent) !important;color:#06231F !important;border-color:var(--accent) !important;}
+html[data-theme="dark"] .glow-btn .ic,html[data-theme="dark"] .free-btn .ic,
+html[data-theme="dark"] .glow-btn svg.ic,html[data-theme="dark"] .free-btn svg.ic,
+html[data-theme="dark"] button[class*="bg-gradient"] .ic,html[data-theme="dark"] a[class*="bg-gradient"] .ic,
+html[data-theme="dark"] button[class*="bg-gradient"] svg.ic,html[data-theme="dark"] a[class*="bg-gradient"] svg.ic{color:#06231F !important;stroke:#06231F !important;}
+
+/* نصوص رمادية كانت مظبوطة على الخلفية البيج */
+html[data-theme="dark"] .text-slate-300{color:#D2C8BA !important;}
+html[data-theme="dark"] .text-slate-400{color:#B3A696 !important;}
+html[data-theme="dark"] .text-slate-500{color:#9E9184 !important;}
+html[data-theme="dark"] .text-amber-200{color:var(--accent-dark) !important;}
+html[data-theme="dark"] .bg-white\/5{background:rgba(233,226,216,.05) !important;}
+html[data-theme="dark"] .bg-white\/10,html[data-theme="dark"] .bg-white\/15{background:rgba(233,226,216,.09) !important;}
+html[data-theme="dark"] .bg-slate-900\/70{background:var(--cream) !important;}
+html[data-theme="dark"] #bookmark-btn{background:var(--cream) !important;border-color:var(--line) !important;}
+html[data-theme="dark"] .bg-black\/70{background:rgba(0,0,0,.6) !important;}
+
+/* ---------- 2) زر تبديل الوضع ---------- */
+.theme-toggle{
+  width:34px;height:34px;flex:none;display:inline-flex;align-items:center;justify-content:center;
+  padding:0;border-radius:10px;cursor:pointer;
+  border:1px solid var(--line-strong) !important;
+  background:var(--paper) !important;
+  color:var(--accent-dark) !important;
+}
+.theme-toggle:hover{background:var(--accent-soft) !important;border-color:var(--accent-line) !important;}
+.theme-toggle .ic{margin:0 !important;width:17px;height:17px;color:currentColor !important;stroke:currentColor !important;}
+.theme-toggle .tt-sun{display:none !important;}
+html[data-theme="dark"] .theme-toggle .tt-sun{display:inline-block !important;}
+html[data-theme="dark"] .theme-toggle .tt-moon{display:none !important;}
+
+/* ---------- 3) أزرار الهيدر: شكل واحد منسق ---------- */
+header .hdr-chip{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  height:34px;padding:0 12px;border-radius:10px;
+  font-weight:800;font-size:12.5px;line-height:1;white-space:nowrap;text-decoration:none;
+  border:1px solid var(--accent-line) !important;
+  background:var(--accent-soft) !important;
+  color:var(--accent-dark) !important;
+}
+header .hdr-chip:hover{background:var(--accent-soft) !important;border-color:var(--accent) !important;}
+header .hdr-chip .ic{margin:0 !important;width:16px;height:16px;color:currentColor !important;stroke:currentColor !important;}
+header .hdr-chip--solid{
+  background:var(--accent) !important;border-color:var(--accent) !important;color:#FFFDFB !important;
+}
+header .hdr-chip--solid:hover{background:var(--accent-dark) !important;border-color:var(--accent-dark) !important;}
+html[data-theme="dark"] header .hdr-chip--solid{color:#06231F !important;}
+html[data-theme="dark"] header .hdr-chip--solid .ic{color:#06231F !important;stroke:#06231F !important;}
+@media (max-width:640px){
+  header .hdr-chip{height:32px;padding:0 10px;font-size:11.5px;gap:5px;}
+  header .hdr-chip .ic{width:15px;height:15px;}
+  header .hdr-chip--icon-only .hdr-chip-label{display:none;}
+  header .hdr-chip--icon-only{padding:0;width:32px;}
+}
+
+/* ---------- 4) الفوتر: سطر واحد مرتب ---------- */
+footer .footer-note{
+  display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+  color:var(--muted) !important;font-weight:700;
+}
+footer .footer-note .ic{margin:0 !important;width:14px;height:14px;}
+footer > div{gap:8px 12px;flex-wrap:wrap;justify-content:space-between;}
+@media (max-width:640px){
+  footer > div{justify-content:center;text-align:center;padding:6px 10px !important;}
+  footer .footer-note{font-size:10.5px;}
+  footer span[onclick],footer a{font-size:10.5px;}
+}
+
+/* ---------- 5) لوحة الدرجات: العنوان والأيقونة في سطر واحد ---------- */
+#leaderboard-container > div:first-child{
+  display:flex !important;align-items:center !important;justify-content:space-between !important;
+  flex-wrap:nowrap !important;gap:8px !important;min-height:22px;
+}
+#leaderboard-container > div:first-child > span:first-child{
+  display:inline-flex !important;align-items:center !important;gap:5px !important;
+  white-space:nowrap !important;min-width:0;
+}
+#leaderboard-container > div:first-child > span:first-child > span:first-child{display:inline-flex;align-items:center;flex:none;}
+#leaderboard-container > div:first-child > span:first-child .ic{margin:0 !important;}
+#leaderboard-container > div:first-child > span:last-child{white-space:nowrap;flex:none;}
+/* لوحة الدرجات في الرئيسية فقط */
+body:not(.page-home) #leaderboard-container{display:none !important;}
+
+/* ---------- 6) كروت المواد: فرق واضح بين المتاح وقيد التطوير ---------- */
+.subject-card{position:relative;}
+.subject-card .subj-ico{transition:none !important;}
+.subject-card.is-available{border-color:var(--accent-line) !important;}
+.subject-card.is-available .subj-ico{background:var(--accent-soft) !important;border-color:var(--accent-line) !important;}
+.subject-card.is-dev{
+  background:var(--cream) !important;
+  border:1px dashed var(--line-strong) !important;
+  box-shadow:none !important;
+  cursor:not-allowed !important;
+}
+.subject-card.is-dev h2{color:var(--muted) !important;}
+.subject-card.is-dev .subj-ico{background:transparent !important;border-color:var(--line) !important;opacity:.7;}
+.subject-card.is-dev .subj-ico .ic{color:var(--muted) !important;stroke:var(--muted) !important;}
+.subject-card.is-dev .subj-meta{opacity:.55;}
+.subject-card.is-locked{border-color:rgba(160,58,36,.28) !important;background:var(--cream) !important;}
+.subject-card.is-locked .subj-ico{background:rgba(160,58,36,.08) !important;border-color:rgba(160,58,36,.26) !important;}
+.subject-card .badge-available{background:var(--accent-soft) !important;color:var(--accent-dark) !important;border:1px solid var(--accent-line) !important;}
+.subject-card .badge-dev{background:transparent !important;color:var(--muted) !important;border:1px dashed var(--line-strong) !important;}
+.subject-card .badge-locked{background:rgba(160,58,36,.10) !important;color:var(--bad) !important;border:1px solid rgba(160,58,36,.30) !important;}
+.subject-card .cta-available{color:var(--accent-dark) !important;}
+.subject-card .cta-dev{color:var(--muted) !important;}
+.subject-card .cta-locked{color:var(--bad) !important;}
+
+/* ---------- 7) توحيد ألوان التركواز/البنفسجي القديمة على لون التأكيد ---------- */
+.text-cyan-200,.text-cyan-300,.text-cyan-400,.text-cyan-100,.text-cyan-50,
+.text-blue-300,.text-indigo-300,.text-purple-300,.text-violet-300,.text-sky-300,.text-teal-300,.text-fuchsia-300{color:var(--accent-dark) !important;}
+.bg-cyan-500\/10,.bg-cyan-500\/15,.bg-cyan-500\/20,.bg-cyan-500\/25,.bg-cyan-400\/10,
+.bg-sky-500\/15,.bg-sky-400\/10,.bg-teal-500\/15,.bg-teal-400\/10,
+.bg-blue-500\/10,.bg-blue-500\/15,.bg-indigo-500\/15,
+.bg-purple-500\/10,.bg-purple-500\/15,.bg-violet-500\/10,.bg-violet-500\/15{background:var(--accent-soft) !important;}
+.border-cyan-400\/30,.border-cyan-400\/35,.border-cyan-400\/40,.border-cyan-400\/50,.border-cyan-400\/75,
+.border-cyan-500\/25,.border-sky-400\/30,.border-teal-400\/30,
+.border-purple-400\/30,.border-purple-400\/40,.border-violet-400\/30,.border-indigo-400\/30,
+.border-blue-400\/30,.border-blue-400\/40{border-color:var(--accent-line) !important;}
+
+/* ---------- 8) الرئيسية: أزرار الهيدر بالاسم كامل ---------- */
+body.page-home header .hdr-chip--icon-only .hdr-chip-label{display:inline !important;}
+body.page-home header .hdr-chip--icon-only{width:auto !important;padding:0 12px !important;}
+@media (max-width:640px){
+  body.page-home header .hdr-chip--icon-only{padding:0 10px !important;}
+  body.page-home header .hdr-chip{font-size:11.5px;}
+}
+
+/* حدود رمادية افتراضية → لون الحدود الموحد */
+.border-white\/12{border-color:var(--line) !important;}
+
+/* ---------- 9) شريط الإشعارات العاجل: تباين واضح في الوضعين ---------- */
+#live-broadcast-bar{
+  background:var(--accent-soft) !important;
+  border:1px solid var(--accent-line) !important;
+  color:var(--accent-dark) !important;
+  box-shadow:none !important;
+}
+#live-broadcast-bar *{color:var(--accent-dark) !important;}
+#live-broadcast-bar button{background:transparent !important;border:1px solid var(--accent-line) !important;}
+html[data-theme="dark"] #live-broadcast-bar{background:rgba(51,195,172,.16) !important;}
+
+/* ---------- 10) كروت لوحة الدرجات: ترتيب ثابت ---------- */
+#leaderboard-list > *{
+  display:flex !important;flex-direction:column !important;gap:2px !important;
+  min-width:120px !important;max-width:170px !important;
+  text-align:center !important;
+}
+#leaderboard-list > * > div{
+  width:100% !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important;
+}
