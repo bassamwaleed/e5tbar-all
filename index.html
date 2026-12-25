@@ -139,6 +139,7 @@
         .scrollbar-hide::-webkit-scrollbar { display: none; }
         .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
+<link rel="stylesheet" href="/naseej-theme.css">
 </head>
 <body class="flex flex-col justify-between p-2.5 sm:p-4 gap-2">
 
@@ -150,13 +151,13 @@
     </div>
     <div class="bg-grid-mesh"></div>
 
-    <!-- 📢 شريط الإشعارات العاجل المتحرك من لوحة الإدمن (Live Broadcast Bar) -->
+    <!--  شريط الإشعارات العاجل المتحرك من لوحة الإدمن (Live Broadcast Bar) -->
     <div id="live-broadcast-bar" class="hidden w-full max-w-5xl mx-auto mb-1.5 rounded-2xl bg-gradient-to-r from-rose-500/90 via-purple-600/90 to-cyan-500/90 border border-white/25 text-white text-[11px] sm:text-xs font-black py-1.5 px-3.5 text-center z-30 relative shadow-lg shrink-0 flex items-center justify-between gap-2">
         <span class="flex items-center gap-1.5 truncate mx-auto">
             <span class="inline-block w-2 h-2 rounded-full bg-amber-300 animate-ping shrink-0"></span>
             <span id="live-broadcast-text" class="truncate"></span>
         </span>
-        <button onclick="document.getElementById('live-broadcast-bar').classList.add('hidden')" class="text-white/80 hover:text-white text-[10px] font-black px-1.5 rounded bg-black/20 shrink-0">✕</button>
+        <button onclick="document.getElementById('live-broadcast-bar').classList.add('hidden')" class="text-white/80 hover:text-white text-[10px] font-black px-1.5 rounded bg-black/20 shrink-0"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
 
     <!-- شاشة التحميل الممتعة -->
@@ -165,7 +166,7 @@
             <div class="absolute inset-0 border-t-4 border-cyan-400 rounded-full animate-spin shadow-[0_0_20px_#22d3ee]"></div>
             <div class="absolute inset-3 border-r-4 border-purple-500 rounded-full spin-reverse shadow-[0_0_20px_#a855f7]"></div>
             <div class="absolute inset-6 border-b-4 border-blue-500 rounded-full spin-slow shadow-[0_0_20px_#3b82f6]"></div>
-            <div class="text-4xl animate-pulse">⚡</div>
+            <div class="text-4xl animate-pulse"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 13.5h6L11 21l8-10.5h-6z"/></svg></div>
         </div>
         
         <h2 id="loading-title" class="text-2xl sm:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500 mb-4 text-center">
@@ -174,7 +175,7 @@
         
         <div class="liquid-glass rounded-2xl px-6 py-4 max-w-sm w-full mx-4 text-center min-h-[82px] flex items-center justify-center">
             <p id="loading-tip" class="text-sm sm:text-base text-cyan-100 font-bold leading-relaxed fade-transition opacity-100">
-                جاري فتح بنوك الأسئلة... 🚀
+                جاري فتح بنوك الأسئلة... <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </p>
         </div>
 
@@ -190,12 +191,12 @@
         <div class="liquid-glass rounded-2xl px-3 py-2 sm:px-5 sm:py-2.5 flex items-center justify-between gap-1.5 sm:gap-3">
             <div class="flex items-center gap-2 sm:gap-3 min-w-0">
                 <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-cyan-400 via-blue-500 to-purple-600 flex items-center justify-center text-sm sm:text-lg shadow-lg shadow-cyan-500/30 border border-white/25 shrink-0">
-                    ⚡
+                    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 13.5h6L11 21l8-10.5h-6z"/></svg>
                 </div>
                 <div class="min-w-0">
                     <div class="flex items-center gap-1.5 flex-wrap">
                         <span class="font-black text-xs sm:text-lg text-white tracking-tight whitespace-nowrap">بوابة البصمجية</span>
-                        <span id="header-mode-badge" class="text-[9px] sm:text-[11px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-2 py-0.5 rounded-full whitespace-nowrap">مجاني 🔓</span>
+                        <span id="header-mode-badge" class="text-[9px] sm:text-[11px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-2 py-0.5 rounded-full whitespace-nowrap">مجاني <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 7.5-1.9"/></svg></span>
                     </div>
                     <p class="text-[10px] sm:text-xs text-slate-400 hidden md:block">المنصة التفاعلية الذكية لبنوك الأسئلة والملخصات</p>
                 </div>
@@ -205,13 +206,13 @@
                 <!-- زر جروب الملخصات على الواتساب -->
                 <a href="https://chat.whatsapp.com/BY4cJX1PFKS0z4qyN7hR2X?s=cl&p=i&mlu=4&ilr=4&iam=2" target="_blank" onclick="markWhatsAppJoined()"
                    class="text-[10px] sm:text-xs font-extrabold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-400/35 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl transition flex items-center gap-1 whitespace-nowrap">
-                    <span>📚</span>
+                    <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.5 5 4.5V18c3.5 0 5.5.5 7 2 1.5-1.5 3.5-2 7-2V4.5c-3.5 0-5.5.5-7 2z"/><path d="M12 6.5V20"/></svg></span>
                     <span>جروب الملخصات</span>
                 </a>
 
                   <a href="https://wa.me/201042047767?text=السلام%20عليكم،%20أريد%20الاستفسار%20عن%20منصة%20بوابة%20البصمجية" target="_blank"
                    class="text-[10px] sm:text-xs font-extrabold bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl shadow-lg shadow-emerald-500/20 transition flex items-center gap-1 whitespace-nowrap">
-                    <span>💬</span>
+                    <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 15.5a2.5 2.5 0 0 1-2.5 2.5H8l-4 3V6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5z"/></svg></span>
                     <span id="header-cta-text">تواصل معنا </span>
                 </a>
             </div>
@@ -248,28 +249,28 @@
                     <div>
                         <label class="block text-[11px] sm:text-xs font-bold text-slate-200 mb-1">اختر الفرقة الدراسية</label>
                         <select id="student-year" required class="liquid-input w-full rounded-xl px-3.5 py-2 text-xs sm:text-sm font-bold text-white outline-none cursor-pointer">
-                            <option value="year1/index.html" selected class="bg-slate-900">🎓 الفرقة الأولى</option>
-                            <option value="year2/index.html" class="bg-slate-900">🎓 الفرقة الثانية</option>
-                            <option value="year3/index.html" class="bg-slate-900">🎓 الفرقة الثالثة</option>
-                            <option value="year4/index.html" class="bg-slate-900">🎓 الفرقة الرابعة</option>
+                            <option value="year1/index.html" selected class="bg-slate-900"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5L12 5l9 4.5-9 4.5z"/><path d="M7 11.5V16c0 1.5 2.2 2.5 5 2.5s5-1 5-2.5v-4.5"/></svg> الفرقة الأولى</option>
+                            <option value="year2/index.html" class="bg-slate-900"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5L12 5l9 4.5-9 4.5z"/><path d="M7 11.5V16c0 1.5 2.2 2.5 5 2.5s5-1 5-2.5v-4.5"/></svg> الفرقة الثانية</option>
+                            <option value="year3/index.html" class="bg-slate-900"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5L12 5l9 4.5-9 4.5z"/><path d="M7 11.5V16c0 1.5 2.2 2.5 5 2.5s5-1 5-2.5v-4.5"/></svg> الفرقة الثالثة</option>
+                            <option value="year4/index.html" class="bg-slate-900"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5L12 5l9 4.5-9 4.5z"/><path d="M7 11.5V16c0 1.5 2.2 2.5 5 2.5s5-1 5-2.5v-4.5"/></svg> الفرقة الرابعة</option>
                         </select>
                     </div>
 
                     <!-- حقل الكود (يختفي تلقائياً في الوضع المجاني ويظهر في الوضع المدفوع) -->
                     <div id="code-field-wrapper" class="hidden">
-                        <label class="block text-[11px] sm:text-xs font-bold text-amber-300 mb-1">🔑 كود التفعيل</label>
+                        <label class="block text-[11px] sm:text-xs font-bold text-amber-300 mb-1"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3.5"/><path d="M10.5 10.5L20 20M17 17l2-2M14.5 14.5l2-2"/></svg> كود التفعيل</label>
                         <input type="password" id="activation-code" placeholder="أدخل الكود..." 
                             class="liquid-input w-full rounded-xl px-3.5 py-2 text-white font-mono text-center text-xs sm:text-sm outline-none uppercase tracking-wider">
                     </div>
                 </div>
 
                 <button type="submit" id="login-btn" class="free-btn w-full text-slate-950 font-black py-2.5 rounded-xl text-xs sm:text-sm mt-1 flex items-center justify-center gap-2">
-                    <span id="login-btn-text">🚀 دخول مجاني لاختيار الامتحان فوراً</span>
+                    <span id="login-btn-text"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> دخول مجاني لاختيار الامتحان فوراً</span>
                 </button>
 
-                <!-- 🔒 زر التجربة المجانية (بدون كشف عدد الأسئلة أو عدد المحاولات مسبقاً للطالب!) -->
+                <!--  زر التجربة المجانية (بدون كشف عدد الأسئلة أو عدد المحاولات مسبقاً للطالب!) -->
                 <button type="button" id="free-trial-10-btn" onclick="startFreeTrial10Questions()" class="hidden w-full py-2 rounded-xl font-black text-xs bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-400/40 transition items-center justify-center gap-1.5">
-                    <span>🎁</span>
+                    <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8.5" width="17" height="12" rx="2"/><path d="M3.5 12.5h17M12 8.5v12"/><path d="M12 8.5S10.5 4 8 4a2 2 0 0 0 0 4.5zM12 8.5S13.5 4 16 4a2 2 0 0 1 0 4.5z"/></svg></span>
                     <span id="free-trial-btn-label">ليس لديك كود؟ اضغط هنا لتجربة المنصة مجاناً</span>
                 </button>
             </form>
@@ -277,25 +278,25 @@
             <!-- شريط المميزات المدمج أسفل الفورم -->
             <div class="mt-3 pt-2.5 border-t border-white/10 grid grid-cols-3 gap-2 text-center">
                 <div class="bg-white/[0.04] border border-white/10 rounded-xl py-1.5 px-1">
-                    <div class="text-xs">⚡</div>
+                    <div class="text-xs"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 13.5h6L11 21l8-10.5h-6z"/></svg></div>
                     <div class="text-[10px] font-extrabold text-slate-200">تصحيح فوري</div>
                 </div>
                 <div class="bg-white/[0.04] border border-white/10 rounded-xl py-1.5 px-1">
-                    <div class="text-xs">⭐</div>
+                    <div class="text-xs"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></div>
                     <div class="text-[10px] font-extrabold text-slate-200">حفظ الصعب</div>
                 </div>
                 <div class="bg-white/[0.04] border border-white/10 rounded-xl py-1.5 px-1">
-                    <div class="text-xs">🔥</div>
+                    <div class="text-xs"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s5 4.5 5 9a5 5 0 0 1-10 0c0-1.6.7-2.8 1.5-3.8C9.5 9.5 12 7.5 12 3z"/></svg></div>
                     <div class="text-[10px] font-extrabold text-slate-200">لوحة الدحيحة</div>
                 </div>
             </div>
         </div>
 
-        <!-- 🔥 لوحة دحيحة الدفعة اليوم (Leaderboard - مُصغرة ومتجاوبة بدقة على الموبايل واللابتوب) -->
+        <!--  لوحة دحيحة الدفعة اليوم (Leaderboard - مُصغرة ومتجاوبة بدقة على الموبايل واللابتوب) -->
         <div id="leaderboard-container" class="hidden w-full max-w-md liquid-card rounded-2xl p-2 sm:p-2.5 border border-amber-400/30 shrink-0">
             <div class="flex items-center justify-between mb-1 px-1">
                 <span class="text-[10px] sm:text-xs font-black text-amber-300 flex items-center gap-1">
-                    <span>🔥</span>
+                    <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s5 4.5 5 9a5 5 0 0 1-10 0c0-1.6.7-2.8 1.5-3.8C9.5 9.5 12 7.5 12 3z"/></svg></span>
                     <span>لوحة دحيحة الدفعة اليوم</span>
                 </span>
                 <span class="text-[9px] text-slate-400 font-bold">أعلى الدرجات</span>
@@ -306,7 +307,7 @@
         <!-- بانر إعلانات الأفلييت المبسط (مخفي تماماً إذا لم تضف إعلانات) -->
         <div id="affiliate-banner-wrapper" class="hidden w-full max-w-md relative z-20 shrink-0">
             <div class="liquid-card rounded-2xl p-1 border border-cyan-400/25 relative overflow-hidden group">
-                <span class="absolute top-2 left-2 z-10 bg-black/65 backdrop-blur-md text-[8px] font-extrabold text-cyan-300 px-2 py-0.5 rounded-full border border-white/10">ترشيح مميز ✨</span>
+                <span class="absolute top-2 left-2 z-10 bg-black/65 backdrop-blur-md text-[8px] font-extrabold text-cyan-300 px-2 py-0.5 rounded-full border border-white/10">ترشيح مميز <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l1.6 4.4L18 10l-4.4 1.6L12 16l-1.6-4.4L6 10l4.4-1.6z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/></svg></span>
                 <a id="aff-link" href="#" target="_blank" rel="noopener noreferrer" class="block relative rounded-xl overflow-hidden h-12 sm:h-14 bg-slate-900/60">
                     <img id="aff-img" src="" alt="إعلان" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-[1.02]">
                     <div id="aff-title-bar" class="hidden absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-3 py-1 text-right">
@@ -320,7 +321,7 @@
         <!-- 2. شريط المميزات الثلاثي المدمج -->
         <div class="w-full max-w-md sm:max-w-3xl grid grid-cols-3 gap-2 shrink-0">
             <div class="liquid-card rounded-2xl p-2 sm:p-2.5 flex flex-col sm:flex-row items-center gap-1 sm:gap-2 text-center sm:text-right">
-                <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-xs sm:text-sm shrink-0">🎯</div>
+                <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-xs sm:text-sm shrink-0"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5L12 4l9 5.5"/><rect x="3.5" y="9.5" width="17" height="9.5" rx="1.5"/><path d="M7 13v3M12 13v3M17 13v3"/></svg></div>
                 <div>
                     <h3 class="text-[10px] sm:text-xs font-black text-white">بنوك شاملة</h3>
                     <p class="text-[9px] text-slate-400 hidden sm:block">اختيارات وصح وخطأ</p>
@@ -328,7 +329,7 @@
             </div>
 
             <div class="liquid-card rounded-2xl p-2 sm:p-2.5 flex flex-col sm:flex-row items-center gap-1 sm:gap-2 text-center sm:text-right">
-                <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-purple-500/15 border border-purple-400/30 flex items-center justify-center text-xs sm:text-sm shrink-0">⏱️</div>
+                <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-purple-500/15 border border-purple-400/30 flex items-center justify-center text-xs sm:text-sm shrink-0">⏱</div>
                 <div>
                     <h3 class="text-[10px] sm:text-xs font-black text-white">محاكاة ذكية</h3>
                     <p class="text-[9px] text-slate-400 hidden sm:block">مؤقت وتحديد النطاق</p>
@@ -336,7 +337,7 @@
             </div>
 
             <div class="liquid-card rounded-2xl p-2 sm:p-2.5 flex flex-col sm:flex-row items-center gap-1 sm:gap-2 text-center sm:text-right">
-                <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-xs sm:text-sm shrink-0">📚</div>
+                <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-xs sm:text-sm shrink-0"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.5 5 4.5V18c3.5 0 5.5.5 7 2 1.5-1.5 3.5-2 7-2V4.5c-3.5 0-5.5.5-7 2z"/><path d="M12 6.5V20"/></svg></div>
                 <div>
                     <h3 class="text-[10px] sm:text-xs font-black text-white">ملخصات ومراجعات</h3>
                     <p class="text-[9px] text-slate-400 hidden sm:block">عبر جروب الواتساب</p>
@@ -350,29 +351,29 @@
     <div id="whatsapp-invite-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-center justify-center p-4">
         <div class="liquid-glass rounded-3xl p-5 sm:p-6 w-full max-w-md text-right border border-emerald-400/45 relative overflow-hidden">
             <div class="absolute -top-16 -right-16 w-36 h-36 bg-emerald-500/20 rounded-full blur-2xl pointer-events-none"></div>
-            <button onclick="closeWhatsAppModal()" class="absolute top-4 left-4 bg-white/10 hover:bg-rose-500/30 text-white w-8 h-8 rounded-full text-xs font-black">✕</button>
+            <button onclick="closeWhatsAppModal()" class="absolute top-4 left-4 bg-white/10 hover:bg-rose-500/30 text-white w-8 h-8 rounded-full text-xs font-black"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 
             <div class="text-center mb-4">
                 <div class="w-16 h-16 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-3xl mx-auto mb-2.5 shadow-lg shadow-emerald-500/20 animate-bounce">
-                    📲
+                    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 5.5h3"/><circle cx="12" cy="18" r="1"/></svg>
                 </div>
-                <span class="text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-2.5 py-0.5 rounded-full">اهلاً بعودتك يا بطل 🌟</span>
+                <span class="text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-2.5 py-0.5 rounded-full">اهلاً بعودتك يا بطل <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></span>
                 <h3 class="text-lg sm:text-xl font-black text-white mt-2">انضم لجروب ملخصات ومراجعات الدفعة!</h3>
                 <p class="text-xs text-slate-300 mt-1">عشان متفوتكش أي مراجعة أو أسئلة جديدة قبل الامتحان</p>
             </div>
 
             <div class="bg-slate-900/90 border border-white/10 rounded-2xl p-3.5 space-y-2 text-xs text-slate-200 mb-4">
-                <div class="font-black text-emerald-300 mb-1">🔥 إيه اللي هينزل على جروب الواتساب؟</div>
+                <div class="font-black text-emerald-300 mb-1"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s5 4.5 5 9a5 5 0 0 1-10 0c0-1.6.7-2.8 1.5-3.8C9.5 9.5 12 7.5 12 3z"/></svg> إيه اللي هينزل على جروب الواتساب؟</div>
                 <div class="flex items-start gap-2">
-                    <span class="text-emerald-400 font-black">📌</span>
+                    <span class="text-emerald-400 font-black"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6-5.5 6-10a6 6 0 1 0-12 0c0 4.5 6 10 6 10z"/><circle cx="12" cy="11" r="2.2"/></svg></span>
                     <span><b>ملخصات مركزة وشاملة لباقي المواد</b> بصيغة PDF جاهزة للطباعة والمذاكرة السريعة.</span>
                 </div>
                 <div class="flex items-start gap-2">
-                    <span class="text-emerald-400 font-black">📌</span>
+                    <span class="text-emerald-400 font-black"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6-5.5 6-10a6 6 0 1 0-12 0c0 4.5 6 10 6 10z"/><circle cx="12" cy="11" r="2.2"/></svg></span>
                     <span><b>تحديثات بنوك الأسئلة</b> وأهم الأسئلة المتوقعة ليلة الامتحان أول بأول.</span>
                 </div>
                 <div class="flex items-start gap-2">
-                    <span class="text-emerald-400 font-black">📌</span>
+                    <span class="text-emerald-400 font-black"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6-5.5 6-10a6 6 0 1 0-12 0c0 4.5 6 10 6 10z"/><circle cx="12" cy="11" r="2.2"/></svg></span>
                     <span><b>تنبيهات فورية</b> عند إضافة امتحانات ومواد جديدة على المنصة.</span>
                 </div>
             </div>
@@ -380,7 +381,7 @@
             <div class="space-y-2">
                 <a href="https://chat.whatsapp.com/BY4cJX1PFKS0z4qyN7hR2X?s=cl&p=i&mlu=4&ilr=4&iam=2" target="_blank" onclick="markWhatsAppJoined()"
                    class="w-full py-3.5 rounded-xl font-black text-xs sm:text-sm bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/30 hover:scale-[1.02] transition">
-                    <span>🚀</span>
+                    <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
                     <span>انضم لجروب الواتساب الآن واستلم الملخصات</span>
                 </a>
                 <button onclick="closeWhatsAppModal()" class="w-full py-2 rounded-xl font-bold text-[11px] bg-white/5 hover:bg-white/10 text-slate-400">
@@ -393,10 +394,10 @@
     <!-- نافذة توجيه الطالب للاشتراك عندما يكتب كود خاطئ في الوضع المدفوع -->
     <div id="sub-guide-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-center justify-center p-4">
         <div class="liquid-glass rounded-3xl p-5 sm:p-6 w-full max-w-md text-right border border-amber-400/40 relative">
-            <button onclick="closeSubGuideModal()" class="absolute top-4 left-4 bg-white/10 hover:bg-rose-500/30 text-white w-8 h-8 rounded-full text-xs font-black">✕</button>
+            <button onclick="closeSubGuideModal()" class="absolute top-4 left-4 bg-white/10 hover:bg-rose-500/30 text-white w-8 h-8 rounded-full text-xs font-black"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
             
             <div class="text-center mb-3">
-                <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-2xl mx-auto mb-1.5">🔐</div>
+                <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-2xl mx-auto mb-1.5"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></div>
                 <h3 id="sub-modal-reason" class="text-base sm:text-lg font-black text-amber-300">كود التفعيل غير صحيح أو غير مسجل!</h3>
                 <p class="text-[11px] text-slate-300 mt-0.5">اختر باقة الاشتراك المناسبة لك واستلم كودك الشخصي فوراً:</p>
             </div>
@@ -408,7 +409,7 @@
                     <p class="text-[10px] text-slate-400">يفتح بنك أسئلة الاختيارات والصح والخطأ لمادة محددة</p>
                 </div>
                 <div class="bg-gradient-to-b from-amber-500/20 to-cyan-500/10 border-2 border-amber-400/60 rounded-2xl p-3 text-center relative">
-                    <span class="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-amber-400 text-slate-950 text-[9px] font-black px-2 py-0.5 rounded-full">الأكثر توفيراً 🌟</span>
+                    <span class="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-amber-400 text-slate-950 text-[9px] font-black px-2 py-0.5 rounded-full">الأكثر توفيراً <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></span>
                     <span class="text-[10px] font-bold text-amber-300">الباقة الشاملة للترم</span>
                     <div class="text-base font-black text-white my-1">جميع مواد الفرقة</div>
                     <p class="text-[10px] text-slate-300">كود واحد يفتح لك الـ 5 مواد بالكامل طوال الامتحانات</p>
@@ -417,11 +418,11 @@
 
             <div class="bg-slate-900/90 border border-white/10 rounded-2xl p-3 space-y-1.5 text-[11px] text-slate-200 mb-3.5">
                 <div class="flex items-start gap-2">
-                    <span class="text-emerald-400">✔</span>
+                    <span class="text-emerald-400"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>
                     <span>تدريب ذكي مع تصحيح فوري، حفظ الأسئلة الصعبة، ومراجعة شاملة لأخطائك بعد كل امتحان.</span>
                 </div>
                 <div class="flex items-start gap-2">
-                    <span class="text-amber-400">🔒</span>
+                    <span class="text-amber-400"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span>
                     <span>الكود يُفعل على جهازك الشخصي فوراً بمجرد استلامه.</span>
                 </div>
             </div>
@@ -429,11 +430,11 @@
             <div class="space-y-2">
                 <a id="whatsapp-sub-link" href="https://wa.me/201042047767?text=السلام%20عليكم،%20أريد%20الاشتراك%20والحصول%20على%20كود%20تفعيل%20في%20بوابة%20البصمجية" target="_blank"
                    class="w-full py-3 rounded-xl font-black text-xs sm:text-sm bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/25 hover:scale-[1.01] transition">
-                    <span>💬</span>
+                    <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 15.5a2.5 2.5 0 0 1-2.5 2.5H8l-4 3V6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5z"/></svg></span>
                     <span>تواصل عبر واتساب واستلم كودك الآن</span>
                 </a>
                 <button id="modal-trial-btn" onclick="closeSubGuideModal(); startFreeTrial10Questions();" class="w-full py-2.5 rounded-xl font-black text-xs bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-400/35">
-                    🎁 أو اضغط هنا لتجربة المنصة مجاناً أولاً
+                    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8.5" width="17" height="12" rx="2"/><path d="M3.5 12.5h17M12 8.5v12"/><path d="M12 8.5S10.5 4 8 4a2 2 0 0 0 0 4.5zM12 8.5S13.5 4 16 4a2 2 0 0 1 0 4.5z"/></svg> أو اضغط هنا لتجربة المنصة مجاناً أولاً
                 </button>
                 <button onclick="closeSubGuideModal()" class="w-full py-1.5 rounded-xl font-bold text-[11px] bg-white/5 hover:bg-white/10 text-slate-400">
                     لدي كود بالفعل، سأحاول كتابته مرة أخرى
@@ -442,17 +443,19 @@
         </div>
     </div>
 
-    <!-- نافذة إدخال باسورد الأدمن السريعة (تظهر عند الضغط 5 مرات على الفوتر) -->
-    <div id="admin-pin-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden items-center justify-center p-4">
-        <div class="liquid-glass rounded-3xl p-5 w-full max-w-xs text-center border border-cyan-400/40">
-            <h3 class="text-sm font-black text-cyan-300 mb-2">👑 دخول لوحة تحكم الإدمن</h3>
-            <p class="text-[11px] text-slate-400 mb-3">أدخل الرمز السري للإدارة للمتابعة</p>
-            <input type="password" id="admin-pin-input" placeholder="الرمز السري..." class="liquid-input w-full rounded-xl px-3 py-2 text-center font-mono text-sm text-white outline-none mb-3">
+    <!-- نافذة دخول الإدارة (تظهر عند الضغط 5 مرات على الفوتر) — حساب حقيقي مش رمز في الكود -->
+    <div id="admin-login-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+        <form onsubmit="adminSignIn(event)" class="liquid-glass rounded-3xl p-5 w-full max-w-xs text-center border border-cyan-400/40">
+            <h3 class="text-sm font-black text-cyan-300 mb-2"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17h16l-1.5-8-4 3-2.5-5-2.5 5-4-3z"/></svg> دخول لوحة تحكم الإدمن</h3>
+            <p class="text-[11px] text-slate-400 mb-3">الدخول بحساب الإدارة (إيميل وباسورد)</p>
+            <input type="email" id="admin-email-input" autocomplete="username" placeholder="إيميل الإدارة" dir="ltr" class="liquid-input w-full rounded-xl px-3 py-2 text-center text-sm text-white outline-none mb-2">
+            <input type="password" id="admin-password-input" autocomplete="current-password" placeholder="الباسورد" dir="ltr" class="liquid-input w-full rounded-xl px-3 py-2 text-center text-sm text-white outline-none mb-3">
+            <p id="admin-login-error" class="hidden text-[11px] font-bold text-rose-300 bg-rose-500/10 border border-rose-400/30 rounded-xl px-2 py-1.5 mb-2"></p>
             <div class="flex gap-2">
-                <button onclick="verifyAdminPin()" class="glow-btn flex-1 py-2 rounded-xl text-xs font-black text-white">دخول</button>
-                <button onclick="document.getElementById('admin-pin-modal').classList.add('hidden');document.getElementById('admin-pin-modal').classList.remove('flex');" class="bg-white/10 px-4 py-2 rounded-xl text-xs font-bold text-slate-300">إلغاء</button>
+                <button type="submit" id="admin-login-btn" class="glow-btn flex-1 py-2 rounded-xl text-xs font-black text-white">دخول</button>
+                <button type="button" onclick="closeAdminLoginModal()" class="bg-white/10 px-4 py-2 rounded-xl text-xs font-bold text-slate-300">إلغاء</button>
             </div>
-        </div>
+        </form>
     </div>
 
     <!-- نافذة لوحة تحكم الإدمن الشاملة الكاملة -->
@@ -460,19 +463,22 @@
         <div class="liquid-glass rounded-3xl p-3.5 sm:p-5 w-full max-w-2xl max-h-[93dvh] flex flex-col justify-between overflow-hidden border border-cyan-400/40">
             <div class="flex items-center justify-between border-b border-white/10 pb-2.5 mb-2.5 shrink-0">
                 <div>
-                    <h2 class="text-sm sm:text-base font-black text-cyan-300">👑 لوحة تحكم الإدمن والتحليلات السحابية</h2>
+                    <h2 class="text-sm sm:text-base font-black text-cyan-300"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17h16l-1.5-8-4 3-2.5-5-2.5 5-4-3z"/></svg> لوحة تحكم الإدمن والتحليلات السحابية</h2>
                     <p class="text-[10px] text-slate-400">المتواجدون الآن + الزوار + الإشعارات العاجلة + قفل المواد + لوحة الشرف + الأكواد + البانرات</p>
                 </div>
-                <button onclick="closeAdminModal()" class="bg-rose-500/20 text-rose-300 px-3 py-1 rounded-xl text-xs font-bold hover:bg-rose-500/40 transition">إغلاق ✕</button>
+                <div class="flex items-center gap-2 shrink-0">
+                <button onclick="adminSignOut()" class="bg-white/10 text-slate-300 px-3 py-1 rounded-xl text-xs font-bold hover:bg-white/20 transition">خروج</button>
+                <button onclick="closeAdminModal()" class="bg-rose-500/20 text-rose-300 px-3 py-1 rounded-xl text-xs font-bold hover:bg-rose-500/40 transition">إغلاق <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+                </div>
             </div>
 
             <!-- تبويبات لوحة الإدمن الخمسة -->
             <div class="grid grid-cols-5 gap-1 mb-3 shrink-0">
-                <button id="tab-stats-btn" onclick="switchAdminTab('stats')" class="bg-cyan-500/25 border border-cyan-400/50 text-cyan-200 py-2 rounded-xl text-[10px] sm:text-xs font-black transition">📊 الإحصائيات</button>
-                <button id="tab-feedback-btn" onclick="switchAdminTab('feedback')" class="bg-white/5 border border-white/10 text-slate-300 py-2 rounded-xl text-[10px] sm:text-xs font-black transition">💬 آراء الطلاب</button>
-                <button id="tab-mode-btn" onclick="switchAdminTab('mode')" class="bg-white/5 border border-white/10 text-slate-300 py-2 rounded-xl text-[10px] sm:text-xs font-black transition">⚙️ الوضع والمواد</button>
-                <button id="tab-codes-btn" onclick="switchAdminTab('codes')" class="bg-white/5 border border-white/10 text-slate-300 py-2 rounded-xl text-[10px] sm:text-xs font-black transition">🔑 الأكواد</button>
-                <button id="tab-ads-btn" onclick="switchAdminTab('ads')" class="bg-white/5 border border-white/10 text-slate-300 py-2 rounded-xl text-[10px] sm:text-xs font-black transition">📢 البانرات</button>
+                <button id="tab-stats-btn" onclick="switchAdminTab('stats')" class="bg-cyan-500/25 border border-cyan-400/50 text-cyan-200 py-2 rounded-xl text-[10px] sm:text-xs font-black transition"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16"/><rect x="7" y="12" width="3" height="5"/><rect x="12" y="8" width="3" height="9"/><rect x="17" y="14" width="3" height="3"/></svg> الإحصائيات</button>
+                <button id="tab-feedback-btn" onclick="switchAdminTab('feedback')" class="bg-white/5 border border-white/10 text-slate-300 py-2 rounded-xl text-[10px] sm:text-xs font-black transition"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 15.5a2.5 2.5 0 0 1-2.5 2.5H8l-4 3V6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5z"/></svg> آراء الطلاب</button>
+                <button id="tab-mode-btn" onclick="switchAdminTab('mode')" class="bg-white/5 border border-white/10 text-slate-300 py-2 rounded-xl text-[10px] sm:text-xs font-black transition"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.5-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4.6a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4z"/></svg> الوضع والمواد</button>
+                <button id="tab-codes-btn" onclick="switchAdminTab('codes')" class="bg-white/5 border border-white/10 text-slate-300 py-2 rounded-xl text-[10px] sm:text-xs font-black transition"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3.5"/><path d="M10.5 10.5L20 20M17 17l2-2M14.5 14.5l2-2"/></svg> الأكواد</button>
+                <button id="tab-ads-btn" onclick="switchAdminTab('ads')" class="bg-white/5 border border-white/10 text-slate-300 py-2 rounded-xl text-[10px] sm:text-xs font-black transition"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4l10 5V5L4 10z"/><path d="M14 8.5a3.5 3.5 0 0 1 0 7"/><path d="M7 14v4.5"/></svg> البانرات</button>
             </div>
 
             <!-- قسم 0: تحليلات الزوار + عداد المتواجدين الآن -->
@@ -506,7 +512,7 @@
                 <!-- قائمة المتواجدين الآن مباشرة في المنصة -->
                 <div class="bg-emerald-950/30 border border-emerald-500/30 rounded-2xl p-2.5 shrink-0">
                     <div class="text-[11px] font-black text-emerald-300 mb-1.5 flex items-center justify-between">
-                        <span>🟢 الطلاب المتواجدون داخل المنصة في هذه اللحظة:</span>
+                        <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/></svg> الطلاب المتواجدون داخل المنصة في هذه اللحظة:</span>
                         <span class="text-[9px] text-slate-400">تحديث تلقائي كل 20 ثانية</span>
                     </div>
                     <div id="stat-online-users-list" class="flex flex-wrap gap-1.5 text-[10px]">
@@ -518,7 +524,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 shrink-0">
                     <div class="bg-slate-900/90 border border-white/10 rounded-2xl p-3 space-y-2">
                         <div class="flex items-center justify-between border-b border-white/10 pb-1.5">
-                            <span class="text-xs font-black text-white">📱 الأجهزة وأنظمة التشغيل</span>
+                            <span class="text-xs font-black text-white"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 5.5h3"/><circle cx="12" cy="18" r="1"/></svg> الأجهزة وأنظمة التشغيل</span>
                             <span class="text-[10px] text-cyan-300 font-bold">مباشر</span>
                         </div>
                         <div id="stat-devices-bars" class="space-y-1.5 text-[11px]">
@@ -528,7 +534,7 @@
 
                     <div class="bg-slate-900/90 border border-white/10 rounded-2xl p-3 space-y-2">
                         <div class="flex items-center justify-between border-b border-white/10 pb-1.5">
-                            <span class="text-xs font-black text-white">🌐 المتصفحات المستخدمة</span>
+                            <span class="text-xs font-black text-white"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.5 2.5 14.5 0 17M12 3.5c-2.5 2.5-2.5 14.5 0 17"/></svg> المتصفحات المستخدمة</span>
                             <span class="text-[10px] text-purple-300 font-bold">مباشر</span>
                         </div>
                         <div id="stat-browsers-bars" class="space-y-1.5 text-[11px]">
@@ -540,7 +546,7 @@
                 <!-- سجل آخر الزيارات الحية بالتفصيل -->
                 <div class="bg-slate-900/90 border border-white/10 rounded-2xl p-3 flex-1 flex flex-col min-h-[150px]">
                     <div class="flex items-center justify-between border-b border-white/10 pb-1.5 mb-2 shrink-0">
-                        <span class="text-xs font-black text-emerald-300">⚡ سجل آخر زيارات الطلاب (Live Log)</span>
+                        <span class="text-xs font-black text-emerald-300"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 13.5h6L11 21l8-10.5h-6z"/></svg> سجل آخر زيارات الطلاب (Live Log)</span>
                         <button onclick="clearVisitsLog()" class="text-[10px] bg-rose-500/20 text-rose-300 px-2 py-0.5 rounded-lg font-bold hover:bg-rose-500/30">تصفير السجل</button>
                     </div>
                     <div id="stat-recent-logs" class="space-y-1.5 overflow-y-auto max-h-40 pr-1 text-[11px]">
@@ -553,7 +559,7 @@
             <div id="admin-feedback-section" class="hidden flex-1 flex-col overflow-hidden text-right">
                 <div class="bg-slate-900/90 border border-white/10 rounded-2xl p-3 mb-2.5 shrink-0 flex items-center justify-between">
                     <div>
-                        <h3 class="text-xs sm:text-sm font-black text-amber-300">💬 تقييمات وملاحظات الطلاب بعد الامتحانات</h3>
+                        <h3 class="text-xs sm:text-sm font-black text-amber-300"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 15.5a2.5 2.5 0 0 1-2.5 2.5H8l-4 3V6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5z"/></svg> تقييمات وملاحظات الطلاب بعد الامتحانات</h3>
                         <p class="text-[10px] text-slate-400">تظهر هنا كل الرسائل والملاحظات التي يكتبها الطلاب بعد إنهاء الاختبار</p>
                     </div>
                     <span id="feedback-total-badge" class="bg-amber-500/20 text-amber-300 border border-amber-400/30 px-2.5 py-1 rounded-xl text-xs font-black">0 رأي</span>
@@ -565,23 +571,23 @@
 
             <!-- قسم 1: التحكم في وضع الموقع + شريط الإشعارات العاجل + قفل المواد + لوحة الشرف -->
             <div id="admin-mode-section" class="hidden flex-1 flex-col justify-between overflow-y-auto space-y-2.5 text-right pr-1">
-                <!-- 📢 شريط الإشعارات العاجل (Live Broadcast Bar) -->
+                <!--  شريط الإشعارات العاجل (Live Broadcast Bar) -->
                 <div class="bg-slate-900/90 border border-rose-400/35 rounded-2xl p-3.5 space-y-2">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-black text-rose-300">📢 شريط الإشعارات العاجل للطلاب (Live Broadcast)</span>
+                        <span class="text-xs font-black text-rose-300"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4l10 5V5L4 10z"/><path d="M14 8.5a3.5 3.5 0 0 1 0 7"/><path d="M7 14v4.5"/></svg> شريط الإشعارات العاجل للطلاب (Live Broadcast)</span>
                         <span class="text-[10px] text-slate-400">يظهر أعلى الشاشة لكل الطلاب الفاتحين حالياً</span>
                     </div>
-                    <input type="text" id="admin-broadcast-input" placeholder="مثال: 🔥 تم إضافة أسئلة جديدة في مادة مبادئ القانون الآن!" class="liquid-input w-full rounded-xl px-3 py-2 text-xs text-white outline-none">
+                    <input type="text" id="admin-broadcast-input" placeholder="مثال:  تم إضافة أسئلة جديدة في مادة مبادئ القانون الآن!" class="liquid-input w-full rounded-xl px-3 py-2 text-xs text-white outline-none">
                     <div class="flex gap-2">
-                        <button onclick="saveBroadcastMessage(true)" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black px-4 py-2 rounded-xl text-xs flex-1 transition">🚀 نشر وتفعيل الإشعار للجميع</button>
+                        <button onclick="saveBroadcastMessage(true)" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black px-4 py-2 rounded-xl text-xs flex-1 transition"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> نشر وتفعيل الإشعار للجميع</button>
                         <button onclick="saveBroadcastMessage(false)" class="bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 font-black px-4 py-2 rounded-xl text-xs shrink-0 transition">إيقاف وإخفاء</button>
                     </div>
                 </div>
 
-                <!-- 📚 التحكم في فتح وقفل مواد الفرقة الأولى (وضع التطوير) -->
+                <!--  التحكم في فتح وقفل مواد الفرقة الأولى (وضع التطوير) -->
                 <div class="bg-slate-900/90 border border-cyan-400/35 rounded-2xl p-3.5 space-y-2">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-black text-cyan-300">📚 فتح وقفل مواد الفرقة الأولى (وضع التطوير)</span>
+                        <span class="text-xs font-black text-cyan-300"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.5 5 4.5V18c3.5 0 5.5.5 7 2 1.5-1.5 3.5-2 7-2V4.5c-3.5 0-5.5.5-7 2z"/><path d="M12 6.5V20"/></svg> فتح وقفل مواد الفرقة الأولى (وضع التطوير)</span>
                         <span class="text-[10px] text-slate-400">عند القفل تظهر رسالة جاري التطوير + الجروب</span>
                     </div>
                     <div id="main-admin-y1-subjects" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
@@ -591,35 +597,35 @@
                 <div class="bg-slate-900/90 border border-white/10 rounded-2xl p-3.5 space-y-2.5">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-black text-white">حالة المنصة الحالية لجميع الطلاب:</span>
-                        <span id="admin-current-mode-badge" class="text-xs font-black px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">🔓 وضع مجاني مفتوح</span>
+                        <span id="admin-current-mode-badge" class="text-xs font-black px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 7.5-1.9"/></svg> وضع مجاني مفتوح</span>
                     </div>
 
                     <div class="grid grid-cols-1 gap-2">
                         <button onclick="setPlatformMode(true)" id="btn-set-free" class="p-3 rounded-2xl border-2 border-emerald-400 bg-emerald-500/15 text-right transition flex items-center justify-between">
                             <div>
-                                <div class="text-xs font-black text-emerald-300">🔓 الوضع المجاني المفتوح (Free Mode)</div>
+                                <div class="text-xs font-black text-emerald-300"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 7.5-1.9"/></svg> الوضع المجاني المفتوح (Free Mode)</div>
                                 <div class="text-[10px] text-slate-300 mt-0.5">يدخل الطالب مباشرة لاختيار فرقته وامتحانه بدون طلب أي كود تفعيل.</div>
                             </div>
-                            <span class="text-lg">🚀</span>
+                            <span class="text-lg"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
                         </button>
 
                         <button onclick="setPlatformMode(false)" id="btn-set-paid" class="p-3 rounded-2xl border border-white/15 bg-white/5 text-right transition flex items-center justify-between">
                             <div>
-                                <div class="text-xs font-black text-amber-300">🔒 الوضع المدفوع بالأكواد + (أول 10 أسئلة مجاناً)</div>
+                                <div class="text-xs font-black text-amber-300"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg> الوضع المدفوع بالأكواد + (أول 10 أسئلة مجاناً)</div>
                                 <div class="text-[10px] text-slate-300 mt-0.5">يطلب كود التفعيل، ويسمح لغير المشتركين بتجربة أول 10 أسئلة مجاناً كعينة تحفيزية!</div>
                             </div>
-                            <span class="text-lg">🔑</span>
+                            <span class="text-lg"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3.5"/><path d="M10.5 10.5L20 20M17 17l2-2M14.5 14.5l2-2"/></svg></span>
                         </button>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-2 gap-2">
                     <div class="bg-emerald-500/10 border border-emerald-400/30 rounded-2xl p-2.5 text-[11px] text-emerald-200 flex items-center justify-between">
-                        <span>📲 نافذة جروب الواتساب:</span>
+                        <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 5.5h3"/><circle cx="12" cy="18" r="1"/></svg> نافذة جروب الواتساب:</span>
                         <button onclick="closeAdminModal(); openWhatsAppModal();" class="bg-emerald-500 text-slate-950 font-black px-2.5 py-1 rounded-lg text-[10px] shrink-0">معاينة</button>
                     </div>
                     <div class="bg-amber-500/10 border border-amber-400/30 rounded-2xl p-2.5 text-[11px] text-amber-200 flex items-center justify-between">
-                        <span>🔥 لوحة دحيحة اليوم:</span>
+                        <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s5 4.5 5 9a5 5 0 0 1-10 0c0-1.6.7-2.8 1.5-3.8C9.5 9.5 12 7.5 12 3z"/></svg> لوحة دحيحة اليوم:</span>
                         <button onclick="clearLeaderboardLog()" class="bg-rose-500/30 text-rose-200 font-black px-2.5 py-1 rounded-lg text-[10px] shrink-0">تصفير اللوحة</button>
                     </div>
                 </div>
@@ -648,12 +654,12 @@
                         <div>
                             <label class="block text-[10px] font-bold text-amber-300 mb-1">نوع الباقة (المواد المتاحة)</label>
                             <select id="new-code-subject" class="liquid-input w-full rounded-lg px-2 py-1.5 text-xs text-white outline-none">
-                                <option value="all" class="bg-slate-900">🌟 باقة شاملة (كل المواد)</option>
-                                <option value="law.html" class="bg-slate-900">⚖️ مبادئ القانون فقط</option>
-                                <option value="thinking.html" class="bg-slate-900">💡 التفكير الابتكاري فقط</option>
-                                <option value="english.html" class="bg-slate-900">🔤 اللغة الإنجليزية فقط</option>
-                                <option value="economy.html" class="bg-slate-900">📉 مبادئ الاقتصاد فقط</option>
-                                <option value="subject5.html" class="bg-slate-900">📋 المادة الخامسة فقط</option>
+                                <option value="all" class="bg-slate-900"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg> باقة شاملة (كل المواد)</option>
+                                <option value="law.html" class="bg-slate-900"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M7 20h10M12 7l-5.5 1.5L4 14h6zM12 7l5.5 1.5L20 14h-6z"/></svg> مبادئ القانون فقط</option>
+                                <option value="thinking.html" class="bg-slate-900"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17h6M10 20h4"/><path d="M12 3a6 6 0 0 1 3.5 10.9c-.6.5-1 1.2-1 2.1h-5c0-.9-.4-1.6-1-2.1A6 6 0 0 1 12 3z"/></svg> التفكير الابتكاري فقط</option>
+                                <option value="english.html" class="bg-slate-900"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6.5V5h14v1.5M12 5v14M9 19h6"/></svg> اللغة الإنجليزية فقط</option>
+                                <option value="economy.html" class="bg-slate-900"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5l6 6 4-4 7 7"/><path d="M20.5 16.5v-4h-4"/></svg> مبادئ الاقتصاد فقط</option>
+                                <option value="subject5.html" class="bg-slate-900"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4.5" width="12" height="16" rx="2"/><path d="M9.5 4.5V3h5v1.5"/><path d="M9 10h6M9 13.5h6M9 17h4"/></svg> المادة الخامسة فقط</option>
                             </select>
                         </div>
                         <div>
@@ -676,9 +682,9 @@
                 <div class="bg-slate-900/90 border border-white/10 rounded-2xl p-3 mb-3 shrink-0 space-y-2.5 text-right">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         <div>
-                            <label class="block text-[11px] font-bold text-cyan-300 mb-1">1️⃣ اختر صورة من جهازك مباشرة:</label>
+                            <label class="block text-[11px] font-bold text-cyan-300 mb-1">1⃣ اختر صورة من جهازك مباشرة:</label>
                             <label class="cursor-pointer bg-cyan-500/15 hover:bg-cyan-500/25 border border-dashed border-cyan-400/50 rounded-xl px-3 py-2 flex items-center justify-center gap-2 text-xs font-bold text-cyan-200 transition">
-                                <span>📁 استعراض الصور من جهازك</span>
+                                <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5A2 2 0 0 1 5.5 5.5h4l2 2.5h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg> استعراض الصور من جهازك</span>
                                 <input type="file" id="ad-img-file" accept="image/*" class="hidden" onchange="handleImageUpload(event)">
                             </label>
                         </div>
@@ -691,13 +697,13 @@
                     <div id="upload-preview-box" class="hidden items-center justify-between bg-white/5 border border-emerald-400/30 rounded-xl p-2">
                         <div class="flex items-center gap-2">
                             <img id="upload-preview-img" src="" class="w-14 h-9 rounded-lg object-cover border border-white/10">
-                            <span class="text-[11px] font-bold text-emerald-300">✅ تم تجهيز الصورة للرفع</span>
+                            <span class="text-[11px] font-bold text-emerald-300"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg> تم تجهيز الصورة للرفع</span>
                         </div>
                         <button type="button" onclick="clearSelectedImage()" class="text-[10px] bg-rose-500/20 text-rose-300 px-2 py-1 rounded-lg font-bold">إلغاء</button>
                     </div>
 
                     <div>
-                        <label class="block text-[11px] font-bold text-slate-300 mb-1">2️⃣ رابط الأفلييت أو المنتج:</label>
+                        <label class="block text-[11px] font-bold text-slate-300 mb-1">2⃣ رابط الأفلييت أو المنتج:</label>
                         <input type="url" id="ad-target-url" placeholder="https://amazon.eg/..." class="liquid-input w-full rounded-lg px-2.5 py-1.5 text-xs text-cyan-300 outline-none" dir="ltr">
                     </div>
                     <div class="flex gap-2">
@@ -718,8 +724,8 @@
     <!-- الفوتر -->
     <footer class="w-full max-w-5xl mx-auto shrink-0 relative z-20">
         <div class="liquid-glass rounded-2xl px-4 py-2 flex items-center justify-between text-xs">
-            <span onclick="triggerAdmin()" class="font-bold text-white cursor-pointer select-none hover:text-cyan-300 transition">تصميم وتطوير: لوجه الله  ⚡</span>
-            <span class="text-slate-400">صلِّ على النبي و ادعيلي ♥️ ❤️</span>
+            <span onclick="triggerAdmin()" class="font-bold text-white cursor-pointer select-none hover:text-cyan-300 transition">تصميم وتطوير: لوجه الله  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 13.5h6L11 21l8-10.5h-6z"/></svg></span>
+            <span class="text-slate-400">صلِّ على النبي و ادعيلي <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.3-7-9.3A4.2 4.2 0 0 1 12 8a4.2 4.2 0 0 1 7 2.7c0 5-7 9.3-7 9.3z"/></svg> <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.3-7-9.3A4.2 4.2 0 0 1 12 8a4.2 4.2 0 0 1 7 2.7c0 5-7 9.3-7 9.3z"/></svg></span>
         </div>
     </footer>
 
@@ -727,22 +733,23 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getFirestore, collection, doc, setDoc, getDoc, getDocs, deleteDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
 
         function detectVisitorEnv() {
             const ua = navigator.userAgent || "";
-            let deviceType = "كمبيوتر 💻";
+            let deviceType = "كمبيوتر ";
             if (/tablet|ipad|playbook|silk/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
-                deviceType = "تابلت 📟";
+                deviceType = "تابلت ";
             } else if (/Mobile|Android|iP(hone|od)|IEMobile|BlackBerry|Kindle|Silk-Accelerated|(hpw|web)OS|Opera M(obi|ini)/i.test(ua)) {
-                deviceType = "موبايل 📱";
+                deviceType = "موبايل ";
             }
 
             let os = "نظام آخر";
-            if (/android/i.test(ua)) os = "Android 🤖";
-            else if (/iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) os = "iPhone / iOS 🍎";
-            else if (/Win/i.test(ua)) os = "Windows 🪟";
-            else if (/Mac/i.test(ua)) os = "MacOS 💻";
-            else if (/Linux/i.test(ua)) os = "Linux 🐧";
+            if (/android/i.test(ua)) os = "Android ";
+            else if (/iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) os = "iPhone / iOS ";
+            else if (/Win/i.test(ua)) os = "Windows ";
+            else if (/Mac/i.test(ua)) os = "MacOS ";
+            else if (/Linux/i.test(ua)) os = "Linux ";
 
             let browser = "متصفح آخر";
             if (/Edg/i.test(ua)) browser = "Edge";
@@ -802,7 +809,18 @@
             measurementId: "G-VT62WZW8TJ"
         };
 
+        // ===== إعدادات دخول الإدارة =====
+        // مفيش باسورد ولا كود أدمن مكتوب في الصفحة. الإدارة بتدخل بحساب حقيقي
+        // من Firebase Authentication (إيميل + باسورد)، والصلاحية بتتحدد من الـUID.
+        // المطلوب مرة واحدة من Firebase Console:
+        //   Authentication → Sign-in method → تفعيل Email/Password
+        //   Authentication → Users → Add user (إيميل الإدارة + باسورد)
+        // وبعدها نحط هنا UID حساب الأدمن (الأقوى) أو الإيميل بتاعه.
+        const ADMIN_UIDS = [];     // مثال: ["AbCdEfGhIjKlMnOpQrStUvWxYz12"]
+        const ADMIN_EMAILS = [];   // مثال: ["admin@example.com"]
+
         let db = null;
+        let auth = null;
         let cloudCodesCache = {};
         let affiliateAdsList = [];
         let analyticsLogsList = [];
@@ -815,11 +833,11 @@
 
         // إدارة حالة قفل وفتح مواد الفرقة الأولى
         const mainY1Subjects = [
-            { key: "y1_law.html", title: "⚖️ مبادئ القانون" },
-            { key: "y1_thinking.html", title: "💡 التفكير الابتكاري" },
-            { key: "y1_english.html", title: "🔤 اللغة الإنجليزية" },
-            { key: "y1_economy.html", title: "📉 مبادئ الاقتصاد" },
-            { key: "y1_subject5.html", title: "📋 مبادئ الإدارة" }
+            { key: "y1_law.html", title: " مبادئ القانون" },
+            { key: "y1_thinking.html", title: " التفكير الابتكاري" },
+            { key: "y1_english.html", title: " اللغة الإنجليزية" },
+            { key: "y1_economy.html", title: " مبادئ الاقتصاد" },
+            { key: "y1_subject5.html", title: " مبادئ الإدارة" }
         ];
         let globalSubjectsStatus = JSON.parse(localStorage.getItem("basmagia_subjects_status") || "{}");
 
@@ -832,7 +850,7 @@
                     <div class="bg-white/5 border border-white/10 rounded-xl p-2 flex items-center justify-between gap-2">
                         <span class="text-[11px] font-black text-white truncate">${sub.title}</span>
                         <button onclick="toggleMainSubjectStatus('${sub.key}')" class="px-2.5 py-1 rounded-lg text-[10px] font-black shrink-0 transition ${isOpen ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 hover:bg-emerald-500/30' : 'bg-amber-500/20 text-amber-300 border border-amber-400/30 hover:bg-amber-500/30'}">
-                            ${isOpen ? '🟢 متاح (اضغط لقفلها)' : '🛠️ قيد التطوير (اضغط لفتحها)'}
+                            ${isOpen ? ' متاح (اضغط لقفلها)' : ' قيد التطوير (اضغط لفتحها)'}
                         </button>
                     </div>
                 `;
@@ -873,7 +891,7 @@
             const btnPaid = document.getElementById("btn-set-paid");
 
             if (isFreeMode) {
-                headerBadge.innerText = "مجاني 🔓";
+                headerBadge.innerText = "مجاني ";
                 headerBadge.className = "text-[9px] sm:text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-2 py-0.5 rounded-full";
                 headerCta.innerText = "تواصل معنا";
                 mainTitle.innerText = "اختر فرقتك وابدأ الاختبار فوراً";
@@ -884,20 +902,20 @@
                 codeWrapper.classList.add("hidden");
                 codeInput.required = false;
                 loginBtn.className = "free-btn w-full text-slate-950 font-black py-2.5 rounded-xl text-xs sm:text-sm mt-1 flex items-center justify-center gap-2";
-                loginBtnText.innerText = "🚀 دخول مجاني لاختيار الامتحان فوراً ←";
+                loginBtnText.innerText = " دخول مجاني لاختيار الامتحان فوراً ";
                 if (freeTrial10Btn) {
                     freeTrial10Btn.classList.add("hidden");
                     freeTrial10Btn.classList.remove("flex");
                 }
 
                 if (adminBadge) {
-                    adminBadge.innerText = "🔓 وضع مجاني مفتوح";
+                    adminBadge.innerText = " وضع مجاني مفتوح";
                     adminBadge.className = "text-xs font-black px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30";
                     btnFree.className = "p-3 rounded-2xl border-2 border-emerald-400 bg-emerald-500/15 text-right transition flex items-center justify-between";
                     btnPaid.className = "p-3 rounded-2xl border border-white/15 bg-white/5 text-right transition flex items-center justify-between opacity-75";
                 }
             } else {
-                headerBadge.innerText = "PRO 🔒";
+                headerBadge.innerText = "PRO ";
                 headerBadge.className = "text-[9px] sm:text-[10px] font-extrabold bg-amber-500/20 text-amber-300 border border-amber-400/30 px-2 py-0.5 rounded-full";
                 headerCta.innerText = "طلب كود اشتراك";
                 mainTitle.innerText = "تسجيل دخول المشتركين";
@@ -908,7 +926,7 @@
                 codeWrapper.classList.remove("hidden");
                 codeInput.required = true;
                 loginBtn.className = "glow-btn w-full text-white font-black py-2.5 rounded-xl text-xs sm:text-sm mt-1 flex items-center justify-center gap-2";
-                loginBtnText.innerText = "دخول بكود التفعيل الكامل ←";
+                loginBtnText.innerText = "دخول بكود التفعيل الكامل ";
                 if (freeTrial10Btn) {
                     const lbl = document.getElementById("free-trial-btn-label");
                     if (lbl) {
@@ -919,7 +937,7 @@
                 }
 
                 if (adminBadge) {
-                    adminBadge.innerText = "🔒 وضع مدفوع بالأكواد";
+                    adminBadge.innerText = " وضع مدفوع بالأكواد";
                     adminBadge.className = "text-xs font-black px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30";
                     btnPaid.className = "p-3 rounded-2xl border-2 border-amber-400 bg-amber-500/15 text-right transition flex items-center justify-between";
                     btnFree.className = "p-3 rounded-2xl border border-white/15 bg-white/5 text-right transition flex items-center justify-between opacity-75";
@@ -970,6 +988,16 @@
             try {
                 const app = initializeApp(firebaseConfig);
                 db = getFirestore(app);
+                auth = getAuth(app);
+
+                // لو الجلسة بتقول أدمن ومفيش حساب أدمن مسجل دخول فعلاً، نلغيها
+                onAuthStateChanged(auth, (user) => {
+                    const savedUser = JSON.parse(sessionStorage.getItem("basmagia_user") || "{}");
+                    if (savedUser.role === "admin" && !isAdminAccount(user)) {
+                        sessionStorage.removeItem("basmagia_user");
+                        updateUIForMode();
+                    }
+                });
 
                 // 0. حالة فتح وقفل المواد (وضع التطوير)
                 onSnapshot(doc(db, 'platform_settings', 'subjects_status'), (docSnap) => {
@@ -1016,7 +1044,7 @@
                     const box = document.getElementById("leaderboard-list");
                     if (top5.length > 0) {
                         cont.classList.remove("hidden");
-                        const medals = ["🥇", "🥈", "🥉", "🏅", "🏅"];
+                        const medals = ["", "", "", "", ""];
                         box.innerHTML = top5.map((item, i) => `
                             <div class="bg-white/5 border border-white/10 rounded-lg px-2 py-1 min-w-[95px] max-w-[110px] text-center shrink-0">
                                 <div class="text-[11px] font-black text-amber-300 truncate">${medals[i]} ${item.studentName || 'طالب'}</div>
@@ -1052,7 +1080,7 @@
             if (!db) return;
             const msg = document.getElementById("admin-broadcast-input").value.trim();
             if (activeState && !msg) {
-                alert("⚠️ اكتب نص الإشعار أولاً قبل النشر!");
+                alert(" اكتب نص الإشعار أولاً قبل النشر!");
                 return;
             }
             await setDoc(doc(db, 'platform_settings', 'broadcast'), {
@@ -1114,7 +1142,7 @@
             if (!listEl) return;
 
             if (activeNow.length === 0) {
-                listEl.innerHTML = `<span class="bg-emerald-500/20 text-emerald-300 px-2.5 py-1 rounded-lg font-bold">🟢 أنت متصل الآن (لوحة الإدارة)</span>`;
+                listEl.innerHTML = `<span class="bg-emerald-500/20 text-emerald-300 px-2.5 py-1 rounded-lg font-bold"> أنت متصل الآن (لوحة الإدارة)</span>`;
                 return;
             }
             listEl.innerHTML = activeNow.map(u => `
@@ -1139,7 +1167,7 @@
             }
 
             container.innerHTML = feedbacksList.map(fb => {
-                const stars = "⭐".repeat(fb.rating || 5);
+                const stars = "".repeat(fb.rating || 5);
                 return `
                     <div class="bg-white/5 border border-white/10 rounded-2xl p-3 space-y-1.5">
                         <div class="flex items-center justify-between gap-2">
@@ -1248,7 +1276,7 @@
                                 <span class="text-[9px] bg-cyan-500/20 text-cyan-300 px-1.5 py-0.5 rounded font-bold">${v.deviceType || ''}</span>
                                 <span class="text-[9px] bg-purple-500/20 text-purple-300 px-1.5 py-0.5 rounded font-bold">${v.os || ''} • ${v.browser || ''}</span>
                             </div>
-                            <div class="text-[9px] text-slate-400 mt-0.5">📍 ${v.page || 'الرئيسية'} • شاشة ${v.screen || ''}</div>
+                            <div class="text-[9px] text-slate-400 mt-0.5"> ${v.page || 'الرئيسية'} • شاشة ${v.screen || ''}</div>
                         </div>
                         <div class="text-[9px] text-slate-400 font-mono shrink-0 text-left">
                             <div>${v.timeStr || ''}</div>
@@ -1431,15 +1459,13 @@
             `).join('');
         }
 
-        const masterCodes = ["20206", "VIP-2026"];
-
         const funTips = [
-            "جاري تجهيز بيئة المذاكرة الخاصة بك... 🚀",
-            "هل تعلم؟ التركيز لمدة 25 دقيقة يضاعف استيعابك 🧠",
-            "خد نفس عميق... هانت يا بطل 🎓",
-            "يتم الآن فتح أبواب بوابة البصمجية... ⚡",
+            "جاري تجهيز بيئة المذاكرة الخاصة بك... ",
+            "هل تعلم؟ التركيز لمدة 25 دقيقة يضاعف استيعابك ",
+            "خد نفس عميق... هانت يا بطل ",
+            "يتم الآن فتح أبواب بوابة البصمجية... ",
             "تذكر دائماً أنك تقدر تعملها، متستسلمش! 💪",
-            "الدحيح اللي جواك بيستعد للانطلاق... 🔥"
+            "الدحيح اللي جواك بيستعد للانطلاق... "
         ];
         let tipInterval;
 
@@ -1506,7 +1532,7 @@
             }
         };
 
-        // 🎁 دخول الطالب للتجربة المجانية مع فحص فوري إذا استهلك المحاولتين
+        //  دخول الطالب للتجربة المجانية مع فحص فوري إذا استهلك المحاولتين
         window.startFreeTrial10Questions = function() {
             const nameInput = document.getElementById("student-name");
             const rawName = nameInput ? nameInput.value.trim() : "";
@@ -1519,12 +1545,12 @@
 
             // لو استهلك المحاولتين بالفعل يظهر له فوراً أنه استهلك التجربة ولازم يشترك!
             if (usedTrials >= 2) {
-                window.openSubGuideModal("🔒 لقد استهلكت التجربة المجانية بالكامل! يجب الاشتراك للمتابعة", rawName || "طالب", yearLabel);
+                window.openSubGuideModal(" لقد استهلكت التجربة المجانية بالكامل! يجب الاشتراك للمتابعة", rawName || "طالب", yearLabel);
                 return;
             }
 
             if (!rawName) {
-                errBox.innerText = "⚠️ من فضلك اكتب اسمك الثلاثي في الخانة أولاً ثم اضغط على زر التجربة المجانية!";
+                errBox.innerText = " من فضلك اكتب اسمك الثلاثي في الخانة أولاً ثم اضغط على زر التجربة المجانية!";
                 errBox.classList.remove("hidden");
                 if (nameInput) nameInput.focus();
                 return;
@@ -1551,7 +1577,7 @@
             const errBox = document.getElementById("auth-error");
 
             if (!rawName) {
-                errBox.innerText = "⚠️ من فضلك اكتب اسمك أولاً للمتابعة!";
+                errBox.innerText = " من فضلك اكتب اسمك أولاً للمتابعة!";
                 errBox.classList.remove("hidden");
                 nameInput.focus();
                 return;
@@ -1565,7 +1591,7 @@
 
             errBox.classList.add("hidden");
 
-            if (isFreeMode && !masterCodes.includes(code)) {
+            if (isFreeMode) {
                 showLoading();
                 sessionStorage.setItem("basmagia_user", JSON.stringify({ name, code: "FREE", folderUrl: targetFolderUrl, allowedSubject: "all", role: "student" }));
                 setTimeout(() => {
@@ -1578,31 +1604,25 @@
             const deviceId = getDeviceFingerprint();
 
             try {
-                if (masterCodes.includes(code)) {
-                    sessionStorage.setItem("basmagia_user", JSON.stringify({ name, code, folderUrl: targetFolderUrl, allowedSubject: "all", role: "admin" }));
-                    setTimeout(() => window.location.href = targetFolderUrl, 220);
-                    return;
-                }
-
                 if (db) {
                     const codeDocRef = doc(db, 'student_codes', code);
                     const codeSnap = await getDoc(codeDocRef);
 
                     if (!codeSnap.exists()) {
                         hideLoading();
-                        openSubGuideModal("🔑 الكود الذي أدخلته غير صحيح أو غير مسجل!", name, yearLabel);
+                        openSubGuideModal(" الكود الذي أدخلته غير صحيح أو غير مسجل!", name, yearLabel);
                         return;
                     }
 
                     const data = codeSnap.data();
 
                     if (data.allowedYear && data.allowedYear !== "all" && data.allowedYear !== targetFolderUrl) {
-                        throw new Error("⚠️ هذا الكود مخصص لفرقة دراسية أخرى غير التي اخترتها!");
+                        throw new Error(" هذا الكود مخصص لفرقة دراسية أخرى غير التي اخترتها!");
                     }
 
                     if (data.lockedDevice && data.lockedDevice !== deviceId) {
                         hideLoading();
-                        openSubGuideModal("🔒 هذا الكود مفعل بالفعل على جهاز طالب آخر!", name, yearLabel);
+                        openSubGuideModal(" هذا الكود مفعل بالفعل على جهاز طالب آخر!", name, yearLabel);
                         return;
                     }
 
@@ -1624,7 +1644,7 @@
                         window.location.href = targetFolderUrl;
                     }, 350);
                 } else {
-                    throw new Error("⚠️ تعذر الاتصال بقاعدة البيانات حالياً.");
+                    throw new Error(" تعذر الاتصال بقاعدة البيانات حالياً.");
                 }
             } catch (err) {
                 hideLoading();
@@ -1633,33 +1653,95 @@
             }
         };
 
+        // ===== دخول الإدارة: حساب Firebase Auth حقيقي =====
+        function isAdminAccount(user) {
+            if (!user) return false;
+            if (ADMIN_UIDS.length > 0) return ADMIN_UIDS.indexOf(user.uid) !== -1;
+            if (ADMIN_EMAILS.length > 0) return ADMIN_EMAILS.map(e => e.toLowerCase()).indexOf((user.email || "").toLowerCase()) !== -1;
+            return false;   // مفيش أدمن متسجل في الإعدادات: البوابة مقفولة
+        }
+
         let clicks = 0;
         window.triggerAdmin = function() {
             clicks++;
-            if (clicks >= 5) {
-                clicks = 0;
-                const pass = document.getElementById("activation-code").value.trim();
-                if (pass === "20206") {
-                    openAdminPanelNow();
-                } else {
-                    document.getElementById("admin-pin-input").value = "";
-                    document.getElementById("admin-pin-modal").classList.remove("hidden");
-                    document.getElementById("admin-pin-modal").classList.add("flex");
-                    document.getElementById("admin-pin-input").focus();
+            if (clicks < 5) return;
+            clicks = 0;
+            const savedUser = JSON.parse(sessionStorage.getItem("basmagia_user") || "{}");
+            if (savedUser.role === "admin" && auth && auth.currentUser && isAdminAccount(auth.currentUser)) {
+                openAdminPanelNow();
+                return;
+            }
+            openAdminLoginModal();
+        };
+
+        window.openAdminLoginModal = function() {
+            const modal = document.getElementById("admin-login-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            const err = document.getElementById("admin-login-error");
+            if (err) { err.innerText = ""; err.classList.add("hidden"); }
+            const emailInput = document.getElementById("admin-email-input");
+            if (emailInput) emailInput.focus();
+        };
+
+        window.closeAdminLoginModal = function() {
+            const modal = document.getElementById("admin-login-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            const passInput = document.getElementById("admin-password-input");
+            if (passInput) passInput.value = "";
+        };
+
+        window.adminSignIn = async function(e) {
+            if (e && e.preventDefault) e.preventDefault();
+            const email = (document.getElementById("admin-email-input").value || "").trim();
+            const pass = document.getElementById("admin-password-input").value || "";
+            const errBox = document.getElementById("admin-login-error");
+            const btn = document.getElementById("admin-login-btn");
+            const showErr = (msg) => { errBox.innerText = msg; errBox.classList.remove("hidden"); };
+
+            errBox.classList.add("hidden");
+            if (!email || !pass) { showErr("اكتب إيميل الإدارة والباسورد."); return; }
+            if (!auth) { showErr("خدمة الدخول لسه بتجهز، حدّث الصفحة وجرّب تاني."); return; }
+
+            btn.disabled = true;
+            btn.innerText = "جاري الدخول...";
+            try {
+                const cred = await signInWithEmailAndPassword(auth, email, pass);
+                if (!isAdminAccount(cred.user)) {
+                    await signOut(auth);
+                    throw new Error("الحساب ده مش حساب إدارة.");
                 }
+                document.getElementById("admin-password-input").value = "";
+                closeAdminLoginModal();
+                sessionStorage.setItem("basmagia_user", JSON.stringify({
+                    name: "أ. بسام وليد (إدمن)",
+                    code: "ADMIN",
+                    folderUrl: "year1/index.html",
+                    allowedSubject: "all",
+                    role: "admin",
+                    uid: cred.user.uid
+                }));
+                openAdminPanelNow();
+            } catch (err) {
+                const code = err && err.code;
+                let msg = "تعذر الدخول، جرّب تاني.";
+                if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found" || code === "auth/invalid-email") msg = "الإيميل أو الباسورد غير صحيح.";
+                else if (code === "auth/too-many-requests") msg = "محاولات كثيرة، استنى شوية وجرّب تاني.";
+                else if (code === "auth/operation-not-allowed") msg = "تسجيل الدخول بالإيميل مش مفعّل في Firebase بعد.";
+                else if (err && err.message && !code) msg = err.message;
+                showErr(msg);
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "دخول";
             }
         };
 
-        window.verifyAdminPin = function() {
-            const pin = document.getElementById("admin-pin-input").value.trim();
-            if (pin === "20206") {
-                document.getElementById("admin-pin-modal").classList.add("hidden");
-                document.getElementById("admin-pin-modal").classList.remove("flex");
-                sessionStorage.setItem("basmagia_user", JSON.stringify({ name: "أ. بسام وليد (إدمن)", code: "20206", allowedSubject: "all", role: "admin" }));
-                openAdminPanelNow();
-            } else {
-                alert("❌ الرمز السري غير صحيح!");
-            }
+        window.adminSignOut = async function() {
+            try { if (auth) await signOut(auth); } catch (e) {}
+            sessionStorage.removeItem("basmagia_user");
+            closeAdminModal();
+            updateUIForMode();
         };
 
         function openAdminPanelNow() {
@@ -1720,19 +1802,19 @@
         };
 
         const subjectNamesMap = {
-            "all": "🌟 باقة شاملة (كل المواد)",
-            "law.html": "⚖️ قانون فقط",
-            "thinking.html": "💡 تفكير فقط",
-            "english.html": "🔤 إنجليزي فقط",
-            "economy.html": "📉 اقتصاد فقط",
-            "subject5.html": "📋 مادة 5 فقط"
+            "all": " باقة شاملة (كل المواد)",
+            "law.html": " قانون فقط",
+            "thinking.html": " تفكير فقط",
+            "english.html": " إنجليزي فقط",
+            "economy.html": " اقتصاد فقط",
+            "subject5.html": " مادة 5 فقط"
         };
 
         function renderAdminCodesList() {
             const container = document.getElementById("codes-list");
             if (rulesError) {
                 container.innerHTML = `<div class="bg-rose-500/20 border border-rose-400/40 rounded-xl p-3 text-xs text-rose-200 leading-relaxed">
-                    ⚠️ <b>تنبيه هام:</b> تأكد من ضبط <b>Rules</b> في صفحة Firestore Database على <code>allow read, write: if true;</code> ثم اضغط <b>Publish</b>.
+                     <b>تنبيه هام:</b> تأكد من ضبط <b>Rules</b> في صفحة Firestore Database على <code>allow read, write: if true;</code> ثم اضغط <b>Publish</b>.
                 </div>`;
                 return;
             }
@@ -1746,7 +1828,7 @@
             container.innerHTML = keys.map(k => {
                 const item = cloudCodesCache[k];
                 const isLocked = !!item.lockedDevice;
-                const pkgLabel = subjectNamesMap[item.allowedSubject || "all"] || "🌟 باقة شاملة";
+                const pkgLabel = subjectNamesMap[item.allowedSubject || "all"] || " باقة شاملة";
                 return `
                     <div class="bg-white/5 border border-white/10 rounded-xl p-2.5 flex items-center justify-between gap-2">
                         <div>
@@ -1754,13 +1836,13 @@
                                 <span class="font-mono font-black text-xs sm:text-sm text-cyan-300 select-all">${item.code}</span>
                                 <span class="text-[9px] px-2 py-0.5 rounded-full font-bold bg-purple-500/20 text-purple-300 border border-purple-400/30">${pkgLabel}</span>
                                 <span class="text-[10px] px-2 py-0.5 rounded-full font-bold ${isLocked ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">
-                                    ${isLocked ? '🔒 مفعل (' + (item.studentName || item.note) + ')' : '🟢 متاح'}
+                                    ${isLocked ? ' مفعل (' + (item.studentName || item.note) + ')' : ' متاح'}
                                 </span>
                             </div>
                             <div class="text-[10px] text-slate-400 mt-0.5">المشتري: ${item.note}</div>
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
-                            ${isLocked ? `<button onclick="unlockDevice('${item.code}')" class="bg-amber-500/20 text-amber-300 px-2 py-1 rounded-lg text-[10px] font-bold">🔓 فك</button>` : ''}
+                            ${isLocked ? `<button onclick="unlockDevice('${item.code}')" class="bg-amber-500/20 text-amber-300 px-2 py-1 rounded-lg text-[10px] font-bold"> فك</button>` : ''}
                             <button onclick="deleteCloudCode('${item.code}')" class="bg-rose-500/20 text-rose-300 px-2.5 py-1 rounded-lg text-[10px] font-bold">حذف</button>
                         </div>
                     </div>

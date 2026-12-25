@@ -1,0 +1,164 @@
+rules_version = '2';
+
+// ============================================================================
+//  basmagia-db — قواعد المرحلة الثالثة (بعد تحويل الأدمن لتسجيل دخول حقيقي)
+//  **مش منشورة، ومش جاهزة للنشر لوحدها.**
+//
+//  قبل النشر لازم:
+//   1) Firebase Console → Authentication → Sign-in method:
+//        - Anonymous (للطلبة: جلسة صامتة، مش حساب)
+//        - Email/Password (للإدارة)
+//   2) Authentication → Users → Add user (إيميل الإدارة + باسورد قوي)
+//   3) إنشاء مستند: admins/{UID حساب الأدمن}  (أي محتوى، المستند نفسه هو الصلاحية)
+//   4) تعديل صفحات الموقع: signInAnonymously() عند التحميل، ودخول الأدمن بالإيميل.
+//  لحد ما الخطوة (4) تتعمل، نشر الملف ده هيقفل الكتابة على الطلبة.
+//
+//  مجموعة questions (أسئلة الاختبارات وإجاباتها) مقفولة تمامًا على أي متصفح،
+//  والوصول ليها من دوال السيرفر بس (api/questions.js و api/grade.js) بمفتاح خدمة.
+// ============================================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function changedKeys() {
+      return request.resource.data.diff(resource.data).affectedKeys();
+    }
+
+    // جدول الأدمن: مستند لكل UID. مفيش كتابة من المتصفح.
+    match /admins/{uid} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
+    // إعدادات المنصة: قراءة عامة، كتابة للأدمن
+    match /platform_settings/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // بانرات الأفلييت
+    match /affiliate_banners/{bannerId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // لوحة الدرجات: قراءة عامة، كتابة لطالب مسجل ببيانات سليمة، حذف للأدمن
+    function validLeaderboardEntry() {
+      return request.resource.data.keys().hasOnly(
+               ['studentName','subject','score','total','pct','timeStr','dateStr','timestamp'])
+        && request.resource.data.studentName is string
+        && request.resource.data.studentName.size() <= 80
+        && request.resource.data.subject is string
+        && request.resource.data.subject.size() <= 80
+        && request.resource.data.score is number
+        && request.resource.data.total is number
+        && request.resource.data.pct is number
+        && request.resource.data.score >= 0
+        && request.resource.data.total > 0
+        && request.resource.data.total <= 500
+        && request.resource.data.score <= request.resource.data.total
+        && request.resource.data.pct >= 0
+        && request.resource.data.pct <= 100
+        && request.resource.data.timestamp is number;
+    }
+
+    match /leaderboard/{entryId} {
+      allow read: if true;
+      allow create, update: if isSignedIn() && validLeaderboardEntry();
+      allow delete: if isAdmin();
+    }
+
+    // زيارات الموقع: الطالب بيكتب، والأدمن بس بيقرا
+    function validVisit() {
+      return request.resource.data.keys().hasOnly(
+               ['timestamp','dateStr','timeStr','deviceId','studentName','deviceType','os','browser','screen','page'])
+        && request.resource.data.timestamp is number
+        && request.resource.data.deviceId is string
+        && request.resource.data.deviceId.size() <= 120
+        && request.resource.data.studentName is string
+        && request.resource.data.studentName.size() <= 80
+        && request.resource.data.page is string
+        && request.resource.data.page.size() <= 120;
+    }
+
+    match /site_visits/{visitId} {
+      allow read: if isAdmin();
+      allow create: if isSignedIn() && validVisit();
+      allow update, delete: if false;
+    }
+
+    // المتصلون الآن
+    function validOnline() {
+      return request.resource.data.keys().hasOnly(
+               ['deviceId','studentName','deviceType','page','lastSeen'])
+        && request.resource.data.deviceId is string
+        && request.resource.data.deviceId.size() <= 120
+        && request.resource.data.studentName is string
+        && request.resource.data.studentName.size() <= 80
+        && request.resource.data.lastSeen is number;
+    }
+
+    match /online_users/{deviceId} {
+      allow read: if isAdmin();
+      allow create, update: if isSignedIn() && validOnline();
+      allow delete: if false;
+    }
+
+    // آراء الطلاب: الطالب بيكتب، والأدمن بس بيقرا
+    function validFeedback() {
+      return request.resource.data.keys().hasOnly(
+               ['timestamp','dateStr','timeStr','studentName','subject','score','rating','message'])
+        && request.resource.data.timestamp is number
+        && request.resource.data.studentName is string
+        && request.resource.data.studentName.size() <= 80
+        && request.resource.data.message is string
+        && request.resource.data.message.size() > 0
+        && request.resource.data.message.size() <= 1000
+        && request.resource.data.rating is number
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5;
+    }
+
+    match /student_feedbacks/{fbId} {
+      allow read: if isAdmin();
+      allow create: if isSignedIn() && validFeedback();
+      allow update, delete: if false;
+    }
+
+    // أكواد الطلاب: الطالب بيقرا كوده بس، والأدمن بيدير الكل
+    function activationOnly() {
+      return changedKeys().hasOnly(['lockedDevice','studentName','lastLogin'])
+        && (!resource.data.keys().hasAny(['lockedDevice'])
+            || resource.data.lockedDevice == null
+            || resource.data.lockedDevice == request.resource.data.lockedDevice)
+        && request.resource.data.studentName is string
+        && request.resource.data.studentName.size() <= 80;
+    }
+
+    match /student_codes/{code} {
+      allow get: if isSignedIn();
+      allow list: if isAdmin();
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || (isSignedIn() && activationOnly());
+    }
+
+    // بنك الأسئلة: مقفول تمامًا على المتصفح. السيرفر بس (Admin SDK) بيقراه.
+    match /questions/{questionId} {
+      allow read, write: if false;
+    }
+
+    // أي مجموعة تانية: ممنوع
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

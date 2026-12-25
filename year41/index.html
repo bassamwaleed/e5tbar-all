@@ -67,6 +67,7 @@
             box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.5);
         }
     </style>
+<link rel="stylesheet" href="/naseej-theme.css">
 </head>
 <body class="flex flex-col justify-between p-3 sm:p-5">
 
@@ -80,7 +81,7 @@
     <nav class="w-full max-w-5xl mx-auto shrink-0 relative z-20">
         <div class="liquid-glass rounded-2xl px-4 py-2.5 sm:px-5 sm:py-3 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-cyan-400 to-purple-600 flex items-center justify-center text-lg shadow-lg shadow-cyan-500/20">📚</div>
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-cyan-400 to-purple-600 flex items-center justify-center text-lg shadow-lg shadow-cyan-500/20"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.5 5 4.5V18c3.5 0 5.5.5 7 2 1.5-1.5 3.5-2 7-2V4.5c-3.5 0-5.5.5-7 2z"/><path d="M12 6.5V20"/></svg></div>
                 <div>
                     <h1 class="font-black text-xs sm:text-base text-white">بنوك أسئلة الفرقة الأولى</h1>
                     <p id="student-welcome" class="text-[10px] sm:text-xs text-cyan-300 font-bold">مرحباً بك يا بطل</p>
@@ -90,7 +91,7 @@
             <div class="flex items-center gap-2">
                 <!-- زر إعداد البانر يظهر للأدمن فقط -->
                 <button id="admin-banner-btn" onclick="openBannerModal()" class="hidden bg-amber-500/20 border border-amber-400/40 text-amber-300 px-2.5 py-1.5 rounded-xl text-xs font-black hover:bg-amber-500/30 transition">
-                    📢 إدارة البانر
+                    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4l10 5V5L4 10z"/><path d="M14 8.5a3.5 3.5 0 0 1 0 7"/><path d="M7 14v4.5"/></svg> إدارة البانر
                 </button>
                 <select onchange="window.location.href=this.value" class="bg-slate-900/90 border border-white/15 rounded-xl px-2.5 py-1.5 text-xs font-bold text-white outline-none cursor-pointer">
                     <option value="../year1/index.html" selected>الفرقة الأولى</option>
@@ -111,7 +112,7 @@
         <!-- بانر الأفلييت الذكي المتنقل (مخفي تماماً إذا لم يضف الأدمن أي إعلانات) -->
         <div id="affiliate-banner-wrapper" class="hidden w-full max-w-3xl mx-auto shrink-0">
             <div class="liquid-card rounded-2xl p-1 border border-cyan-400/30 relative overflow-hidden group">
-                <span class="absolute top-2 left-2 z-10 bg-black/70 backdrop-blur-md text-[9px] font-extrabold text-cyan-300 px-2 py-0.5 rounded-full border border-white/15">عرض خاص للطلاب 🔥</span>
+                <span class="absolute top-2 left-2 z-10 bg-black/70 backdrop-blur-md text-[9px] font-extrabold text-cyan-300 px-2 py-0.5 rounded-full border border-white/15">عرض خاص للطلاب <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s5 4.5 5 9a5 5 0 0 1-10 0c0-1.6.7-2.8 1.5-3.8C9.5 9.5 12 7.5 12 3z"/></svg></span>
                 <a id="aff-link" href="#" target="_blank" rel="noopener noreferrer" class="block relative rounded-xl overflow-hidden h-16 sm:h-20 bg-slate-900/70">
                     <img id="aff-img" src="" alt="عرض" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]">
                     <div id="aff-title-bar" class="hidden absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent px-3 py-1 text-right">
@@ -126,10 +127,10 @@
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3.5">
 
             <!-- 1. مبادئ القانون -->
-            <div onclick="openSubjectModal('مبادئ القانون', '⚖️', 'law.html')" class="liquid-card cursor-pointer rounded-2xl p-3 sm:p-4 flex flex-col justify-between text-right group">
+            <div onclick="openSubjectModal('مبادئ القانون', '', 'law.html')" class="liquid-card cursor-pointer rounded-2xl p-3 sm:p-4 flex flex-col justify-between text-right group">
                 <div>
                     <div class="flex items-center justify-between mb-1.5 sm:mb-2.5">
-                        <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-lg sm:text-2xl group-hover:scale-110 transition">⚖️</div>
+                        <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-lg sm:text-2xl group-hover:scale-110 transition"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M7 20h10M12 7l-5.5 1.5L4 14h6zM12 7l5.5 1.5L20 14h-6z"/></svg></div>
                         <span class="text-[9px] sm:text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded-full font-extrabold">متاح</span>
                     </div>
                     <h2 class="font-black text-xs sm:text-base text-white group-hover:text-cyan-300 transition">مبادئ القانون</h2>
@@ -140,15 +141,15 @@
                         <span class="text-[8px] sm:text-[9px] font-bold bg-white/5 px-1.5 py-0.5 rounded text-slate-300">MCQ</span>
                         <span class="text-[8px] sm:text-[9px] font-bold bg-white/5 px-1.5 py-0.5 rounded text-slate-300">T/F</span>
                     </div>
-                    <span class="text-[11px] text-cyan-300 font-black">ابدأ ←</span>
+                    <span class="text-[11px] text-cyan-300 font-black">ابدأ <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
                 </div>
             </div>
 
             <!-- 2. التفكير الابتكاري -->
-            <div onclick="openSubjectModal('التفكير الابتكاري', '💡', 'thinking.html')" class="liquid-card cursor-pointer rounded-2xl p-3 sm:p-4 flex flex-col justify-between text-right group">
+            <div onclick="openSubjectModal('التفكير الابتكاري', '', 'thinking.html')" class="liquid-card cursor-pointer rounded-2xl p-3 sm:p-4 flex flex-col justify-between text-right group">
                 <div>
                     <div class="flex items-center justify-between mb-1.5 sm:mb-2.5">
-                        <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-purple-500/15 border border-purple-400/30 flex items-center justify-center text-lg sm:text-2xl group-hover:scale-110 transition">💡</div>
+                        <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-purple-500/15 border border-purple-400/30 flex items-center justify-center text-lg sm:text-2xl group-hover:scale-110 transition"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17h6M10 20h4"/><path d="M12 3a6 6 0 0 1 3.5 10.9c-.6.5-1 1.2-1 2.1h-5c0-.9-.4-1.6-1-2.1A6 6 0 0 1 12 3z"/></svg></div>
                         <span class="text-[9px] sm:text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded-full font-extrabold">متاح</span>
                     </div>
                     <h2 class="font-black text-xs sm:text-base text-white group-hover:text-cyan-300 transition">التفكير الابتكاري</h2>
@@ -159,15 +160,15 @@
                         <span class="text-[8px] sm:text-[9px] font-bold bg-white/5 px-1.5 py-0.5 rounded text-slate-300">MCQ</span>
                         <span class="text-[8px] sm:text-[9px] font-bold bg-white/5 px-1.5 py-0.5 rounded text-slate-300">T/F</span>
                     </div>
-                    <span class="text-[11px] text-cyan-300 font-black">ابدأ ←</span>
+                    <span class="text-[11px] text-cyan-300 font-black">ابدأ <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
                 </div>
             </div>
 
             <!-- 3. اللغة الإنجليزية -->
-            <div onclick="openSubjectModal('اللغة الإنجليزية', '🔤', 'english.html')" class="liquid-card cursor-pointer rounded-2xl p-3 sm:p-4 flex flex-col justify-between text-right group">
+            <div onclick="openSubjectModal('اللغة الإنجليزية', '', 'english.html')" class="liquid-card cursor-pointer rounded-2xl p-3 sm:p-4 flex flex-col justify-between text-right group">
                 <div>
                     <div class="flex items-center justify-between mb-1.5 sm:mb-2.5">
-                        <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-blue-500/15 border border-blue-400/30 flex items-center justify-center text-lg sm:text-2xl group-hover:scale-110 transition">🔤</div>
+                        <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-blue-500/15 border border-blue-400/30 flex items-center justify-center text-lg sm:text-2xl group-hover:scale-110 transition"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6.5V5h14v1.5M12 5v14M9 19h6"/></svg></div>
                         <span class="text-[9px] sm:text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded-full font-extrabold">متاح</span>
                     </div>
                     <h2 class="font-black text-xs sm:text-base text-white group-hover:text-cyan-300 transition">اللغة الإنجليزية</h2>
@@ -178,15 +179,15 @@
                         <span class="text-[8px] sm:text-[9px] font-bold bg-white/5 px-1.5 py-0.5 rounded text-slate-300">MCQ</span>
                         <span class="text-[8px] sm:text-[9px] font-bold bg-white/5 px-1.5 py-0.5 rounded text-slate-300">T/F</span>
                     </div>
-                    <span class="text-[11px] text-cyan-300 font-black">ابدأ ←</span>
+                    <span class="text-[11px] text-cyan-300 font-black">ابدأ <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
                 </div>
             </div>
 
             <!-- 4. مبادئ الاقتصاد -->
-            <div onclick="openSubjectModal('مبادئ الاقتصاد', '📉', 'economy.html')" class="liquid-card cursor-pointer rounded-2xl p-3 sm:p-4 flex flex-col justify-between text-right group">
+            <div onclick="openSubjectModal('مبادئ الاقتصاد', '', 'economy.html')" class="liquid-card cursor-pointer rounded-2xl p-3 sm:p-4 flex flex-col justify-between text-right group">
                 <div>
                     <div class="flex items-center justify-between mb-1.5 sm:mb-2.5">
-                        <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-lg sm:text-2xl group-hover:scale-110 transition">📉</div>
+                        <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-lg sm:text-2xl group-hover:scale-110 transition"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5l6 6 4-4 7 7"/><path d="M20.5 16.5v-4h-4"/></svg></div>
                         <span class="text-[9px] sm:text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded-full font-extrabold">متاح</span>
                     </div>
                     <h2 class="font-black text-xs sm:text-base text-white group-hover:text-cyan-300 transition">مبادئ الاقتصاد</h2>
@@ -197,15 +198,15 @@
                         <span class="text-[8px] sm:text-[9px] font-bold bg-white/5 px-1.5 py-0.5 rounded text-slate-300">MCQ</span>
                         <span class="text-[8px] sm:text-[9px] font-bold bg-white/5 px-1.5 py-0.5 rounded text-slate-300">T/F</span>
                     </div>
-                    <span class="text-[11px] text-cyan-300 font-black">ابدأ ←</span>
+                    <span class="text-[11px] text-cyan-300 font-black">ابدأ <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
                 </div>
             </div>
 
             <!-- 5. المادة الخامسة -->
-            <div onclick="openSubjectModal('المادة الخامسة (مبادئ الإدارة)', '📋', 'subject5.html')" class="liquid-card cursor-pointer rounded-2xl p-3 sm:p-4 flex flex-col justify-between text-right col-span-2 sm:col-span-2 group">
+            <div onclick="openSubjectModal('المادة الخامسة (مبادئ الإدارة)', '', 'subject5.html')" class="liquid-card cursor-pointer rounded-2xl p-3 sm:p-4 flex flex-col justify-between text-right col-span-2 sm:col-span-2 group">
                 <div>
                     <div class="flex items-center justify-between mb-1.5 sm:mb-2.5">
-                        <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-lg sm:text-2xl group-hover:scale-110 transition">📋</div>
+                        <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-lg sm:text-2xl group-hover:scale-110 transition"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4.5" width="12" height="16" rx="2"/><path d="M9.5 4.5V3h5v1.5"/><path d="M9 10h6M9 13.5h6M9 17h4"/></svg></div>
                         <span class="text-[9px] sm:text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded-full font-extrabold">متاح</span>
                     </div>
                     <h2 class="font-black text-xs sm:text-base text-white group-hover:text-cyan-300 transition">المادة الخامسة (مبادئ الإدارة)</h2>
@@ -216,7 +217,7 @@
                         <span class="text-[8px] sm:text-[9px] font-bold bg-white/5 px-1.5 py-0.5 rounded text-slate-300">MCQ</span>
                         <span class="text-[8px] sm:text-[9px] font-bold bg-white/5 px-1.5 py-0.5 rounded text-slate-300">T/F</span>
                     </div>
-                    <span class="text-[11px] text-cyan-300 font-black">ابدأ الاختبار الآن ←</span>
+                    <span class="text-[11px] text-cyan-300 font-black">ابدأ الاختبار الآن <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
                 </div>
             </div>
 
@@ -226,18 +227,18 @@
     <!-- نافذة اختيار نوع الامتحان الاحترافية -->
     <div id="quiz-type-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden items-center justify-center p-4">
         <div class="liquid-glass rounded-3xl p-5 sm:p-6 w-full max-w-sm text-center border border-cyan-400/40 relative">
-            <button onclick="closeSubjectModal()" class="absolute top-4 left-4 bg-white/10 hover:bg-rose-500/30 text-white w-8 h-8 rounded-full text-xs font-black">✕</button>
-            <div id="modal-sub-icon" class="w-14 h-14 rounded-2xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-3xl mx-auto mb-3">📚</div>
+            <button onclick="closeSubjectModal()" class="absolute top-4 left-4 bg-white/10 hover:bg-rose-500/30 text-white w-8 h-8 rounded-full text-xs font-black"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            <div id="modal-sub-icon" class="w-14 h-14 rounded-2xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-3xl mx-auto mb-3"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.5 5 4.5V18c3.5 0 5.5.5 7 2 1.5-1.5 3.5-2 7-2V4.5c-3.5 0-5.5.5-7 2z"/><path d="M12 6.5V20"/></svg></div>
             <h3 id="modal-sub-title" class="text-lg font-black text-white mb-1">اسم المادة</h3>
             <p class="text-xs text-slate-400 mb-5">اختر نظام الأسئلة الذي ترغب في التدرب عليه:</p>
 
             <div class="space-y-2.5">
                 <a id="modal-mcq-link" href="#" class="glow-btn w-full py-3.5 rounded-2xl font-black text-xs sm:text-sm text-white flex items-center justify-center gap-2 transition hover:scale-[1.02]">
-                    <span>📝</span>
+                    <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 4.5l4 4L9 19H5v-4z"/><path d="M13.5 6.5l4 4"/></svg></span>
                     <span>أسئلة الاختيار من متعدد (MCQ)</span>
                 </a>
                 <a id="modal-tf-link" href="#" class="bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 w-full py-3.5 rounded-2xl font-black text-xs sm:text-sm flex items-center justify-center gap-2 transition hover:scale-[1.02]">
-                    <span>✅</span>
+                    <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></span>
                     <span>أسئلة الصواب والخطأ (T/F)</span>
                 </a>
             </div>
@@ -249,18 +250,18 @@
         <div class="liquid-glass rounded-3xl p-4 sm:p-6 w-full max-w-lg max-h-[90dvh] flex flex-col justify-between overflow-hidden border border-amber-400/40">
             <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-3 shrink-0">
                 <div>
-                    <h2 class="text-sm sm:text-base font-black text-amber-300">📢 إدارة بانرات الأفلييت المتعددة</h2>
+                    <h2 class="text-sm sm:text-base font-black text-amber-300"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4l10 5V5L4 10z"/><path d="M14 8.5a3.5 3.5 0 0 1 0 7"/><path d="M7 14v4.5"/></svg> إدارة بانرات الأفلييت المتعددة</h2>
                     <p class="text-[10px] text-slate-400">أضف صورة بصورة مع رابطها وستتنقل تلقائياً للطلاب</p>
                 </div>
-                <button onclick="closeBannerModal()" class="bg-rose-500/20 text-rose-300 px-3 py-1 rounded-xl text-xs font-bold">إغلاق ✕</button>
+                <button onclick="closeBannerModal()" class="bg-rose-500/20 text-rose-300 px-3 py-1 rounded-xl text-xs font-bold">إغلاق <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
             </div>
 
             <div class="bg-slate-900/90 border border-white/10 rounded-2xl p-3 mb-3 shrink-0 space-y-2.5 text-right">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <div>
-                        <label class="block text-[11px] font-bold text-cyan-300 mb-1">1️⃣ اختر صورة من جهازك مباشرة:</label>
+                        <label class="block text-[11px] font-bold text-cyan-300 mb-1">1⃣ اختر صورة من جهازك مباشرة:</label>
                         <label class="cursor-pointer bg-cyan-500/15 hover:bg-cyan-500/25 border border-dashed border-cyan-400/50 rounded-xl px-3 py-2 flex items-center justify-center gap-2 text-xs font-bold text-cyan-200 transition">
-                            <span>📁 استعراض الصور من جهازك</span>
+                            <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5A2 2 0 0 1 5.5 5.5h4l2 2.5h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg> استعراض الصور من جهازك</span>
                             <input type="file" id="ad-img-file" accept="image/*" class="hidden" onchange="handleImageUpload(event)">
                         </label>
                     </div>
@@ -273,13 +274,13 @@
                 <div id="upload-preview-box" class="hidden items-center justify-between bg-white/5 border border-emerald-400/30 rounded-xl p-2">
                     <div class="flex items-center gap-2">
                         <img id="upload-preview-img" src="" class="w-14 h-9 rounded-lg object-cover border border-white/10">
-                        <span class="text-[11px] font-bold text-emerald-300">✅ تم تجهيز الصورة للرفع</span>
+                        <span class="text-[11px] font-bold text-emerald-300"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg> تم تجهيز الصورة للرفع</span>
                     </div>
                     <button type="button" onclick="clearSelectedImage()" class="text-[10px] bg-rose-500/20 text-rose-300 px-2 py-1 rounded-lg font-bold">إلغاء</button>
                 </div>
 
                 <div>
-                    <label class="block text-[11px] font-bold text-slate-300 mb-1">2️⃣ رابط الأفلييت (Affiliate Link):</label>
+                    <label class="block text-[11px] font-bold text-slate-300 mb-1">2⃣ رابط الأفلييت (Affiliate Link):</label>
                     <input type="url" id="ad-target-url" placeholder="https://..." class="liquid-input w-full rounded-lg px-2.5 py-1.5 text-xs text-cyan-300 outline-none" dir="ltr">
                 </div>
                 <div class="flex gap-2">
@@ -297,8 +298,8 @@
     <!-- الفوتر -->
     <footer class="w-full max-w-5xl mx-auto shrink-0 relative z-20">
         <div class="liquid-glass rounded-2xl px-4 py-2.5 flex items-center justify-between text-xs">
-            <span class="font-bold text-white">تصميم وتطوير: بسام وليد ⚡</span>
-            <a href="../index.html" class="text-cyan-300 font-bold hover:underline">← العودة لصفحة الدخول</a>
+            <span class="font-bold text-white">تصميم وتطوير: بسام وليد <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 13.5h6L11 21l8-10.5h-6z"/></svg></span>
+            <a href="../index.html" class="text-cyan-300 font-bold hover:underline"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> العودة لصفحة الدخول</a>
         </div>
     </footer>
 

@@ -1,0 +1,279 @@
+@font-face{font-family:'Readex Pro';font-style:normal;font-weight:300;font-display:swap;
+src:url('/fonts/readex-arabic-300.woff2') format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;}
+@font-face{font-family:'Readex Pro';font-style:normal;font-weight:300;font-display:swap;
+src:url('/fonts/readex-latin-300.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Readex Pro';font-style:normal;font-weight:400;font-display:swap;
+src:url('/fonts/readex-arabic-400.woff2') format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;}
+@font-face{font-family:'Readex Pro';font-style:normal;font-weight:400;font-display:swap;
+src:url('/fonts/readex-latin-400.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Readex Pro';font-style:normal;font-weight:500;font-display:swap;
+src:url('/fonts/readex-arabic-500.woff2') format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;}
+@font-face{font-family:'Readex Pro';font-style:normal;font-weight:500;font-display:swap;
+src:url('/fonts/readex-latin-500.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Readex Pro';font-style:normal;font-weight:600;font-display:swap;
+src:url('/fonts/readex-arabic-600.woff2') format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;}
+@font-face{font-family:'Readex Pro';font-style:normal;font-weight:600;font-display:swap;
+src:url('/fonts/readex-latin-600.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Readex Pro';font-style:normal;font-weight:700;font-display:swap;
+src:url('/fonts/readex-arabic-700.woff2') format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;}
+@font-face{font-family:'Readex Pro';font-style:normal;font-weight:700;font-display:swap;
+src:url('/fonts/readex-latin-700.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+
+
+/* ============================================================
+   منصة البصمجية — نظام تصميم نسيج (v2)
+   بيج دافي + طين + ذهبي، خط IBM Plex Sans Arabic، شبكة 8px
+   ============================================================ */
+
+:root{
+  --sand:#F5EDE4;
+  --cream:#FBF6F0;
+  --paper:#FFFFFF;
+  --ink:#443229;
+  --deep:#33241E;
+  --clay:#A65B3E;
+  --clay-dark:#8C4A33;
+  --gold:#B08A57;
+  --muted:#8A7566;
+  --line:rgba(68,50,41,.10);
+  --line-strong:rgba(68,50,41,.18);
+  --ok:#4E7A5A;
+  --bad:#A03A24;
+  --shadow-sm:0 1px 2px rgba(51,36,30,.04);
+  --shadow:0 6px 20px rgba(51,36,30,.06);
+  --shadow-lg:0 14px 36px rgba(51,36,30,.08);
+  --radius:14px;
+}
+
+html,body{
+  font-family:'Readex Pro','IBM Plex Sans Arabic',system-ui,sans-serif !important;
+  background:var(--sand) !important;
+  color:var(--ink) !important;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  letter-spacing:0;
+}
+
+/* ===== الأيقونات ===== */
+.ic{
+  width:20px;height:20px;flex:none;display:inline-block;
+  vertical-align:-4px;margin-inline-end:6px;
+  color:currentColor;
+}
+button .ic,a .ic,span .ic{vertical-align:-4px;}
+.ic:only-child{margin-inline-end:0;}
+
+/* ===== الخلفية ===== */
+.ambient-canvas{
+  background:linear-gradient(180deg,#F8F2EB 0%,#F5EDE4 100%) !important;
+}
+.orb,.orb-1,.orb-2,.orb-3{display:none !important;}
+.bg-grid-mesh{display:none !important;}
+
+/* ===== الأسطح ===== */
+.liquid-glass{
+  background:var(--paper) !important;
+  border:1px solid var(--line) !important;
+  box-shadow:var(--shadow) !important;
+  backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
+  border-radius:20px !important;
+}
+.liquid-card{
+  background:var(--paper) !important;
+  border:1px solid var(--line) !important;
+  box-shadow:var(--shadow-sm) !important;
+  backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
+}
+.liquid-card:hover{border-color:var(--line-strong) !important;transform:none !important;}
+
+.liquid-input{
+  background:var(--cream) !important;
+  border:1px solid var(--line) !important;
+  color:var(--ink) !important;
+  box-shadow:none !important;
+}
+.liquid-input::placeholder{color:#A89384 !important;}
+.liquid-input:focus{
+  border-color:var(--clay) !important;
+  background:#fff !important;
+  box-shadow:0 0 0 3px rgba(166,91,62,.10) !important;
+}
+
+.setup-box{
+  background:var(--paper) !important;
+  border:1px solid var(--line) !important;
+  color:var(--ink) !important;
+  box-shadow:none !important;
+}
+.setup-box.active{
+  background:#F8EFE7 !important;
+  border-color:var(--clay) !important;
+  color:var(--clay-dark) !important;
+  box-shadow:none !important;
+}
+
+.option-btn{
+  background:var(--paper) !important;
+  border:1px solid var(--line) !important;
+  color:var(--ink) !important;
+}
+.option-btn:hover:not(:disabled){
+  background:var(--cream) !important;
+  border-color:var(--line-strong) !important;
+  transform:none !important;
+}
+.option-btn.correct{background:#EEF4EF !important;border-color:#8FB49A !important;color:#2F5D3A !important;}
+.option-btn.wrong{background:#F9EDE9 !important;border-color:#D2A091 !important;color:#8B2A18 !important;}
+
+/* أزرار مسطّحة بدون تدرّج */
+.glow-btn,.free-btn{
+  background:var(--clay) !important;
+  box-shadow:var(--shadow-sm) !important;
+  color:#FFFBF7 !important;
+}
+.glow-btn:hover,.free-btn:hover{background:var(--clay-dark) !important;transform:none !important;}
+.bg-gradient-to-r,.bg-gradient-to-tr,.bg-gradient-to-br,.bg-gradient-to-b,.bg-gradient-to-t{
+  background-image:none !important;
+}
+
+.text-gradient{
+  background:none !important;
+  -webkit-text-fill-color:currentColor !important;
+  color:var(--deep) !important;
+}
+
+/* ===== أدوات Tailwind: الألوان ===== */
+.text-white{color:var(--deep) !important;}
+.text-slate-100,.text-slate-200{color:var(--ink) !important;}
+.text-slate-300{color:#5A463B !important;}
+.text-slate-400{color:var(--muted) !important;}
+.text-slate-500{color:#9A8577 !important;}
+.text-slate-950{color:#FFFBF7 !important;}
+
+.bg-slate-900,.bg-slate-900\/90,.bg-slate-900\/80,.bg-slate-900\/75,
+.bg-slate-800,.bg-slate-950,.bg-slate-950\/80,.bg-slate-950\/60{background:var(--paper) !important;}
+.bg-white\/5{background:rgba(68,50,41,.035) !important;}
+.bg-white\/10,.bg-white\/15{background:rgba(68,50,41,.06) !important;}
+.bg-black\/20,.bg-black\/40,.bg-black\/60,.bg-black\/80{background:rgba(51,36,30,.32) !important;}
+
+.border-white\/10,.border-white\/15,.border-white\/20,.border-white\/25{border-color:var(--line) !important;}
+
+.text-cyan-200,.text-cyan-300,.text-cyan-400{color:var(--clay-dark) !important;}
+.text-blue-300,.text-indigo-300,.text-purple-300,.text-violet-300,.text-sky-300,.text-teal-300,.text-fuchsia-300{color:var(--clay) !important;}
+.bg-cyan-500,.bg-cyan-500\/20,.bg-cyan-500\/25,.bg-blue-500{background:rgba(166,91,62,.10) !important;}
+.border-cyan-400\/30,.border-cyan-400\/35,.border-cyan-400\/40,.border-cyan-400\/50,.border-cyan-400\/75{border-color:rgba(166,91,62,.30) !important;}
+.bg-cyan-500\/15,.bg-cyan-400\/10,.bg-sky-500\/15,.bg-sky-400\/10,.bg-teal-500\/15,.bg-teal-400\/10{background:rgba(166,91,62,.08) !important;}
+.border-cyan-500\/25,.border-sky-400\/30,.border-teal-400\/30{border-color:rgba(166,91,62,.24) !important;}
+
+.text-emerald-300,.text-emerald-400{color:var(--ok) !important;}
+.bg-emerald-500,.bg-emerald-600,.bg-teal-500{background:var(--clay) !important;color:#FFFBF7 !important;}
+.bg-emerald-500\/10,.bg-emerald-500\/15,.bg-emerald-500\/20{background:rgba(176,138,87,.12) !important;}
+.text-emerald-300{color:var(--gold) !important;}
+.border-emerald-400\/30,.border-emerald-400\/40,.border-emerald-500\/25,.border-emerald-500\/30,.border-emerald-500\/40{border-color:rgba(176,138,87,.34) !important;}
+
+.text-amber-300,.text-amber-400{color:var(--gold) !important;}
+.bg-amber-500\/20{background:rgba(176,138,87,.12) !important;}
+.border-amber-400\/30,.border-amber-400\/40{border-color:rgba(176,138,87,.34) !important;}
+
+.text-rose-300,.text-rose-400{color:var(--bad) !important;}
+.bg-rose-500\/20{background:rgba(160,58,36,.07) !important;}
+.border-rose-400\/30,.border-rose-400\/40,.border-rose-500\/30,.border-rose-500\/40{border-color:rgba(160,58,36,.26) !important;}
+
+.bg-purple-500\/10,.bg-purple-500\/15,.bg-violet-500\/10,.bg-violet-500\/15,
+.bg-cyan-500\/10,.bg-blue-500\/10,.bg-blue-500\/15,.bg-indigo-500\/15{background:rgba(166,91,62,.07) !important;}
+
+/* زر الخروج: هادي مش أحمر */
+button[onclick="logout()"]{
+  background:transparent !important;
+  border-color:var(--line-strong) !important;
+  color:var(--muted) !important;
+}
+button[onclick="logout()"]:hover{background:rgba(68,50,41,.04) !important;color:var(--ink) !important;}
+
+/* ===== المقاسات: سلّم طباعي واضح ===== */
+.text-\[9px\]{font-size:10px !important;}
+.text-\[10px\]{font-size:11px !important;}
+.text-\[11px\]{font-size:12px !important;}
+.text-xs{font-size:12.5px !important;line-height:1.6 !important;}
+.text-sm{font-size:14px !important;line-height:1.7 !important;}
+.text-base{font-size:16px !important;}
+.text-lg{font-size:17px !important;line-height:1.5 !important;}
+.text-xl{font-size:19px !important;line-height:1.45 !important;}
+.text-2xl{font-size:24px !important;line-height:1.35 !important;}
+.text-3xl{font-size:28px !important;line-height:1.3 !important;}
+
+h1,h2,h3,h4{color:var(--deep);font-weight:600;letter-spacing:0;}
+h1{font-weight:700;}
+
+/* الحواف: أنعم ومتسقة */
+.rounded-lg{border-radius:10px !important;}
+.rounded-xl{border-radius:12px !important;}
+.rounded-2xl{border-radius:16px !important;}
+.rounded-3xl{border-radius:20px !important;}
+
+/* الظلال: أخف */
+.shadow,.shadow-md,.shadow-lg,.shadow-xl,.shadow-2xl{box-shadow:var(--shadow-sm) !important;}
+
+header div:first-child{flex-wrap:wrap !important;row-gap:6px !important;}
+header a,header button{white-space:nowrap;}
+[class*="blur-3xl"],[class*="blur-2xl"]{display:none !important;}
+
+/* أيقونة كعنصر مباشر داخل صف flex بتقسّم النص لصناديق منفصلة — نخفيها هناك */
+
+/* سلاسة الحركة */
+a,button,input,select,textarea,.setup-box,.option-btn,.liquid-card,.liquid-glass,.tab{
+  transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,opacity .18s ease !important;
+}
+:focus-visible{outline:2px solid rgba(166,91,62,.45) !important;outline-offset:2px !important;}
+hr,.divide-y > *{border-color:var(--line) !important;}
+main{gap:16px !important;}
+
+/* الهيدر: يلفّ على سطرين على الموبايل بدل التداخل */
+header > .liquid-glass{flex-wrap:wrap !important;row-gap:8px !important;}
+
+/* نصوص فاتحة كانت مخصصة للدارك */
+.text-white\/70,.text-white\/80,.text-white\/90{color:var(--ink) !important;}
+.text-cyan-100,.text-cyan-50,.text-emerald-100,.text-amber-100,.text-slate-50{color:var(--clay-dark) !important;}
+
+@media (max-width:640px){
+  header > div > div:first-child{flex:1 1 100% !important;}
+  header > div > div:last-child{flex:1 1 100% !important;justify-content:flex-start !important;}
+}
+
+/* شرائح الهيدر تلف كمان بدل ما تتقطع */
+header > div > div:last-child{flex-wrap:wrap !important;justify-content:flex-start !important;}
+/* أزرار كانت متدرجة وفقدت خلفيتها */
+a[class*="bg-gradient"],button[class*="bg-gradient"]{background-color:var(--clay) !important;color:#FFFBF7 !important;border-color:var(--clay) !important;}
+/* الأيقونات: لون مضمون يبان */
+.ic{color:var(--clay) !important;}
+.glow-btn .ic,.free-btn .ic,a[class*="bg-gradient"] .ic,button[class*="bg-gradient"] .ic{color:#FFFBF7 !important;}
+
+/* حدود بنفسجية متبقية → طين */
+.border-purple-400\/30,.border-purple-400\/40,.border-violet-400\/30,.border-indigo-400\/30,.border-blue-400\/30,.border-blue-400\/40,.border-sky-400\/30{border-color:rgba(166,91,62,.22) !important;}
+#avail-count{white-space:nowrap;}
+
+/* ضمان ظهور الأيقونات */
+svg.ic{stroke:var(--clay) !important;color:var(--clay) !important;}
+.glow-btn svg.ic,.free-btn svg.ic,a[class*="bg-gradient"] svg.ic,button[class*="bg-gradient"] svg.ic{stroke:#FFFBF7 !important;color:#FFFBF7 !important;}
+svg.ic{stroke-width:1.75 !important;}
+
+/* صفحة المواد: توسيط المحتوى عموديًا بدل ما يبقى ملزوق فوق */
+main.justify-start{justify-content:flex-start !important;padding-top:12px !important;padding-bottom:12px !important;}
+main.justify-start::before,main.justify-start::after{content:none !important;}
+main.justify-start > *{margin-block:0 !important;}
+main.justify-start > .grid{flex:1 1 auto !important;align-content:space-evenly !important;grid-auto-rows:minmax(min-content,168px) !important;row-gap:6px !important;}
+
+/* شريط أدوات الامتحان: نشيل الإطار الفاضي ونسيب الشرائح لوحدها */
+#quiz-stage > div:first-child{background:transparent !important;border:0 !important;padding:0 0 2px !important;}
+main > *{flex-shrink:0 !important;}
+
+/* اسم المادة في شاشة الامتحان: يبان كامل بدل ما يتقص */
+header h1.truncate,h1.truncate{white-space:normal !important;overflow:visible !important;text-overflow:clip !important;line-height:1.5 !important;}
+header h1{max-width:none !important;}
+/* زر حفظ السؤال: النجمة تبان واضحة مش باهتة */
+#bookmark-btn{opacity:1 !important;border-color:var(--line) !important;background:var(--cream) !important;}
+#bookmark-btn svg.ic{stroke:var(--clay) !important;}
+@media (max-width:640px){
+  div:has(> h1.truncate){flex-wrap:wrap !important;row-gap:10px !important;}
+  h1.truncate{flex:1 1 100% !important;order:-1;min-width:0 !important;text-align:center !important;padding-bottom:2px !important;}
+}

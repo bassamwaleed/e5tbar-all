@@ -1,0 +1,8 @@
+{
+  "name": "e5tbar-all",
+  "private": true,
+  "description": "منصة e5tbar — الموقع + دوال السيرفر (Vercel functions) لتحميل الأسئلة وتصحيحها",
+  "dependencies": {
+    "firebase-admin": "^13.10.0"
+  }
+}

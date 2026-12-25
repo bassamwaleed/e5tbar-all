@@ -45,64 +45,65 @@
         .option-btn.wrong { background: rgba(244,63,94,0.25) !important; border-color: #f43f5e !important; color: #fda4af !important; }
         .glow-btn { background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 50%, #8b5cf6 100%); box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.5); }
     </style>
+<link rel="stylesheet" href="/naseej-theme.css">
 </head>
 <body class="p-3 flex flex-col items-center justify-center">
 
-    <!-- 📢 شريط الإشعارات العاجل (Live Broadcast) -->
+    <!--  شريط الإشعارات العاجل (Live Broadcast) -->
     <div id="live-broadcast-bar" class="hidden w-full max-w-2xl mx-auto bg-gradient-to-r from-rose-500/90 via-purple-600/90 to-cyan-500/90 border border-white/25 text-white text-[11px] sm:text-xs font-black py-1.5 px-3.5 text-center z-50 shadow-lg shrink-0 mb-2 rounded-2xl flex items-center justify-between gap-2">
         <span id="live-broadcast-text" class="truncate mx-auto"></span>
-        <button onclick="document.getElementById('live-broadcast-bar').classList.add('hidden')" class="text-white/80 hover:text-white text-[10px] font-black px-1.5 rounded bg-black/20 shrink-0">✕</button>
+        <button onclick="document.getElementById('live-broadcast-bar').classList.add('hidden')" class="text-white/80 hover:text-white text-[10px] font-black px-1.5 rounded bg-black/20 shrink-0"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
 
     <div class="ambient-canvas"><div class="orb-1"></div><div class="orb-2"></div></div>
 
     <div class="liquid-glass rounded-3xl p-4 sm:p-6 w-full max-w-2xl max-h-[95dvh] flex flex-col justify-between overflow-hidden relative z-10 flex-1">
         <div class="flex items-center justify-between gap-2 pb-3 mb-2.5 border-b border-white/10 shrink-0">
-            <a href="index.html" class="bg-white/5 hover:bg-white/10 border border-white/10 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition">→ مواد الفرقة</a>
-            <h1 class="text-sm sm:text-lg font-black text-cyan-300 truncate">📋 المادة الخامسة (مبادئ الإدارة)</h1>
-            <button id="reopen-setup" onclick="openSetup()" class="hidden bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black hover:bg-cyan-500/30 transition">⚙️ الإعدادات</button>
+            <a href="index.html" class="bg-white/5 hover:bg-white/10 border border-white/10 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> مواد الفرقة</a>
+            <h1 class="text-sm sm:text-lg font-black text-cyan-300 truncate"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4.5" width="12" height="16" rx="2"/><path d="M9.5 4.5V3h5v1.5"/><path d="M9 10h6M9 13.5h6M9 17h4"/></svg> المادة الخامسة (مبادئ الإدارة)</h1>
+            <button id="reopen-setup" onclick="openSetup()" class="hidden bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black hover:bg-cyan-500/30 transition"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.5-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4.6a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4z"/></svg> الإعدادات</button>
         </div>
 
         <div id="setup-screen" class="space-y-3.5 text-right overflow-y-auto my-auto">
             <div class="bg-slate-900/90 border border-cyan-400/35 rounded-2xl p-4 sm:p-5 space-y-3.5">
                 <div class="flex items-center justify-between border-b border-white/10 pb-3">
                     <div>
-                        <h2 class="text-sm sm:text-base font-black text-white">⚙️ إعدادات وتخصيص الاختبار</h2>
+                        <h2 class="text-sm sm:text-base font-black text-white"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.5-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4.6a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4z"/></svg> إعدادات وتخصيص الاختبار</h2>
                         <p class="text-[11px] text-slate-400 mt-0.5">اضبط خياراتك المفضلة قبل الانطلاق</p>
                     </div>
                     <div class="flex items-center gap-2">
                         <span class="text-xs font-black bg-cyan-500/15 text-cyan-300 px-3 py-1.5 rounded-xl border border-cyan-400/30">المتاح: <span id="avail-count">0</span> سؤال</span>
                         <button id="resume-quiz-btn" onclick="resumeQuiz()" class="hidden bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 px-3 py-1.5 rounded-xl text-xs font-black hover:bg-emerald-500/30 transition">
-                            ✕ عودة للامتحان
+                            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg> عودة للامتحان
                         </button>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-2 gap-2.5">
-                    <button type="button" id="mode-mcq" onclick="switchMode('mcq')" class="setup-box active p-3 rounded-xl font-black text-xs sm:text-sm text-center">📝 اختيار من متعدد</button>
-                    <button type="button" id="mode-tf" onclick="switchMode('tf')" class="setup-box p-3 rounded-xl font-black text-xs sm:text-sm text-center">✅ صح وخطأ</button>
+                    <button type="button" id="mode-mcq" onclick="switchMode('mcq')" class="setup-box active p-3 rounded-xl font-black text-xs sm:text-sm text-center"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 4.5l4 4L9 19H5v-4z"/><path d="M13.5 6.5l4 4"/></svg> اختيار من متعدد</button>
+                    <button type="button" id="mode-tf" onclick="switchMode('tf')" class="setup-box p-3 rounded-xl font-black text-xs sm:text-sm text-center"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg> صح وخطأ</button>
                 </div>
 
                 <div class="grid grid-cols-3 gap-2.5 text-center">
                     <button type="button" id="box-shuffle" onclick="toggleShuffle()" class="setup-box p-3 rounded-xl">
-                        <div class="text-lg">🔢</div>
+                        <div class="text-lg"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L7.5 20M16.5 4L15 20M4 9h16M3 15h16"/></svg></div>
                         <div class="font-black text-xs mt-0.5">الترتيب</div>
                         <div id="txt-shuffle" class="text-[11px] text-cyan-300 font-bold mt-0.5">عادي</div>
                     </button>
                     <button type="button" id="box-qnum" onclick="toggleQNum()" class="setup-box active p-3 rounded-xl">
-                        <div class="text-lg">🆔</div>
+                        <div class="text-lg"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2"/><path d="M6.5 16c.6-1.4 1.7-2 2.5-2s1.9.6 2.5 2M14 10h4M14 13.5h4"/></svg></div>
                         <div class="font-black text-xs mt-0.5">رقم السؤال</div>
                         <div id="txt-qnum" class="text-[11px] text-cyan-300 font-bold mt-0.5">ظاهر</div>
                     </button>
                     <button type="button" id="box-timer" onclick="toggleTimer()" class="setup-box p-3 rounded-xl">
-                        <div class="text-lg">⏱️</div>
+                        <div class="text-lg">⏱</div>
                         <div class="font-black text-xs mt-0.5">المؤقت</div>
                         <div id="txt-timer" class="text-[11px] text-cyan-300 font-bold mt-0.5">معطل</div>
                     </button>
                 </div>
 
                 <div id="timer-row" class="hidden bg-amber-500/10 border border-amber-400/30 rounded-xl p-3 items-center justify-between">
-                    <span class="text-xs sm:text-sm font-bold text-amber-200">⏳ مدة الاختبار بالدقائق:</span>
+                    <span class="text-xs sm:text-sm font-bold text-amber-200"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg> مدة الاختبار بالدقائق:</span>
                     <input type="number" id="timer-mins" min="1" value="15" class="liquid-input w-20 rounded-lg px-2.5 py-1.5 text-center text-xs sm:text-sm font-black text-amber-300">
                 </div>
 
@@ -118,7 +119,7 @@
                 </div>
 
                 <div class="flex gap-2.5 pt-1">
-                    <button type="button" onclick="startQuizNow()" class="glow-btn flex-1 py-3.5 rounded-xl font-black text-sm sm:text-base text-white transition hover:scale-[1.01]">🚀 تطبيق الإعدادات وبدء الاختبار</button>
+                    <button type="button" onclick="startQuizNow()" class="glow-btn flex-1 py-3.5 rounded-xl font-black text-sm sm:text-base text-white transition hover:scale-[1.01]"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> تطبيق الإعدادات وبدء الاختبار</button>
                     <button type="button" id="resume-bottom-btn" onclick="resumeQuiz()" class="hidden bg-white/10 hover:bg-white/15 text-white font-bold px-4 py-3.5 rounded-xl text-xs sm:text-sm">استكمال الامتحان الحالي</button>
                 </div>
             </div>
@@ -127,11 +128,11 @@
         <div id="quiz-stage" class="hidden flex-col justify-between overflow-hidden flex-1">
             <div class="bg-white/[0.04] border border-white/10 rounded-xl p-1.5 mb-1.5 flex items-center justify-between gap-2 text-xs font-bold shrink-0">
                 <div class="flex items-center gap-1.5 flex-wrap">
-                    <button onclick="quickToggleQNum()" id="bar-qnum" class="bg-cyan-500/20 text-cyan-300 px-2.5 py-1 rounded-lg border border-cyan-400/30">🆔 الرقم: ظاهر</button>
-                    <button onclick="openSetup()" class="bg-white/5 hover:bg-white/10 text-slate-300 px-2.5 py-1 rounded-lg border border-white/10">🎯 النطاق</button>
-                    <button onclick="showBookmarks()" id="top-bookmarks-btn" class="hidden bg-amber-500/20 text-amber-300 px-2.5 py-1 rounded-lg border border-amber-400/30">⭐ المحفوظة (<span id="saved-count-top">0</span>)</button>
+                    <button onclick="quickToggleQNum()" id="bar-qnum" class="bg-cyan-500/20 text-cyan-300 px-2.5 py-1 rounded-lg border border-cyan-400/30"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2"/><path d="M6.5 16c.6-1.4 1.7-2 2.5-2s1.9.6 2.5 2M14 10h4M14 13.5h4"/></svg> الرقم: ظاهر</button>
+                    <button onclick="openSetup()" class="bg-white/5 hover:bg-white/10 text-slate-300 px-2.5 py-1 rounded-lg border border-white/10"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg> النطاق</button>
+                    <button onclick="showBookmarks()" id="top-bookmarks-btn" class="hidden bg-amber-500/20 text-amber-300 px-2.5 py-1 rounded-lg border border-amber-400/30"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg> المحفوظة (<span id="saved-count-top">0</span>)</button>
                 </div>
-                <span id="timer-disp" class="hidden bg-amber-500/20 text-amber-300 px-2.5 py-1 rounded-lg border border-amber-400/30 font-mono">⏳ 15:00</span>
+                <span id="timer-disp" class="hidden bg-amber-500/20 text-amber-300 px-2.5 py-1 rounded-lg border border-amber-400/30 font-mono"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg> 15:00</span>
             </div>
 
             <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden mb-2 shrink-0">
@@ -139,8 +140,8 @@
             </div>
 
             <div class="grid grid-cols-3 gap-2 mb-2 text-center text-xs font-black shrink-0">
-                <div class="bg-emerald-500/10 border border-emerald-500/25 rounded-xl py-1.5 text-emerald-400">✅ صح: <span id="correct-count">0</span></div>
-                <div class="bg-rose-500/10 border border-rose-500/25 rounded-xl py-1.5 text-rose-400">❌ خطأ: <span id="wrong-count">0</span></div>
+                <div class="bg-emerald-500/10 border border-emerald-500/25 rounded-xl py-1.5 text-emerald-400"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg> صح: <span id="correct-count">0</span></div>
+                <div class="bg-rose-500/10 border border-rose-500/25 rounded-xl py-1.5 text-rose-400"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg> خطأ: <span id="wrong-count">0</span></div>
                 <div class="bg-cyan-500/10 border border-cyan-500/25 rounded-xl py-1.5 text-cyan-300">سؤال <span id="q-curr">1</span> من <span id="q-total">0</span></div>
             </div>
 
@@ -316,7 +317,7 @@
             const savedUser = JSON.parse(sessionStorage.getItem("basmagia_user") || "{}");
             document.getElementById('quiz-container').innerHTML = `
                 <div class="text-center py-4 px-2 space-y-3 my-auto">
-                    <div class="w-16 h-16 rounded-2xl bg-amber-500/20 border-2 border-amber-400/50 flex items-center justify-center text-3xl mx-auto shadow-lg shadow-amber-500/20">🔒</div>
+                    <div class="w-16 h-16 rounded-2xl bg-amber-500/20 border-2 border-amber-400/50 flex items-center justify-center text-3xl mx-auto shadow-lg shadow-amber-500/20"></div>
                     <span class="text-[10px] font-extrabold bg-rose-500/20 text-rose-300 border border-rose-400/30 px-3 py-0.5 rounded-full">انتهت التجربة المجانية للمنصة</span>
                     <h3 class="text-base sm:text-xl font-black text-white">لقد استنفدت محاولات التجربة المجانية!</h3>
                     <p class="text-xs text-slate-300 leading-relaxed max-w-md mx-auto">
@@ -324,18 +325,18 @@
                         لفتح <b>بنك الأسئلة الكامل (${rawQuestions.length} سؤال)</b> في هذه المادة وجميع المواد بلا حدود، اشترك الآن واستلم كود التفعيل الخاص بجهازك فوراً.
                     </p>
                     <div class="bg-slate-900/90 border border-white/10 rounded-2xl p-3 text-right text-[11px] text-slate-200 space-y-1 max-w-md mx-auto">
-                        <div>✨ فتح جميع أسئلة الاختيارات والصح والخطأ بلا حدود</div>
-                        <div>✨ تفعيل فوري للكود على هاتفك أو جهازك الشخصي</div>
-                        <div>✨ متاح اشتراك مادة منفردة أو الباقة الشاملة للفرقة</div>
+                        <div> فتح جميع أسئلة الاختيارات والصح والخطأ بلا حدود</div>
+                        <div> تفعيل فوري للكود على هاتفك أو جهازك الشخصي</div>
+                        <div> متاح اشتراك مادة منفردة أو الباقة الشاملة للفرقة</div>
                     </div>
                     <div class="space-y-2 pt-1 max-w-md mx-auto">
                         <a href="https://wa.me/201286094595?text=${encodeURIComponent('السلام عليكم يا أ. بسام، أنا الطالب (' + (savedUser.name || '') + ') أنهيت التجربة المجانية وأريد الاشتراك والحصول على كود التفعيل الكامل.')}" target="_blank"
                            class="glow-btn w-full py-3 rounded-xl font-black text-xs sm:text-sm text-white flex justify-center items-center gap-2 shadow-lg">
-                            <span>💬</span>
+                            <span></span>
                             <span>تواصل عبر واتساب لاستلام كود التفعيل الآن</span>
                         </a>
                         <a href="../index.html" class="block w-full py-2.5 rounded-xl font-bold text-xs bg-white/10 hover:bg-white/15 text-cyan-300 border border-cyan-400/30">
-                            🔑 لدي كود تفعيل بالفعل — اضغط هنا لإدخاله
+                             لدي كود تفعيل بالفعل — اضغط هنا لإدخاله
                         </a>
                     </div>
                 </div>
@@ -360,7 +361,7 @@
             showNum = !showNum;
             document.getElementById('box-qnum').classList.toggle('active', showNum);
             document.getElementById('txt-qnum').innerText = showNum ? 'ظاهر' : 'مخفي';
-            document.getElementById('bar-qnum').innerText = showNum ? '🆔 الرقم: ظاهر' : '🆔 الرقم: مخفي';
+            document.getElementById('bar-qnum').innerText = showNum ? ' الرقم: ظاهر' : ' الرقم: مخفي';
         }
         function quickToggleQNum() {
             toggleQNum();
@@ -414,17 +415,17 @@
         window.showBookmarks = function() {
             document.getElementById('quiz-container').innerHTML = `
                 <div class="space-y-2 text-right overflow-y-auto max-h-64 pr-1">
-                    <h4 class="text-amber-300 font-black mb-2 text-center text-xs sm:text-sm">⭐ الأسئلة الصعبة المحفوظة للمراجعة (${bookmarkedList.length})</h4>
+                    <h4 class="text-amber-300 font-black mb-2 text-center text-xs sm:text-sm"> الأسئلة الصعبة المحفوظة للمراجعة (${bookmarkedList.length})</h4>
                     ${bookmarkedList.map(w => `
                         <div class="bg-white/5 border-r-4 border-amber-400 rounded-xl p-3 text-xs space-y-1">
                             <div class="font-black text-white">س${w.id}: ${w.t}</div>
-                            <div class="text-emerald-400 font-bold mt-1">✅ الإجابة الصحيحة: ${w.o[w.a]}</div>
+                            <div class="text-emerald-400 font-bold mt-1"> الإجابة الصحيحة: ${w.o[w.a]}</div>
                         </div>
                     `).join('')}
                 </div>
                 <div class="flex gap-2 mt-3">
-                    ${isQuizRunning && curr < activeQuestions.length ? `<button onclick="loadQ()" class="bg-emerald-500 text-slate-950 flex-1 py-2.5 rounded-xl font-black text-xs">← العودة لاستكمال السؤال</button>` : ''}
-                    <button onclick="startQuizNow()" class="glow-btn flex-1 py-2.5 rounded-xl font-black text-xs text-white">🔄 إعادة الاختبار</button>
+                    ${isQuizRunning && curr < activeQuestions.length ? `<button onclick="loadQ()" class="bg-emerald-500 text-slate-950 flex-1 py-2.5 rounded-xl font-black text-xs"> العودة لاستكمال السؤال</button>` : ''}
+                    <button onclick="startQuizNow()" class="glow-btn flex-1 py-2.5 rounded-xl font-black text-xs text-white"> إعادة الاختبار</button>
                 </div>
             `;
         };
@@ -461,7 +462,7 @@
                 tDisp.classList.remove('hidden');
                 timerInt = setInterval(() => {
                     timeLeft--;
-                    tDisp.innerText = '⏳ ' + Math.floor(timeLeft/60).toString().padStart(2,'0') + ':' + (timeLeft%60).toString().padStart(2,'0');
+                    tDisp.innerText = ' ' + Math.floor(timeLeft/60).toString().padStart(2,'0') + ':' + (timeLeft%60).toString().padStart(2,'0');
                     if (timeLeft <= 0) { clearInterval(timerInt); finishQuiz(false); }
                 }, 1000);
             } else { tDisp.classList.add('hidden'); }
@@ -479,37 +480,37 @@
             const usedNow = getTrialsUsed();
             const trialInfoHTML = isTrialRestricted()
                 ? `<div class="bg-amber-500/15 border-2 border-amber-400/45 rounded-2xl p-3 text-xs font-bold text-amber-200 space-y-1">
-                    <div class="text-amber-300 font-black text-sm">⚡ تنبيه: الحد الأقصى للتجربة المجانية هو 10 أسئلة فقط!</div>
+                    <div class="text-amber-300 font-black text-sm"> تنبيه: الحد الأقصى للتجربة المجانية هو 10 أسئلة فقط!</div>
                     <p class="text-[11px] text-slate-200 leading-relaxed">
                         ${usedNow === 1
                             ? 'لقد أنهيت 10 أسئلة كعينة مجانية. يمكنك تجربة اختبار آخر لمرة واحدة إضافية في هذه المادة أو أي مادة أخرى، أو الاشتراك لفتح البنك كاملاً!'
-                            : '🔒 لقد أنهيت آخر محاولة تجريبية مجانية لك! اشترك الآن للحصول على كود التفعيل وفتح جميع الأسئلة بلا حدود.'}
+                            : ' لقد أنهيت آخر محاولة تجريبية مجانية لك! اشترك الآن للحصول على كود التفعيل وفتح جميع الأسئلة بلا حدود.'}
                     </p>
                    </div>`
                 : '';
             document.getElementById('quiz-container').innerHTML = `
                 <div class="text-center py-2 space-y-2.5">
-                    <div class="text-3xl">${stoppedAtTrialLimit ? '🎁' : '🏆'}</div>
+                    <div class="text-3xl flex justify-center"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:34px;height:34px"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 5.5H5.5A2.5 2.5 0 0 0 8 10M16 5.5h2.5A2.5 2.5 0 0 1 16 10"/><path d="M12 13v3.5M9 20h6M10 20l.5-3.5h3l.5 3.5"/></svg></div>
                     <h3 class="text-lg font-black text-white">${stoppedAtTrialLimit ? 'انتهت عينة التجربة المجانية (10 أسئلة)!' : 'انتهى الاختبار بنجاح!'}</h3>
                     <p class="text-xs text-slate-300">نتيجتك: <b class="text-emerald-400">${correct}</b> صح من <b class="text-cyan-300">${answeredCount}</b></p>
                     ${trialInfoHTML}
                     <div class="flex flex-wrap gap-2 justify-center">
-                        <button onclick="startQuizNow()" class="glow-btn text-white font-black px-4 py-2 rounded-xl text-xs">${isTrialRestricted() && usedNow >= 2 ? '🔒 فتح باقي الأسئلة والاشتراك' : (isTrialRestricted() ? '🎁 بدء تجربة مجانية أخرى' : '🔄 إعادة الاختبار')}</button>
-                        ${wrongList.length > 0 ? `<button onclick="showMistakes()" class="bg-rose-500/20 border border-rose-400/40 text-rose-300 font-black px-3.5 py-2 rounded-xl text-xs">📋 الأخطاء (${wrongList.length})</button>` : ''}
-                        ${bookmarkedList.length > 0 ? `<button onclick="showBookmarks()" class="bg-amber-500/20 border border-amber-400/40 text-amber-300 font-black px-3.5 py-2 rounded-xl text-xs">⭐ المحفوظة (${bookmarkedList.length})</button>` : ''}
-                        <button onclick="openSetup()" class="bg-white/10 text-white font-bold px-3.5 py-2 rounded-xl text-xs">⚙️ الإعدادات</button>
+                        <button onclick="startQuizNow()" class="glow-btn text-white font-black px-4 py-2 rounded-xl text-xs">${isTrialRestricted() && usedNow >= 2 ? ' فتح باقي الأسئلة والاشتراك' : (isTrialRestricted() ? ' بدء تجربة مجانية أخرى' : ' إعادة الاختبار')}</button>
+                        ${wrongList.length > 0 ? `<button onclick="showMistakes()" class="bg-rose-500/20 border border-rose-400/40 text-rose-300 font-black px-3.5 py-2 rounded-xl text-xs"> الأخطاء (${wrongList.length})</button>` : ''}
+                        ${bookmarkedList.length > 0 ? `<button onclick="showBookmarks()" class="bg-amber-500/20 border border-amber-400/40 text-amber-300 font-black px-3.5 py-2 rounded-xl text-xs"> المحفوظة (${bookmarkedList.length})</button>` : ''}
+                        <button onclick="openSetup()" class="bg-white/10 text-white font-bold px-3.5 py-2 rounded-xl text-xs"> الإعدادات</button>
                     </div>
 
                     <div id="feedback-box" class="bg-slate-900/90 border border-cyan-400/30 rounded-2xl p-3 text-right space-y-2 mt-2">
                         <div class="flex items-center justify-between">
-                            <span class="text-xs font-black text-cyan-300">💬 شاركنا رأيك أو ملاحظاتك في الامتحان:</span>
+                            <span class="text-xs font-black text-cyan-300"> شاركنا رأيك أو ملاحظاتك في الامتحان:</span>
                             <div class="flex gap-1 text-sm cursor-pointer" id="star-rating">
-                                <span onclick="setRating(1)">⭐</span><span onclick="setRating(2)">⭐</span><span onclick="setRating(3)">⭐</span><span onclick="setRating(4)">⭐</span><span onclick="setRating(5)">⭐</span>
+                                <span onclick="setRating(1)"></span><span onclick="setRating(2)"></span><span onclick="setRating(3)"></span><span onclick="setRating(4)"></span><span onclick="setRating(5)"></span>
                             </div>
                         </div>
                         <textarea id="feedback-text" rows="2" placeholder="اكتب رأيك في الأسئلة أو أي اقتراح أو ملاحظة للإدارة..." class="liquid-input w-full rounded-xl p-2 text-xs text-white outline-none resize-none"></textarea>
                         <button onclick="submitStudentFeedback('المادة الخامسة', ${correct}, ${answeredCount})" id="send-fb-btn" class="w-full py-2 rounded-xl font-black text-xs bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition">
-                            📩 إرسال الرأي للإدارة
+                             إرسال الرأي للإدارة
                         </button>
                     </div>
                 </div>`;
@@ -521,12 +522,12 @@
                     ${wrongList.map(w => `
                         <div class="bg-white/5 border-r-4 border-rose-500 rounded-xl p-3 text-xs space-y-1">
                             <div class="font-black text-white">س${w.id}: ${w.q}</div>
-                            <div class="text-rose-400">❌ إجابتك: ${w.sel}</div>
-                            <div class="text-emerald-400 font-bold">✅ الصواب: ${w.cor}</div>
+                            <div class="text-rose-400"> إجابتك: ${w.sel}</div>
+                            <div class="text-emerald-400 font-bold"> الصواب: ${w.cor}</div>
                         </div>
                     `).join('')}
                 </div>
-                <button onclick="startQuizNow()" class="glow-btn w-full py-2.5 rounded-xl font-black text-xs text-white mt-3">🔄 إعادة الاختبار</button>
+                <button onclick="startQuizNow()" class="glow-btn w-full py-2.5 rounded-xl font-black text-xs text-white mt-3"> إعادة الاختبار</button>
             `;
         };
 
@@ -543,7 +544,7 @@
                 <div class="flex items-start justify-between gap-2.5 mb-2.5 p-3 sm:p-3.5 bg-white/[0.045] border border-white/12 rounded-2xl shadow-inner relative shrink-0">
                     <div id="question-text" class="text-sm sm:text-lg font-black text-right leading-relaxed flex-1 text-white">${(showNum ? q.id + '. ' : '') + q.t}</div>
                     <button onclick="toggleBookmark(${q.id})" id="bookmark-btn" title="حفظ السؤال للمراجعة" class="bg-white/5 hover:bg-white/10 border border-white/15 rounded-xl px-2.5 py-1.5 text-xs transition shrink-0 flex items-center gap-1 ${isBookmarked ? 'text-amber-400 opacity-100 border-amber-400/40' : 'text-white opacity-45 hover:opacity-100'}">
-                        <span>⭐</span>
+                        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>
                         <span class="text-[11px] font-bold hidden sm:inline">حفظ</span>
                     </button>
                 </div>
@@ -595,7 +596,7 @@
             const bar = document.getElementById("live-broadcast-bar");
             const txt = document.getElementById("live-broadcast-text");
             if (docSnap.exists() && docSnap.data().active && docSnap.data().message) {
-                if (txt) txt.innerText = "📢 " + docSnap.data().message;
+                if (txt) txt.innerText = " " + docSnap.data().message;
                 bar.classList.remove("hidden");
             } else {
                 bar.classList.add("hidden");
@@ -606,7 +607,7 @@
             setDoc(doc(db, 'online_users', fp), {
                 deviceId: fp,
                 studentName: savedUser.name || "طالب",
-                deviceType: /Mobile|Android|iP(hone|od)/i.test(navigator.userAgent) ? "موبايل 📱" : "كمبيوتر 💻",
+                deviceType: /Mobile|Android|iP(hone|od)/i.test(navigator.userAgent) ? "موبايل " : "كمبيوتر ",
                 page: "يمتحن: المادة الخامسة",
                 lastSeen: Date.now()
             }).catch(() => {});
@@ -655,10 +656,10 @@
                     rating: selectedStars,
                     message: msg
                 });
-                document.getElementById("feedback-box").innerHTML = `<div class="text-emerald-300 font-black text-xs text-center py-2">✅ شكراً لك! وصلت ملاحظتك للإدارة بنجاح ❤️</div>`;
+                document.getElementById("feedback-box").innerHTML = `<div class="text-emerald-300 font-black text-xs text-center py-2"> شكراً لك! وصلت ملاحظتك للإدارة بنجاح </div>`;
             } catch (e) {
                 btn.disabled = false;
-                btn.innerText = "📩 إرسال الرأي للإدارة";
+                btn.innerText = " إرسال الرأي للإدارة";
             }
         };
     </script>
