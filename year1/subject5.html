@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>المادة الخامسة | الفرقة الأولى</title>
+    <title>طرق ومهارات الاتصال | الفرقة الأولى</title>
     <link rel="preconnect" href="https://cdn.tailwindcss.com">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -59,7 +59,7 @@
     <div class="liquid-glass rounded-3xl p-4 sm:p-6 w-full max-w-2xl max-h-[95dvh] flex flex-col justify-between overflow-hidden relative z-10 flex-1">
         <div class="flex items-center justify-between gap-2 pb-3 mb-2.5 border-b border-white/10 shrink-0">
             <a href="index.html" class="bg-white/5 hover:bg-white/10 border border-white/10 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition">→ مواد الفرقة</a>
-            <h1 class="text-sm sm:text-lg font-black text-cyan-300 truncate">📋 المادة الخامسة (مبادئ الإدارة)</h1>
+            <h1 class="text-sm sm:text-lg font-black text-cyan-300 truncate">💬 طرق ومهارات الاتصال</h1>
             <button id="reopen-setup" onclick="openSetup()" class="hidden bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black hover:bg-cyan-500/30 transition">⚙️ الإعدادات</button>
         </div>
 
@@ -477,7 +477,7 @@
             document.getElementById('progress-fill').style.width = '100%';
             const answeredCount = stoppedAtTrialLimit ? 10 : activeQuestions.length;
             if (correct > 0 && typeof submitLeaderboardScore === "function") {
-                submitLeaderboardScore('المادة الخامسة', correct, answeredCount);
+                submitLeaderboardScore('طرق ومهارات الاتصال', correct, answeredCount);
             }
             const usedNow = getTrialsUsed();
             const trialInfoHTML = isTrialRestricted()
@@ -511,7 +511,7 @@
                             </div>
                         </div>
                         <textarea id="feedback-text" rows="2" placeholder="اكتب رأيك في الأسئلة أو أي اقتراح أو ملاحظة للإدارة..." class="liquid-input w-full rounded-xl p-2 text-xs text-white outline-none resize-none"></textarea>
-                        <button onclick="submitStudentFeedback('المادة الخامسة', ${correct}, ${answeredCount})" id="send-fb-btn" class="w-full py-2 rounded-xl font-black text-xs bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition">
+                        <button onclick="submitStudentFeedback('طرق ومهارات الاتصال', ${correct}, ${answeredCount})" id="send-fb-btn" class="w-full py-2 rounded-xl font-black text-xs bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition">
                             📩 إرسال الرأي للإدارة
                         </button>
                     </div>
@@ -610,7 +610,7 @@
                 deviceId: fp,
                 studentName: savedUser.name || "طالب",
                 deviceType: /Mobile|Android|iP(hone|od)/i.test(navigator.userAgent) ? "موبايل 📱" : "كمبيوتر 💻",
-                page: "يمتحن: المادة الخامسة",
+                page: "يمتحن: طرق ومهارات الاتصال",
                 lastSeen: Date.now()
             }).catch(() => {});
         };
