@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>بنك اسئلة مبادئ التسويق</title>
+    <title>مبادئ التسويق | الفرقة الأولى</title>
     <link rel="preconnect" href="https://cdn.tailwindcss.com">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,29 +12,16 @@
     <style>
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         body {
-            font-family: 'Cairo', sans-serif;
-            background-color: #040711;
-            color: #f8fafc;
-            height: 100dvh;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
+            font-family: 'Cairo', sans-serif; background-color: #040711; color: #f8fafc;
+            height: 100dvh; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative;
         }
-        .ambient-canvas {
-            position: fixed; inset: 0; z-index: 0; pointer-events: none;
-            background: radial-gradient(circle at 50% 0%, #0f172a 0%, #040711 78%);
-        }
+        .ambient-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(circle at 50% 0%, #0f172a 0%, #040711 78%); }
         .orb-1 { position: absolute; width: 280px; height: 280px; border-radius: 50%; filter: blur(55px); opacity: 0.4; background: radial-gradient(circle, #06b6d4, #3b82f6); top: -10%; right: -10%; transform: translate3d(0,0,0); }
         .orb-2 { position: absolute; width: 300px; height: 300px; border-radius: 50%; filter: blur(55px); opacity: 0.4; background: radial-gradient(circle, #8b5cf6, #ec4899); bottom: -15%; left: -10%; transform: translate3d(0,0,0); }
         .liquid-glass {
             background: linear-gradient(135deg, rgba(15, 23, 42, 0.82) 0%, rgba(15, 23, 42, 0.62) 100%);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255,255,255,0.15);
-            box-shadow: 0 20px 45px -12px rgba(0, 0, 0, 0.75), inset 0 1px 1px 0 rgba(255, 255, 255, 0.28);
-            transform: translate3d(0,0,0);
+            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.15);
+            box-shadow: 0 20px 45px -12px rgba(0, 0, 0, 0.75), inset 0 1px 1px 0 rgba(255, 255, 255, 0.28); transform: translate3d(0,0,0);
         }
         .liquid-input { background: rgba(10,15,30,0.85); border: 1px solid rgba(255,255,255,0.16); }
         .setup-box { background: rgba(15,23,42,0.75); border: 1px solid rgba(255,255,255,0.12); transition: 0.2s; }
@@ -45,67 +32,67 @@
         .option-btn.wrong { background: rgba(244,63,94,0.25) !important; border-color: #f43f5e !important; color: #fda4af !important; }
         .glow-btn { background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 50%, #8b5cf6 100%); box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.5); }
     </style>
-<link rel="stylesheet" href="/naseej-theme.css">
-    <script src="/theme.js"></script>
 </head>
-<body class="p-3 flex flex-col items-center justify-center">
+<body class="p-3">
 
-    <!--  شريط الإشعارات العاجل (Live Broadcast) -->
+    <!-- 📢 شريط الإشعارات العاجل (Live Broadcast) -->
     <div id="live-broadcast-bar" class="hidden w-full max-w-2xl mx-auto bg-gradient-to-r from-rose-500/90 via-purple-600/90 to-cyan-500/90 border border-white/25 text-white text-[11px] sm:text-xs font-black py-1.5 px-3.5 text-center z-50 shadow-lg shrink-0 mb-2 rounded-2xl flex items-center justify-between gap-2">
         <span id="live-broadcast-text" class="truncate mx-auto"></span>
-        <button onclick="document.getElementById('live-broadcast-bar').classList.add('hidden')" class="text-white/80 hover:text-white text-[10px] font-black px-1.5 rounded bg-black/20 shrink-0"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <button onclick="document.getElementById('live-broadcast-bar').classList.add('hidden')" class="text-white/80 hover:text-white text-[10px] font-black px-1.5 rounded bg-black/20 shrink-0">✕</button>
     </div>
 
     <div class="ambient-canvas"><div class="orb-1"></div><div class="orb-2"></div></div>
 
     <div class="liquid-glass rounded-3xl p-4 sm:p-6 w-full max-w-2xl max-h-[95dvh] flex flex-col justify-between overflow-hidden relative z-10 flex-1">
+        
+        <!-- الهيدر العلوي -->
         <div class="flex items-center justify-between gap-2 pb-3 mb-2.5 border-b border-white/10 shrink-0">
-            <a href="index.html" class="bg-white/5 hover:bg-white/10 border border-white/10 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> مواد الفرقة</a>
-            <h1 class="text-sm sm:text-lg font-black text-cyan-300 truncate"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6.5V5h14v1.5M12 5v14M9 19h6"/></svg> مادة مبادئ التسويق</h1>
-            <button id="reopen-setup" onclick="openSetup()" class="hidden bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black hover:bg-cyan-500/30 transition"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.5-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4.6a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4z"/></svg> الإعدادات</button>
-            <button type="button" data-theme-toggle onclick="toggleTheme()" class="theme-toggle" aria-label="الوضع الليلي"><svg class="ic tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="ic tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg></button>
+            <a href="index.html" class="bg-white/5 hover:bg-white/10 border border-white/10 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition">→ مواد الفرقة</a>
+            <h1 class="text-sm sm:text-lg font-black text-cyan-300 truncate">⚖️ مادة مبادئ التسويق</h1>
+            <button id="reopen-setup" onclick="openSetup()" class="hidden bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black hover:bg-cyan-500/30 transition">⚙️ الإعدادات</button>
         </div>
 
+        <!-- 1. شاشة إعدادات الاختبار -->
         <div id="setup-screen" class="space-y-3.5 text-right overflow-y-auto my-auto">
             <div class="bg-slate-900/90 border border-cyan-400/35 rounded-2xl p-4 sm:p-5 space-y-3.5">
                 <div class="flex items-center justify-between border-b border-white/10 pb-3">
                     <div>
-                        <h2 class="text-sm sm:text-base font-black text-white"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.5-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4.6a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4z"/></svg> إعدادات وتخصيص الاختبار</h2>
+                        <h2 class="text-sm sm:text-base font-black text-white">⚙️ إعدادات وتخصيص الاختبار</h2>
                         <p class="text-[11px] text-slate-400 mt-0.5">اضبط خياراتك المفضلة قبل الانطلاق</p>
                     </div>
                     <div class="flex items-center gap-2">
                         <span class="text-xs font-black bg-cyan-500/15 text-cyan-300 px-3 py-1.5 rounded-xl border border-cyan-400/30">المتاح: <span id="avail-count">0</span> سؤال</span>
                         <button id="resume-quiz-btn" onclick="resumeQuiz()" class="hidden bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 px-3 py-1.5 rounded-xl text-xs font-black hover:bg-emerald-500/30 transition">
-                            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg> عودة للامتحان
+                            ✕ عودة للامتحان
                         </button>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-2 gap-2.5">
-                    <button type="button" id="mode-mcq" onclick="switchMode('mcq')" class="setup-box active p-3 rounded-xl font-black text-xs sm:text-sm text-center"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 4.5l4 4L9 19H5v-4z"/><path d="M13.5 6.5l4 4"/></svg> اختيار من متعدد</button>
-                    <button type="button" id="mode-tf" onclick="switchMode('tf')" class="setup-box p-3 rounded-xl font-black text-xs sm:text-sm text-center"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg> صح وخطأ</button>
+                    <button type="button" id="mode-mcq" onclick="switchMode('mcq')" class="setup-box active p-3 rounded-xl font-black text-xs sm:text-sm text-center">📝 اختيار من متعدد</button>
+                    <button type="button" id="mode-tf" onclick="switchMode('tf')" class="setup-box p-3 rounded-xl font-black text-xs sm:text-sm text-center">✅ صح وخطأ</button>
                 </div>
 
                 <div class="grid grid-cols-3 gap-2.5 text-center">
                     <button type="button" id="box-shuffle" onclick="toggleShuffle()" class="setup-box p-3 rounded-xl">
-                        <div class="text-lg"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L7.5 20M16.5 4L15 20M4 9h16M3 15h16"/></svg></div>
+                        <div class="text-lg">🔢</div>
                         <div class="font-black text-xs mt-0.5">الترتيب</div>
                         <div id="txt-shuffle" class="text-[11px] text-cyan-300 font-bold mt-0.5">عادي</div>
                     </button>
                     <button type="button" id="box-qnum" onclick="toggleQNum()" class="setup-box active p-3 rounded-xl">
-                        <div class="text-lg"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2"/><path d="M6.5 16c.6-1.4 1.7-2 2.5-2s1.9.6 2.5 2M14 10h4M14 13.5h4"/></svg></div>
+                        <div class="text-lg">🆔</div>
                         <div class="font-black text-xs mt-0.5">رقم السؤال</div>
                         <div id="txt-qnum" class="text-[11px] text-cyan-300 font-bold mt-0.5">ظاهر</div>
                     </button>
                     <button type="button" id="box-timer" onclick="toggleTimer()" class="setup-box p-3 rounded-xl">
-                        <div class="text-lg">⏱</div>
+                        <div class="text-lg">⏱️</div>
                         <div class="font-black text-xs mt-0.5">المؤقت</div>
                         <div id="txt-timer" class="text-[11px] text-cyan-300 font-bold mt-0.5">معطل</div>
                     </button>
                 </div>
 
                 <div id="timer-row" class="hidden bg-amber-500/10 border border-amber-400/30 rounded-xl p-3 items-center justify-between">
-                    <span class="text-xs sm:text-sm font-bold text-amber-200"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg> مدة الاختبار بالدقائق:</span>
+                    <span class="text-xs sm:text-sm font-bold text-amber-200">⏳ مدة الاختبار بالدقائق:</span>
                     <input type="number" id="timer-mins" min="1" value="15" class="liquid-input w-20 rounded-lg px-2.5 py-1.5 text-center text-xs sm:text-sm font-black text-amber-300">
                 </div>
 
@@ -121,20 +108,21 @@
                 </div>
 
                 <div class="flex gap-2.5 pt-1">
-                    <button type="button" onclick="startQuizNow()" class="glow-btn flex-1 py-3.5 rounded-xl font-black text-sm sm:text-base text-white transition hover:scale-[1.01]"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> تطبيق الإعدادات وبدء الاختبار</button>
+                    <button type="button" onclick="startQuizNow()" class="glow-btn flex-1 py-3.5 rounded-xl font-black text-sm sm:text-base text-white transition hover:scale-[1.01]">🚀 تطبيق الإعدادات وبدء الاختبار</button>
                     <button type="button" id="resume-bottom-btn" onclick="resumeQuiz()" class="hidden bg-white/10 hover:bg-white/15 text-white font-bold px-4 py-3.5 rounded-xl text-xs sm:text-sm">استكمال الامتحان الحالي</button>
                 </div>
             </div>
         </div>
 
+        <!-- 2. شاشة الامتحان التفاعلي -->
         <div id="quiz-stage" class="hidden flex-col justify-between overflow-hidden flex-1">
             <div class="bg-white/[0.04] border border-white/10 rounded-xl p-1.5 mb-1.5 flex items-center justify-between gap-2 text-xs font-bold shrink-0">
                 <div class="flex items-center gap-1.5 flex-wrap">
-                    <button onclick="quickToggleQNum()" id="bar-qnum" class="bg-cyan-500/20 text-cyan-300 px-2.5 py-1 rounded-lg border border-cyan-400/30"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2"/><path d="M6.5 16c.6-1.4 1.7-2 2.5-2s1.9.6 2.5 2M14 10h4M14 13.5h4"/></svg> الرقم: ظاهر</button>
-                    <button onclick="openSetup()" class="bg-white/5 hover:bg-white/10 text-slate-300 px-2.5 py-1 rounded-lg border border-white/10"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg> النطاق</button>
-                    <button onclick="showBookmarks()" id="top-bookmarks-btn" class="hidden bg-amber-500/20 text-amber-300 px-2.5 py-1 rounded-lg border border-amber-400/30"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg> المحفوظة (<span id="saved-count-top">0</span>)</button>
+                    <button onclick="quickToggleQNum()" id="bar-qnum" class="bg-cyan-500/20 text-cyan-300 px-2.5 py-1 rounded-lg border border-cyan-400/30">🆔 الرقم: ظاهر</button>
+                    <button onclick="openSetup()" class="bg-white/5 hover:bg-white/10 text-slate-300 px-2.5 py-1 rounded-lg border border-white/10">🎯 النطاق</button>
+                    <button onclick="showBookmarks()" id="top-bookmarks-btn" class="hidden bg-amber-500/20 text-amber-300 px-2.5 py-1 rounded-lg border border-amber-400/30">⭐ المحفوظة (<span id="saved-count-top">0</span>)</button>
                 </div>
-                <span id="timer-disp" class="hidden bg-amber-500/20 text-amber-300 px-2.5 py-1 rounded-lg border border-amber-400/30 font-mono"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg> 15:00</span>
+                <span id="timer-disp" class="hidden bg-amber-500/20 text-amber-300 px-2.5 py-1 rounded-lg border border-amber-400/30 font-mono">⏳ 15:00</span>
             </div>
 
             <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden mb-2 shrink-0">
@@ -142,12 +130,13 @@
             </div>
 
             <div class="grid grid-cols-3 gap-2 mb-2 text-center text-xs font-black shrink-0">
-                <div class="bg-emerald-500/10 border border-emerald-500/25 rounded-xl py-1.5 text-emerald-400"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg> صح: <span id="correct-count">0</span></div>
-                <div class="bg-rose-500/10 border border-rose-500/25 rounded-xl py-1.5 text-rose-400"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg> خطأ: <span id="wrong-count">0</span></div>
+                <div class="bg-emerald-500/10 border border-emerald-500/25 rounded-xl py-1.5 text-emerald-400">✅ صح: <span id="correct-count">0</span></div>
+                <div class="bg-rose-500/10 border border-rose-500/25 rounded-xl py-1.5 text-rose-400">❌ خطأ: <span id="wrong-count">0</span></div>
                 <div class="bg-cyan-500/10 border border-cyan-500/25 rounded-xl py-1.5 text-cyan-300">سؤال <span id="q-curr">1</span> من <span id="q-total">0</span></div>
             </div>
 
             <div id="quiz-container" class="overflow-y-auto py-0.5 flex-1 flex flex-col justify-start">
+                <!-- يتم تعبئتها بالجافاسكريبت (السؤال + النجمة + الاختيارات) -->
             </div>
         </div>
     </div>
@@ -155,132 +144,137 @@
     <script>
         if (!sessionStorage.getItem("basmagia_user")) window.location.href = "../index.html";
 
-        const banks = {
-    mcq: [
-        { "t": "تعرف .... بحالة الشعور بالحرمان عند الفرد", "o": ["الحاجة", "الرغبة", "الطلب", "النظام"], "a": 0 },
-        { "t": "يتم الاعتماد على أكثر من أساس لتقسيم السوق عن استخدام التقسيم على أساس", "o": ["مركب", "المنفعة", "سلوكي", "ديموغرافي"], "a": 0 },
-        { "t": "شركة تنتج عبوات بلاستيكية تحقق احتياجات العملاء وتدر أرباحًا مرتفعة، لكنها تسبب أضرارًا بيئية، أذكر فلسفة تسويقية تنتقد هذا النهج بصورة مباشرة .....", "o": ["التوجة المجتمعي.", "التوجة بالتسويق.", "التوجة بالبيع", "التوجة بالإنتاج"], "a": 0 },
-        { "t": "عدم التعارض بين احتياجات ورغبات المستهلكين ومصالح المجتمع من أركان المفهوم ......... للتسويق", "o": ["الاجتماعي", "التسويقي", "العلمي.", "الإنتاجي."], "a": 0 },
-        { "t": "من استراتيجيات تعديل أو تغيير الأسعار .............", "o": ["الأسعار التمييزية", "استراتيجية الأسعار", "استراتيجية التكلفة", "استراتيجية معدل العائد"], "a": 0 },
-        { "t": "اتبعت إحدى الشركات منهجا تسويقيا بدأ بدراسة احتياجات المستهلكين في السوق المستهدف، ثم تطوير منتج يتوافق مع تلك الاحتياجات وتحديد السعر وقنوات التوزيع الملائمة. فما هو التوجه التسويقي الذي يعكس هذا المنهج.", "o": ["التوجة بالتسويق.", "التوجة المجتمعي.", "التوجة بالإنتاج", "التوجة بالبيع"], "a": 0 },
-        { "t": "من الأركان الرئيسية لمرحلة التوجه .............بالمنتج", "o": ["إهتمام المستهلك بمواصفات المنتجات.", "ضرورة تصريف الفائض من الإنتاج.", "زيادة الجهود الترويجية.", "الإهتمام بالمسئولية الاجتماعية."], "a": 0 },
-        { "t": "عندما تعدل المنظمة منتجاتها استجابة لتشريع جديد فإنها تتعامل مع تغير في البيئة ..", "o": ["السياسية والقانونية.", "الإقتصادية", "الديموجرافية", "الثقافية."], "a": 0 },
-        { "t": "من عيوب طريقة الملاحظة .......", "o": ["صعوبة ترميز البيانات التي يتم جمعها.", "رفض المستقصي منة الإجابة على بعض الأسئلة.", "سهولة جمع البيانات.", "الترويج"], "a": 0 },
-        { "t": "يهدف ..... إلى نشر أخبار ومعلومات عن المؤسسة والسلع التي تتعامل فيها.", "o": ["النشر", "التنوع.", "التعليم.", "العلاقات العامة."], "a": 0 },
-        { "t": "من المنافع التي يخلقها التسويق", "o": ["المنفعة المكانية.", "المنفعة الزمانية.", "المنفعة الحيازية.", "كل ما سبق صحيح"], "a": 3 },
-        { "t": "تطوير قنوات رقمية تتلاءم مع التحولات التكنولوجية واحتياجات العملاء، تغير يعكس استجابة استراتيجية للتغير في البيئة ....", "o": ["التكنولوجية", "السياسية", "الديموجرافية", "الثقافية."], "a": 0 },
-        { "t": "تعرف ..... بأنها مقياس كمي لما يساويه الشئ عند مبادلته بأشياء أخرى.", "o": ["القيمة.", "المنفعة.", "العائد.", "السعر ."], "a": 3 },
-        { "t": "من أنواع البحوث التسويقية ......", "o": ["البحث لاستطلاعي.", "البحث الوصفي.", "البحث التجريبي.", "كل ما سبق صحيح."], "a": 3 },
-        { "t": "يُستخدم نموذج PESTEL لتحليل........", "o": ["العوامل الخارجية التي تؤثر في المنظمة.", "المنافسين فقط.", "عناصر البيئة الداخلية فقط.", "الموارد"], "a": 0 },
-        { "t": "............... من شروط عملية التبادل", "o": ["وجود طرفين بائع ومشترى.", "بحوث التسويق.", "بحوث الإنتاج .", "عدم توافر الظروف البيئية."], "a": 0 },
-        { "t": "الإدارة المسؤلة عن توفير الموارد المالية التي يتم من خلالها تنفيذ خطط التسوق هي ....", "o": ["إدارة التمويل.", "إدارة البحوث", "الإدارة العامة.", "إدارة الإنتاج."], "a": 0 },
-        { "t": "يشعر المستهلك بالرضا إذا كان الأداء الفعلى للمنتجات .......... الأداء المتوقع", "o": ["أكبر من أو يساوى.", "يخالف.", "متنوع.", "أقل من"], "a": 0 },
-        { "t": "أي من العناصر الآتية لا يُعدّ أحد الأبعاد PESTEL الرئيسة لنموذج لتحليل البيئة التسويقية.", "o": ["العوامل الشخصية.", "العوامل السياسية.", "العوامل الاقتصادية.", "العوامل التكنولوجية."], "a": 0 },
-        { "t": "تقوم استراتيجية .... على التركيز على مزيج تسويقي واحد، مستهدفة منه قطاع سوقي واحد.", "o": ["التسويق المركز .", "التسويق المتنوع.", "التسويق غير المتنوع.", "التسويق الابتكارى."], "a": 0 },
-        { "t": "من أهداف التسويق ....", "o": ["النمو.", "خفض القوى الشرائية.", "زيادة الأسعار.", "الخسارة."], "a": 0 },
-        { "t": "عندما يقارن المستهلك بين عدة علامات تجارية قبل الشراء، فإنه في مرحلة", "o": ["تقييم البدائل.", "ما بعد الشراء.", "إداراك الحاجات.", "الشراء ."], "a": 0 },
-        { "t": "تعرف الشركات والأشخاص الذين يوفرون للشركة المواد الضرورية لإنتاج السلع والخدمات ب......", "o": ["المورد", "المنافسين.", "منافذ البيع.", "المعلن"], "a": 0 },
-        { "t": "أي من المواقف التالية يُعبّر عن استخدام الاستخبارات التسويقية.", "o": ["متابعة دخول منافس جديد إلى السوق", "إعداد الميزانية السنوية للمنظمة", "تحديد أجور العاملين", "تحليل سجلات مبيعات المنظمة فقط"], "a": 0 },
-        { "t": ".... المنافسين من عناصر البيئة التسويقية.", "o": ["الجزئية", "الكلية.", "السياسية.", "الاقتصادية."], "a": 0 },
-        { "t": "من استراتيجية الخصم أو السماح ..............", "o": ["المسموحات", "الأسعار المرجعية.", "الأسعار الكسرية.", "كل ما سبق صحيح."], "a": 0 },
-        { "t": "تستند التجزئة الجغرافية للسوق إلى .............", "o": ["حجم المدينة والمناخ والمنطقة", "دوافع الشراء.", "الدخل والمهنة.", "الشخصية ونمط الحياة."], "a": 0 },
-        { "t": "يعرف الشخص الذي يمتلك ويستخدم السلعة بشكل ........... نهائي", "o": ["المستخدم", "المسوق", "المبادر.", "المؤثر."], "a": 0 },
-        { "t": "عندما تقدم المنظمة منتج جديد للأسواق وتقوم بوضع سعر مرتفع له مستهدفة المشترين ذوات الدخل العالي فإنها تتبع إستراتيجية.", "o": ["استراتيجية كشط السوق", "استراتيجية إختراق السوق", "استراتيجية التسويق المركز", "ترويج المنتجات."], "a": 0 },
-        { "t": "أي من المتغيرات التالية يُستخدم أساسًا في تجزئة السوق ديموجرافيا .......", "o": ["العمر والدخل", "درجة الولاء للعلامة التجارية.", "نمط الحياة.", "معدل الاستخدام"], "a": 0 },
-        { "t": "تعد المعلومات المنقولة من مستهلك إلى آخر أكثر تأثيراً لأنها .", "o": ["رسمية تعبر عن تجربة واقعية.", "مكلفة مادياً.", "أ، ج معاً", "لاشيء مما سبق"], "a": 0 },
-        { "t": "عندما تتابع المنظمة التغيرات في أذواق المستهلكين واتجاهاتهم الشرائية بصورة مستمرة، فإنها تمارس ....", "o": ["الاستخبارات التسويقية", "إدارة المخزون", "المحاسبة التسويقية", "الرقابة الإنتاجية"], "a": 0 },
-        { "t": "أمكن تقسيم سوق منظمات الأعمال على أساس نوع الملكية إلى منظمات ملكية ......", "o": ["مشتركة .", "عامة.", "خاصة.", "كل ما سبق صحيح."], "a": 3 },
-        { "t": "من أنواع المنتجات الإستهلاكية السلع", "o": ["الميسرة.", "الصناعية.", "الخدمات.", "الكمالية."], "a": 0 },
-        { "t": "يعرف ... بأنة أي شئ ملموس أو غير ملموس يمكن الحصول علية من خلال عملية التبادل ويتضمن منافع وظيفية، واجتماعية، ونفسية كما يمكن أن يكون سلعة ، أو خدمة، أو فكرة.", "o": ["المنتج .", "السعر.", "الترويج.", "التوزيع."], "a": 0 },
-        { "t": "يُعد ............ من عناصر المزيج الترويجي", "o": ["الإعلان", "المنافسين", "المنتج", "السعر"], "a": 0 },
-        { "t": "تعرف ............ بأنها مجموعة من البرامج المختلفة المصممة لترويج أو حماية صورة الشركة أمام العالم الخارجي", "o": ["العلاقات العامة.", "التوزيع.", "الإعلان.", "المستخدم."], "a": 0 },
-        { "t": "يركز المفهوم البيعي في التسويق على ............", "o": ["بيع ما يتم إنتاجة.", "عدم قدرة المنافسين على تقديم أسعار أقل.", "ارتفاع تكاليف الإنتاج.", "توافر سمات وخصائص فريدة عن المنتجات."], "a": 0 },
-        { "t": "تعتمد كفاءة نظام المعلومات التسويقية بصورة أساسية ........", "o": ["توفير معلومات دقيقة وملائمة وفي الوقت المناسب", "زيادة حجم المعلومات بغض النظر عن جودتها", "الاعتماد على مصدر واحد للمعلومات في جميع الحالات", "جمع المعلومات دون تحليلها"], "a": 0 },
-        { "t": "البيانات التي سبق جمعها وتسجيلها في سجلات المشروع أو نشرها بواسطة الهيئات تمثل", "o": ["البيانات الثانوية.", "البيانات الأولية.", "البيانات التسويقية.", "البيانات الإحصائية."], "a": 0 },
-        { "t": "..... هي التزام المنظمة بتحسين أو تعظيم أثارها الإيجابية على المجتمع وتدنية أثارها السلبية.", "o": ["المسئولية الاجتماعية.", "البيئة.", "الربحية.", "الصناعة."], "a": 0 },
-        { "t": "تُستخدم السجلات الداخلية في نظام المعلومات التسويقية لتوفير معلومات عن .........", "o": ["المبيعات والمخزون والتكاليف والطلبات.", "تصميم الاستبيان", "التغيرات السياسية فقط", "المقابلات"], "a": 0 },
-        { "t": "المرحلة الأولى من مراحل إعداد البحوث التسويقية.", "o": ["تحديد مشكلة وأهداف البحث.", "تنفيذ خطة البحث.", "تفسير وعرض نتائج البحث.", "وضع خطة البحث."], "a": 0 },
-        { "t": "من الممارسات التي تؤدي إلى خلق المنفعة الحيازية.", "o": ["نقل ملكية السلع من المنتج إلى المستهلك الأخير.", "تطوير تصميم المنتج بما يتناسب مع رغبات العملاء.", "تخزين المنتجات لتوفيرها عند الحاجة.", "نقل المنتجات إلى المناطق التي يرتفع فيها الطلب فقط"], "a": 0 },
-        { "t": "النمط الذي يتبعة المستهلك في سلوكة للبحث أو الشراء أو الاستخدام أو التقييم للسلع والخدمات والأفكار التي يتوقع منها أن تشبع حاجاتة ورغباتة يعرف ب ....", "o": ["سلوك المستهلك .", "الدوافع.", "البحث عن الحاجة.", "الشراء ."], "a": 0 },
-        { "t": "تتمثل المرحلة الأولي من دورة حياه المنتج في", "o": ["مرحلة التقديم.", "مرحلة النضوج.", "مرحلة الانخفاض.", "التكنولوجية."], "a": 0 },
-        { "t": "تكون منافسة ... بين المنتجات التي تشبع نفس الحاجة", "o": ["البدائل.", "التجزئة.", "الشركات.", "الماركة."], "a": 0 },
-        { "t": "الإدارة المسؤلة عن توفير الموارد المالية التي يتم من خلالها تنفيذ خطط التسوق هي ...........", "o": ["إدارة التمويل.", "الإدارة العامة.", "شركات", "التخطيط."], "a": 0 },
-        { "t": "حدد المواقف الذي يوضح التكامل بين أكثر من منفعة تسويقية .....", "o": ["تطوير منتج مناسب وتخزينه لحين الحاجة إليه وتوزيعه في المواقع المناسبة وتسهيل شرائه.", "زيادة الإعلانات دون توفير المنتجات في الأسواق", "زيادة الطاقة الإنتاجية دون دراسة الطلب أو قنوات التوزيع", "تطوير شكل المنتج دون الاهتمام بكيفية وصوله إلى المستهلك ."], "a": 0 },
-        { "t": "يختص الإعلان ......... بتعريف العملاء بالسلع والخدمات الجديدة وخصائصها.", "o": ["التعليمي.", "الإرشادي.", "التذكيري.", "التنافسي"], "a": 0 },
-        { "t": "من أساليب تنشيط المبيعات ..............", "o": ["التخفيضات السعرية", "الإعلان.", "العلاقات العامة", "كل ما سبق صحيح."], "a": 0 },
-        { "t": "أي من المتغيرات التالية يُستخدم لتحديد معدل استخدام المستهلك للمنتج ..............", "o": ["عدد مرات شراء المنتج أو استخدامه خلال فترة محددة", "المستوى التعليمي للمستهلك", "الحالة الاجتماعية للمستهلك", "المنطقة الجغرافية التي يقيم فيها المستهلك."], "a": 0 },
-        { "t": "يعرف ..... بأنة الشخص الذي تحمل وجهة نظرة وزناً في اتخاذ القرار النهائي للشراء", "o": ["المؤثر", "المبادر.", "المشترى.", "المستخدم."], "a": 0 },
-        { "t": "يمثل ............ العنصر الأول من عناصر نموذج الاتصال.", "o": ["المرسل.", "الوسيلة.", "الرسالة.", "المستقبل."], "a": 0 },
-        { "t": "الرمز أو الشكل الذي يختارة المنتج السلعة أو خدمة ....... يعرف", "o": ["العلامة التجارية.", "العبوة.", "النشاط.", "الأسم التجاري"], "a": 0 },
-        { "t": "يُقصد بالتجزئة السوقية على أساس المنفعة تقسيم المستهلكين وفقًا لـ..........", "o": ["المنافع التي يتوقعها المستهلك من المنتج", "معدلات نمو السوق", "حجم المنافسة", "العمر."], "a": 0 },
-        { "t": "يتكون المزيج التسويقي من أربعة عناصر أساسية هي.", "o": ["المنتج، والسعر، والتوزيع والترويح", "المنتج، والمستهلك ، والمنافس", "المنتج، والسوق ، والتنظيم والرقابة", "التخطيط والبيع الشخصي ، والتوجيه والعلاقات العامة"], "a": 0 }
-    ],
-    tf: [
-        { "t": "يمثل العملاء أحد عناصر تحقيق ميزة تنافسية تسويقية للمنظمة.", "o": ["True", "False"], "a": 1 },
-        { "t": "عادة ما تبدأ مرحلة تقديم المنتج الجديد في السوق بالخسائر.", "o": ["True", "False"], "a": 0 },
-        { "t": "نقطة النهاية للنشاط التسويقي هو التحديد الدقيق لحاجات ورغبات العملاء والعمل على اشباع تلك الحاجات.", "o": ["True", "False"], "a": 1 },
-        { "t": "يتصف قادة الرأى بالقدرة على الإقناع.", "o": ["True", "False"], "a": 0 },
-        { "t": "التسويق عملية متكاملة تستهدف خلق القيمة للعملاء وتقديمها وتبادلها ، بما يسهم في بناء علاقات معهم وتحقيق أهداف المنظمة.", "o": ["True", "False"], "a": 0 },
-        { "t": "يشترط لإتمام عملية التبادل وجود طرفين بائع ومشترى.", "o": ["True", "False"], "a": 0 },
-        { "t": "يُعد المنافسون من عناصر البيئة التسويقية الجزئية.", "o": ["True", "False"], "a": 1 },
-        { "t": "لا يتأثر سلوك المستهلك بالعوامل الداخلية والخارجية.", "o": ["True", "False"], "a": 1 },
-        { "t": "يُعد التسويق نشاطا يقتصر على الإعلان والبيع فقط.", "o": ["True", "False"], "a": 1 },
-        { "t": "تعد دراسة وتحليل البيئة التسويقية أول مرحلة من مراحل التخطيط الاستراتيجي للنشاط التسويقي.", "o": ["True", "False"], "a": 0 },
-        { "t": "تتساوى البيئة التسويقية الجزئية والكلية في طبيعة عناصرهما ودرجة إمكانية المنظمة التأثير فيها.", "o": ["True", "False"], "a": 1 },
-        { "t": "يعتبر عدم إهتمام العملاء بالإختلافات بين أسعار الماركات المختلفة من الأركان الرئيسية لمرحلة التوجه بالإنتاج.", "o": ["True", "False"], "a": 0 },
-        { "t": "تتمثل وظيفة تحليل البيئة التسويقية في تحديد العوامل البيئية فقط، دون تقييم آثارها المحتملة في المنظمة.", "o": ["True", "False"], "a": 1 },
-        { "t": "تستخدم استراتيجية السحب للتأثير على المستهلكين عبر الإعلان المباشر، دون الحاجة إلى الوسطاء.", "o": ["True", "False"], "a": 1 },
-        { "t": "لا تؤثر البيئة التسويقية الكلية على البيئة التسويقة الخاصة.", "o": ["True", "False"], "a": 1 },
-        { "t": "لا تتأثر القرارات المتعلقة بالمنتج والسعر والتوزيع والترويج بالتغيرات في البيئة التسويقية .", "o": ["True", "False"], "a": 1 },
-        { "t": "لا تتأثر القررات التسويقية بالتطورات التي تحدث في البيئة السياسية والتشريعية.", "o": ["True", "False"], "a": 1 },
-        { "t": "يعبر المنتج عن المقابل المادي الذي يدفعه العملاء مقابل اقتنائهم أو حصولهم على السلعة أو خدمة.", "o": ["True", "False"], "a": 1 },
-        { "t": "يستخدم تحليل SWOT لتحليل عناصر البيئة الداخلية والخارجية.", "o": ["True", "False"], "a": 0 },
-        { "t": "يتمثل الترويج في قنوات التوزيع التي يجب إستخدامها للوصول إلى كل مجموعة من المستهلكين في المكان والزمان المناسبين لطرفي عملية التبادل.", "o": ["True", "False"], "a": 1 },
-        { "t": "ترتبط المنفعة الشكلية بنقل ملكية السلع من المنتج إلى المستهلك الأخير.", "o": ["True", "False"], "a": 1 },
-        { "t": "يستخدم تحليل EIA لتقييم الأثر البيئي للمشروعات والمنتجات على البيئة الطبيعية.", "o": ["True", "False"], "a": 0 },
-        { "t": "في ضوء ثقافة وشخصية الفرد تتحدد رغباته.", "o": ["True", "False"], "a": 0 },
-        { "t": "تعكس البيئة الاجتماعية قيم واتجاهات وسلوك الأفراد.", "o": ["True", "False"], "a": 0 },
-        { "t": "يساعد نظام المعلومات التسويقية على التأكد من دقة وموضوعية المعلومات.", "o": ["True", "False"], "a": 0 },
-        { "t": "يتساوى جميع المستهلكين في احتياجاتهم وتفضيلاتهم.", "o": ["True", "False"], "a": 1 },
-        { "t": "تعرف الحاجات بأنها مقدرة المنتج على إشباع حاجات ورغبات المستهلكين.", "o": ["True", "False"], "a": 0 },
-        { "t": "تنخفض القوى الشرائية للأفراد في حاله التضخم الاقتصادى.", "o": ["True", "False"], "a": 0 },
-        { "t": "تتميز البيانات الثانوية بإنخفاض تكلفة جمعها.", "o": ["True", "False"], "a": 0 },
-        { "t": "الدخل والعمر من العوامل الشخصية التي قد تؤثر في سلوك المستهلك.", "o": ["True", "False"], "a": 1 },
-        { "t": "وجود القناة التوزيعية في المكان المناسب يسهل عملية يزيد من تكاليف التوزيع.", "o": ["True", "False"], "a": 1 },
-        { "t": "يحقق المفهوم الاجتماعي للتسويق الأرباح من خلال تحديد احتياجات العملاء.", "o": ["True", "False"], "a": 1 },
-        { "t": "تهدف الأسعار الترويجية إلى زيادة المبيعات في الأجل القصير.", "o": ["True", "False"], "a": 0 },
-        { "t": "يجب أن تكون القطاعات السوقية متطابقة في احتياجاتها حتى يمكن تجزئة السوق بصورة فعالة.", "o": ["True", "False"], "a": 1 },
-        { "t": "يتأثر النشاط التسويقي بثقافة المجتمع.", "o": ["True", "False"], "a": 0 },
-        { "t": "تقوم الشركات المسئولة عن التوزيع المادى بعمل بحوث التسويق.", "o": ["True", "False"], "a": 1 },
-        { "t": "تصميم منتجات جذابة وعلى درجة عالية من الأمان من مهام إدارة التمويل.", "o": ["True", "False"], "a": 1 },
-        { "t": "أول مرحلة من مراحل وضع خطة البحث التسويقي هي ترجمة أهداف البحث إلى نوعية المعلومات المطلوب جمعها.", "o": ["True", "False"], "a": 0 },
-        { "t": "يُعد اختلاف احتياجات المستهلكين أحد المبررات الأساسية لتجزئة السوق.", "o": ["True", "False"], "a": 0 },
-        { "t": "تعد المواد الأولية من السلع الإنتاجية المباشرة.", "o": ["True", "False"], "a": 0 },
-        { "t": "يُعد النشر التجاري من وسائل الترويج مرتفعة التكلفة لأنه غالبا يتم بمقابل مادي.", "o": ["True", "False"], "a": 1 },
-        { "t": "ترويج المبيعات هو وسيلة غير شخصية مدفوعة الثمن تستخدم للترويج.", "o": ["True", "False"], "a": 1 },
-        { "t": "يمكن استخدام أكثر من متغير لتجزئة السوق، مثل العمر والدخل ونمط الحياة.", "o": ["True", "False"], "a": 0 },
-        { "t": "يجب على الشركات دراسة منافسيها بدقه.", "o": ["True", "False"], "a": 0 },
-        { "t": "يمكن قياس القطاع السوقي الفعال وتقدير حجمه وقوته الشرائية.", "o": ["True", "False"], "a": 0 },
-        { "t": "تعبر البيئة الخارجية عن الإدارات الأخرى بالمنظمة.", "o": ["True", "False"], "a": 1 },
-        { "t": "اختلاف الثقافة يؤدي إلى أختلاف في أنماط الاستهلاك .", "o": ["True", "False"], "a": 0 },
-        { "t": "تسمح طريقة الملاحظة بتسجيل الظواهر فور حدوثها.", "o": ["True", "False"], "a": 0 },
-        { "t": "يقتصر نظام المعلومات التسويقية على جمع البيانات دون تحليلها أو تفسيرها.", "o": ["True", "False"], "a": 1 },
-        { "t": "تبدأ عملية الشراء عندما يشعر المستهلك بالحاجة إلى سلعة معينة", "o": ["True", "False"], "a": 0 },
-        { "t": "تعد سجلات المبيعات والمخزون من مصادر المعلومات الداخلية للمنظمة.", "o": ["True", "False"], "a": 0 },
-        { "t": "تعد الكلمة المنطوقة وسيلة غير مؤثرة في أتخاذ قرار الشراء", "o": ["True", "False"], "a": 1 },
-        { "t": "يُعد الاستبيان أحد الأدوات المستخدمة في جمع البيانات الأولية.", "o": ["True", "False"], "a": 0 },
-        { "t": "يركز التسويق الفرعي على خدمة قسم فرعي أو قطاع فرعي من القطاعات التسويقية", "o": ["True", "False"], "a": 0 },
-        { "t": "تعد المنافسة مكوناً اساسياً من مكونات نظام المعلومات التسويقي.", "o": ["True", "False"], "a": 1 },
-        { "t": "سلع التسوق هي السلع التي يميل المستهلك إلى شراءها بعد إجراء الدراسة والبحث وعمليات المقارنة بين السلع المعروضة في السوق", "o": ["True", "False"], "a": 0 },
-        { "t": "يمكن تحليل البيانات قبل تحديد المشكلة البحثية وأهدافها دون التأثير في كفاءة البحث.", "o": ["True", "False"], "a": 1 },
-        { "t": "ظهرت المنافع التي يقدمها التسويق نتيجة إجتماع دائرتي الإنتاج والتسويق معاً.", "o": ["True", "False"], "a": 0 },
-        { "t": "يهدف البحث السببي إلى اختبار ما إذا كان التغير في أحد المتغيرات يؤدي إلى تغير في متغير آخر.", "o": ["True", "False"], "a": 0 },
-        { "t": "البحث عن المعلومات التسويقية لاقيمة له إذا لم تستخدم لتقييم البدائل المتاحة.", "o": ["True", "False"], "a": 0 },
-        { "t": "تقوم استراتيجية التسويق المركز على التركيز على مزيج تسويقي واحد، مستهدفة منه قطاع سوقي واحد.", "o": ["True", "False"], "a": 0 },
-        { "t": "تركز فلسفة التوجه بالمبيعات على كمية الإنتاج دون الاهتمام بأي شئ يضيف قيمة للمنتج.", "o": ["True", "False"], "a": 1 },
-        { "t": "تستهدف دورة حياه المنتج إسعاف المنتج بسياسات التطوير والابتكار حتى لا يخرج من السوق.", "o": ["True", "False"], "a": 0 }
-    ]
-};
+                const banks = {
+            mcq: [
+  { "t": "يتم الاعتماد على أكثر من أساس لتقسيم السوق عن استخدام التقسيم على أساس ......", "o": ["ديموغرافي", "مركب", "سلوكي", "المنفعة"], "a": 1 },
+  { "t": "شركة تنتج عبوات بلاستيكية تحقق احتياجات العملاء وتدر أرباحًا مرتفعة، لكنها تسبب أضرا ررا بيئية، أذكر فلسفة تسويقية تنتقد هذا النهج بصورة مباشرة....", "o": ["التوجة المجتمعي.", "التوجة بالبيع", "التوجة بالإنتاج", "التوجة بالتسويق."], "a": 0 },
+  { "t": "قامت إحدى الشركات بتخفيض أسعار منتجاتها بنسبة 15%؛ بهدف جذب عملاء جدد وتعزيز موقعها التنافسي في السوق، أ يّ من الأهداف التالية ييعدد الأهداف الساسي للتسعير في هذا الموقف...........", "o": ["تعظيم الأرباح.", "تحقيق الريادة في جودةة المنتج.", "زيادة معدل العائد على الاستثمار.", "زيادة الحصة السوقية."], "a": 3 },
+  { "t": "عدم التعارض بين احتياجات ورغبات المستهلكين ومصالح المجتمع من أركان المفهوم ........للتسويق", "o": ["التسويقي", "الاجتماعي", "العلمي.", "الإنتاجي."], "a": 1 },
+  { "t": "من استراتيجيات تعديل أو تغيير الأسعار............", "o": ["استراتيجية الأسعار التمييزية", "استراتيجية معدل العائد", "استراتيجية التكلفة", "استراتيجية ثبات الأسعار"], "a": 0 },
+  { "t": "اتبعت إحدى الشركات منه رجا تسويقيرا بدأ بدراسة احتياجات المستهلكين في السوق المستهدف، ثم تطوير منتج يتوافق مع تلك الاحتياجات وتحديد السعر وقنوات التوزيع الملائمة. فما هو التوجه التسويقي الذى يعكس هذا المنهج............", "o": ["التوجة بالإنتاج", "التوجة بالبيع", "التوجة المجتمعي.", "التوجة بالتسويق."], "a": 3 },
+  { "t": "من أهم مزايا التسويق المباشر.................", "o": ["صعوبة قياس النتائج.", "زيادة عدد الوسطاء.", "عدم إمكانية التواصل مع العملء.", "إمكانية الوصول إلى العميل في أى مكان."], "a": 3 },
+  { "t": "من الأركان الرئيسية لمرحلة التوجه بالمنتج............", "o": ["زيادة الجهود الترويجية.", "الإهتمام بالمسئولية الاجتماعية.", "ضرورة تصريف الفائض من الإنتاج.", "إهتمام المستهلك بمواصفات المنتجات."], "a": 3 },
+  { "t": "عندما تعدل المنظمة منتجاتها استجابةر لتشريع جديد فإنها تتعامل مع تغير في البيئة.....................................", "o": ["الثقافية.", "السياسية والقانونية.", "الديموجرافية", "الإقتصادية"], "a": 1 },
+  { "t": "من عيوب طريقة الملاحظة......", "o": ["الترويج", "سهولة جمع البيانات.", "صعوبة ترميز البيانات التي يتم جمعها.", "رفض المستقصي منة الإجابة على بعض الأسئلة."], "a": 2 },
+  { "t": "يهدف .......................... إلى نشر أخبار ومعلومات عن المؤسسة والسلع التى تتعامل فيها.", "o": ["التنوع.", "العلاقات العا مة.", "النشر", "التعليم."], "a": 2 },
+  { "t": "تيعد استراتيجية التوزيع النتقائي أكثر ملءمة للسلع التي تتطلب........", "o": ["العتماد على وسيط واحد في جميع المناطق", "توزيعرا عشوائيرا في الأسواق.", "تواف ررا في جميع منافذ البيع دون استثناء.", "اختيار منافذ بيع تتناسب مع طبيعة السلعة."], "a": 3 },
+  { "t": "من المنافع التي يخلقها التسويق......................", "o": ["المنفعة الحيازية.", "المنفعة المكانية.", "كل ما سبق صحيح", "المنفعة الزمانية."], "a": 1 },
+  { "t": "تطوير قنوات رقمية تتلاءم مع التحولات التكنولوجية واحتياجات العملاء» تغيريعكس استجابة استراتيجية للتغير في البيئة...............", "o": ["الثقافية.", "الديموجرافية", "السياسية والقانونية.", "التكنولوجية"], "a": 3 },
+  { "t": "تعرف.....بأنها مقياس كمي لما يساويه الشئ عند مبادلته بأشياء أخرى.", "o": ["السعر .", "القيمة.", "العائد.", "المنفعة."], "a": 1 },
+  { "t": "من أنواع البحوث التسويقية.....", "o": ["البحث الوصفي.", "البحث التجريبي.", "البحث الاستطلاعي.", "كل ما سبق صحيح."], "a": 2 },
+  { "t": "ييستخدم نموذج PESTEL لتحليل..............", "o": ["العوامل الخارجية التي تؤثر في المنظمة.", "المنافسين فقط.", "عناصر المزيج التسويقي فقط", "الموارد الداخلية فقط."], "a": 0 },
+  { "t": "يعتمد التسويق الإلكتروني بصورة أساسية على...........", "o": ["شبكة الإنترنت والتقنيات الرقمية.", "الصحف والمجلات فقط.", "البيع الشخصي فقط.", "المعارض التجارية فقط ."], "a": 0 },
+  { "t": "من شروط عملية التبادل..............", "o": ["بحوث النتاج .", "عدم توافر الظروف البيئية.", "وجودة طرفين بائع ومشترى.", "بحوث التسويق."], "a": 2 },
+  { "t": "الإدارة المسؤلة عن توفير الموارد المالية التي يتم من خلالها تنفيذ خطط التسوق هي.............", "o": ["الإدارة العامة.", "إدارة الإنتاج.", "إدارة البحوث.", "إدارة التمويل."], "a": 3 },
+  { "t": "يشعر المستهلك بالرضا إذا كان الأداء الفعلى للمنتجات ..........الداء المتوقع", "o": ["أقل من", "أكبر من أو يساى.", "يخالف.", "متنوع."], "a": 1 },
+  { "t": "من العناصر التية لا ييعدد أحد الأبعاد الرئيسة لن PESTEL موذج لتحليل البيئة التسويقية.............", "o": ["العوامل السياسية.", "العوامل التكنولوجية.", "العوامل الشخصية.", "العوامل الاقتصادية."], "a": 2 },
+  { "t": "تقوم استراتيجية.... على التركيز على مزيج تسويقي واحد، مستهدفة منه قطاع سوقي واحد.", "o": ["التسويق المتنوع.", "التسويق المركز.", "التسويق غير المتنوع.", "التسويق الابتكارى."], "a": 1 },
+  { "t": "من أهداف التسويق...................", "o": ["خفض القوى الشرائية.", "زيادة الأسعار.", "النمو.", "الخسارة."], "a": 2 },
+  { "t": "عندما يقارن المستهلك بين عدة علامات تجارية قبل الشراء فإنه في مرحلة ...............", "o": ["الشراء.", "ما بعد الشراء.", "تقييم البدائل.", "إداراك الحاجات."], "a": 2 },
+  { "t": "تعرف الشركات والشخاص الذين يوفرون للشركة المواد الضرورية لإنتاج السلع والخدمات ب......", "o": ["المورد", "المنافسين.", "منافذ البيع.", "المعلن"], "a": 0 },
+  { "t": "عندما تصل مبيعات المنتج إلى مستوى مرتفع وتبدأ في الستقرار، فإنه يكون في مرحلة........", "o": ["النمو.", "النضج.", "الإنحدار.", "التقديم."], "a": 1 },
+  { "t": "من المواقف التالية ييعبدر عن استخدام الاستخبارات التَسْويقَيْة.......................", "o": ["إعداد الميزانية السنوية للمنظمة", "تحليل سجلات مبيعات المنظمة فقط", "تحديد أجور العاملين", "متابعة دخول منافس جديد2 إلى السوق وتحليل أثره المحتمل"], "a": 3 },
+  { "t": "من استراتيجية الخصم أو السماح...............", "o": ["الأسعار المرجعية.", "المسموحات.", "كل ما سبق صحيح.", "الأسعار الكسرية."], "a": 1 },
+  { "t": "تستند التجزئة الجغرافية للسوق إلى............", "o": ["حجم المدينة والمناخ والمنطقة الجغرافية", "الشخصية ونمط الحياة.", "دوافع الشراء.", "الدخل والمهنة."], "a": 0 },
+  { "t": "يهدف التسويق البتكارّ إلى...............", "o": ["تقديم أفكار وأساليب تسويقية جديدة.", "تجاهل احتياجات المستهلكين.", "تقليل جودةة المنتجات.", "استخدام الأساليب التقليدية فقط."], "a": 0 },
+  { "t": "يعرف الشخص الذى يمتلك ويستخدم السلعة بشكل نهائي ب...........", "o": ["المؤثر.", "المستخدم", "المبادر.", "المسوق"], "a": 1 },
+  { "t": "عندما تقدم المنظمة منتج جديد للسـواق وتقـوم بوضـع سـعر مرتفـع لـه مسـتهدفة المشـترين ذوات الدخل العالي فإنها تتبع إستراتيجية................", "o": ["استراتيجية كشط السوق", "ترويج المنتجات.", "استراتيجية إختراق السوق", "استراتيجية التسويق المركز"], "a": 0 },
+  { "t": "من المتغيرات التالية ييستخدم أسا رسا في تجزئة السوق ديموجرافيا..........................", "o": ["معدل الاستخدام", "درجة الولاء للعلامة التجارية.", "نمط الحياة.", "العمر والدخل"], "a": 3 },
+  { "t": "تيعد المعلومات المنقولة من مستهلك إلى آخر أكثر تأثيرار لأنها..........", "o": ["مكلفة ماديار.", "تعبرعن تجربة واقعية.", "رسمية", "معار"], "a": 1 },
+  { "t": "عندما تتابع المنظمة التغيرات في أذواق المستهلكين واتجاهاتهم الشرائية بصورة مستمرة:؛ فإنها تمارس...........", "o": ["الاستخبارات التسويقية", "الرقابة الإنتاجية", "إدارة المخزون", "المحاسبة التسويقية"], "a": 0 },
+  { "t": "حدد العبارة التي تعكس العلاقة بين المنظمة وبيئتها التسويقية..........", "o": ["تستطيع المنظمة التحكم في البيئة الكلية متى توافرت الموارد المالية.", "تقتصر العلاقة على تأثير العملاء في المنظمة.", "تتأثر المنظمة بالبيئة، كما ييمكن أن تؤثر في بعض عناصرها.", "المنظمة مستقلة تما رما عن البيئة التي تعمل فيها."], "a": 2 },
+  { "t": "أمكن تقسيم سوق منظمات الأعمال على أساس نوع الملكية إلى منظمات ملكية.....", "o": ["خاصة.", "عامة.", "كل ما سبق صحيح.", "مشتركة."], "a": 3 },
+  { "t": "يعرف ....................بأنة أى شئ ملموس أو غير ملموس يمكن الحصول علية من خلل عملية التبادل ويتضمن منافع وظيفية، واجتماعية، ونفسية، كما يمكن أن يكون سلعة ، أو خدمة، أو فكرة.", "o": ["المنتج .", "السعر.", "الترويج.", "التوزيع."], "a": 0 },
+  { "t": "تعرف............ بأنها مجموعة من البرامج المختلفة المصممة لترويج أو حماية صورة الشركة أمام العالم الخارجي", "o": ["العلاقات العامة.", "التوزيع.", "المستخدم.", "الإعلان."], "a": 0 },
+  { "t": "يركز المفهوم البيعي في التسويق على...........", "o": ["بيع ما يتم إنتاجة.", "توافر سمات وخصائص فريدة عن المنتجات.", "ارتفاع تكاليف الإنتاج.", "عدم قدرة المنافسين على تقديم أسعار أقل."], "a": 0 },
+  { "t": "إذا اختارت شركة ناشئة استهداف شريحة يمحددة من الرياضيين المحترفين بمنتجات متخصصة، فإنهاتتبع استراتيجية التسويق....", "o": ["المتنوع", "غير المتمايز.", "المختلط.", "المركز."], "a": 2 },
+  { "t": "تعتمد كفاءة نظام المعلومات التسويقية بصورة أساسية على.....", "o": ["توفير معلومات دقيقة وملائمة وفي الوقت المناسب", "زيادة حجم المعلومات بغض النظر عن جودةتها", "جمع المعلومات .دون تحليلها", "الاعتماد على مصدر واحد للمعلومات في .جميع الحالت"], "a": 0 },
+  { "t": "ييقصد بالجماعات المرجعية أنها جماعات...................", "o": ["تنتج السلع والخدمات", "تؤثرعلى معتقد ات ومواقف وسل وك وقرارات ال خرين.", "تضع القوانين التجارية.", "تبيع المنتجات للمستهلك ."], "a": 1 },
+  { "t": "البيانات التي سبق جمعها وتسجيلها في سجلات المشروع أو نشرها بواسطة الهيئات تمثل ......", "o": ["البيانننننننننننننننننات الإحصائية.", "البيانننننننننننننننننننننات التسويقية.", "البيانننننننننننننننننننننات الثانوية.", "البيانات الأولية,"], "a": 2 },
+  { "t": "هي التزام المنظمة بتحسين أو تعظيم أثارها الإيجابية على المجتمع وتدنية أثارها السلبية.", "o": ["الربحية.", "الصناعة.", "البيئة.", "المسئولية الاجتماعية."], "a": 3 },
+  { "t": "تيستخدم السجلات الداخلية في نظام المعلومات التسويقية لتوفير معلومات عن.................", "o": ["التغيرات السياسية فقط", "المبيعات والمخزون والتكاليف والطلبات.", "المقابلت", "تصميم الاستبيان"], "a": 1 },
+  { "t": "المرحلة الأولى من مراحل إعداد البحوث التسويقية...........", "o": ["وضع خطة البحث.", "تحديد مشكلة وأهداف البحث.", "تنفيذ خطة البحث.", "تفسير وعرض نتائج البحث."], "a": 1 },
+  { "t": "من الممارسات التي تؤدّ إلى خلق المنفعة الحيازية .", "o": ["تخزين المنتجات لتوفيرها عند الحاجة.", "تطوير تصميم المنتج بما يتناسب مع رغبات العملاء,", "نقل المنتجات إلى المناطق التي يرتفع فيها الطلب فقط", "نقل ملكية السلع من المنتج إلى المستهلك الخير."], "a": 3 },
+  { "t": "عند تحليل ارتفاع معدلات التضخم وأثرها في القوة الشرائية للم ستهلكين، فإن المنظمة تدرس البيئة ....", "o": ["الإقتصادية", "الثقافية.", "السياسية والقانونية.", "الديموغرافية"], "a": 0 },
+  { "t": "النمط الذّ يتبعة المستهلك في سلوكة للبحث أو الشراء أو الاستخدام أو التقييم للسلع والخدمات والأفكار التي يتوقع منها أن تشبع حاجاتة ورغباتة يعرف ب....................", "o": ["سلوك المستهلك.", "الشراء.", "البحث عن الحاجة.", "الدوافع."], "a": 0 },
+  { "t": "تتمثل المرحلة الأولي من دورة حياه المنتج في ........", "o": ["التكنولوجية.", "مرحلة التقديم.", "مرحلة النخفاض.", "مرحلة النضوج."], "a": 1 },
+  { "t": "من العبارات التالية يعبدر بدقة عن الاختلاف الجوهرّ بين فلسفتي التوجه البيعي والتوجه التسويقي من حيث نقطة النطلق.......", "o": ["يركز التوجه البيعي على إشباع احتياجات العملاء بصورة أكبر من التوجه التسويقي.", "التوجة البيعي لا يستخدم الترويج للمنتجات.", "ينطلق التوجه البيعي من المنتجات المتاحة لدى المنظمة، بينما ينطلق التوجه التسويقي من دراسة السوق المستهدف.", "لا يختلفان في آلية تحقيق الرباح."], "a": 2 },
+  { "t": "تكون منافسة ...………........بين المنتجات التي تشبع نفس الحاجة", "o": ["الشركات.", "البدائل.", "التجزئة.", "الماركة."], "a": 1 },
+  { "t": "الإدارة المسؤلة عن توفير الموارد المالية التي يتم من خلالها تنفيذ خطط التسوق هي..........", "o": ["إدارة التمويل.", "شركات الإعلان.", "التخطيط.", "الإدارة العامة."], "a": 0 },
+  { "t": "تؤثر دورة حياة المنتج في اختيار استراتيجية الترويج من خلل .........", "o": ["ثبات الأساليب الترويجية في جميع المراحل.", "إلغاء العلن في مرحلة التقديم.", "ختلف الأهداف الترويجية باختلف مرحلة المنتج.", "الاعتماد على البيع الشخصي فقط."], "a": 2 },
+  { "t": "حدد المواقف الذّ يوضح التكامل بين أكثر من منفعة تسويقية.............................................", "o": ["تطوير شكل المنتج دون الاهتمام بكيفية وصوله إلى المستهلك.", "زيادة الإعلانات دون توفير المنتجات في الأسواق", "زيادة الطاقة الإنتاجية دون دراسة الطلب أو قنوات التوزيع", "تطوير منتج مناسب وتخزينه لحين الحاجة إليه وتوزيعه في المواقع المناسبة وتسهيل شرائه."], "a": 3 },
+  { "t": "يختص الإعلان.........بتعريف العملاء بالسلع والخدمات الجديدة وخصائصها.", "o": ["التنافسي", "التذكيرى.", "الإرشادى.", "التعليمي."], "a": 3 },
+  { "t": "من أساليب تنشيط المبيعات.................", "o": ["كل ما سبق صحيح.", "التخفيضات السعرية", "العلقات العامة", "العلن."], "a": 1 },
+  { "t": "من المتغيرات التالية ييستخدم لتحديد معدل استخدام المستهلك للمنتج.....................", "o": ["المستوى التعليمي للمستهلك", "الحالة الاجتماعية للمستهلك", "المنطقة الجغرافية التي يقيم فيها المستهلك.", "عدد مرات شراء المنتج أو استخدامه خلال فترة محددة"], "a": 3 },
+  { "t": "ييمثدل .............................................................فر رصة للمنظمة وفقرا لتحليل SWOT.", "o": ["ضعف الموارد المالية,.", "زيادة الطلب في السوق المستهدف.", "ارتفاع تكاليف التشغيل الداخلية,.", "نقص كفاءة العاملين."], "a": 3 },
+  { "t": "يعرف .....بأنة الشخص الذّ تحمل وجهة نظرة وزنار في اتخاذ القرار النهائي للشراء", "o": ["المبادر.", "المستخدم.", "المؤثر", "المشترى."], "a": 2 },
+  { "t": "الرمز أو الشكل الذّ يختارة المنتج لسلعة أو خدمة يعرف ب.....", "o": ["العلامة التجارية.", "النشاط.", "الأسم التجارى", "العبوة."], "a": 0 },
+  { "t": "يسعي التسويق إلى .....................", "o": ["تلبية احتياجات المستهلكين وإشباع رغباتهم.", "تجاهل احتياجات العملاء.", "إلغاء المنافسة بين المنتجات.", "الزيادة الدائمة لتكلفة الخدمة,."], "a": 0 },
+  { "t": "ييقصد بالتجزئة السوقية على أساس المنفعة تقسيم المستهلكين وفقرا لـ...........................", "o": ["المنافع التي يتوقعها المستهلك من المنتج", "العمر.", "معدلت نمو السوق", "حجم المنافسة"], "a": 2 },
+  { "t": "يتكون المزيج التسويقي من أربعة عناصر أساسية هي.", "o": ["الإعلان والبيع الشخصي والعلاقات العامة", "المنتج، والسوق ،والمستهلك والمنافس", "التخطيط ،والتنظيم ،والتوجيه والرقابة", "المنتج، والسعر، والتوزيع، والترويح"], "a": 3 },
+  { "t": "عندما يشترّ المستهلك منت رجا لشباع حاجة يشعر بها، فإن ذلك يرتبط في هرم ماسلو بمفهوم........", "o": ["التعلم.", "الدافع.", "تقدير الذات.", "التجاة."], "a": 1 },
+  { "t": "من خصائص نظام المعلومات الجيد................", "o": ["المرونة.", "كل ما سبق صحيح.", "التوقيت.", "الشمول."], "a": 3 },
+  { "t": "اجهت إحدى الشركات مشكلة تراكم المخزون، فلجأت إلى تكثيف الحملات الإعلانية» وتقديم تخفيضات سعرية، وتعزيز مهارات مندوبي البيع بهدف تحفيز العملاء على شراء المنتجات المتاحة. أذكر التوجة التسويقي الذّ تتبعة الشركة.......", "o": ["التوجة المجتمعي.", "التوجة التسويقي.", "التوجة |الإنتاجي.", "التوجة البيعي."], "a": 3 },
+  { "t": "تمثل............................ الغاية من الأنشطة التسويقية في تعريف الجمعية الأمريكية للتسويق عام 2003 .", "o": ["زيادة المبيعات باعتبارها الهدف الوحيد للمنظمة", "خفض تكاليف التوزيع دون النظر إلى أهداف الأفراد", "تعظيم حجم الإنتاج بغض النظر عن احتياجات السوق", "تنفيذ عمليات التبادل بما يسهم في تحقيق أهداف المنظمة والأفراد."], "a": 3 },
+  { "t": "تعاقدت شركة مع شبكة من الموزعين لتوفير منتجاتها في المناطق النائية التي يصعب على المستهلكين الوصول إليها. ما المنفعة التسويقية الأساسية الناتجة عن هذا النشاط", "o": ["المنفعة المكانية.", "المنفعة الزمانية.", "المنفعة الحيازية.", "المنفعة الشكلية."], "a": 0 },
+  { "t": "يمثل تحول أحد التغيرات البيئية إلى فرصة تسويقية.", "o": ["ارتفاع تكاليف الإنتاج دون إمكانية تعديلها", "ظهور احتياجات جديدة لدى المستهلكين وتطوير المنظمة منتجات تلبيها", "انخفاض جودةة المنتجات المقدمة", "زيادة حدة المنافسة دون امتلاك المنظمة ميزة تنافسية"], "a": 1 },
+  { "t": "من الممارسات التي تدعم التسويق البيئي..............", "o": ["الإفراط في استهلاك الطاقة.", "إعادة تدوير المنتجات والعبوات.", "زيادة استخدام التغليف الضار.", "التخلص العشوائي من النفايات"], "a": 0 },
+  { "t": "يتطلب............................................ من المنظمة إعادة تقييم استراتيجيتها التسويقية نتيجة تغير البيئة الديموغرافية.", "o": ["تغير الهيكل العمرّ للسكان", "زيادة عدد الاجتماعات داخل المنظمة", "تغيير تصميم المكاتب الإدارية", "إلغاء تسويق."], "a": 0 },
+  { "t": "يرتبط...............................بتحليل التأثيرات البيئية .", "o": ["تقييم الثار المحتملة للمشروعات على البيئة الطبيعية", "دراسة القوانين المنظمة للمنافسة فقط", "تحليل التغيرات في الأذواق والتفضيلات", "تحليل القوة الشرائية للمستهلكي نْ"], "a": 0 },
+  { "t": "عندما تقوم شركة بتعديل تصميم العبوة وتحسين جودةة المنتج استجابةر لرغبات المستهلكين، فإنها تتبع سياسة....", "o": ["تقليص خط المنتجات.", "سحب المنتج.", "التسعير التنافسي", "تطوير المنتج."], "a": 3 },
+  { "t": "يستخدم تحليل SWOT في تحليل البيئة التسويقية بهدف.................", "o": ["تحليل سلوك المستهلك فقط", "تحديد نقاط القوة والضعف والفرص والتهديدات", "تقييم الحملات الإعلانية فقط", "تحديد أسعار المنتجات فقط"], "a": 1 },
+  { "t": "ييقصد بالجماعات المرجعية أنها جماعات.................", "o": ["تضع القوانين التجارية", "تؤثر على معتقدات ومواقف وسلوك وقرارات الخرين.", "تبيع المنتجات للمستهلك", "تنتج السلع والخدمات"], "a": 1 },
+  { "t": "ييتوقرع أن يرتفع مستوى انخراط المستهلك في البحث عن المعلومات قبل اتخاذ قرار الشراء عندما.........", "o": ["ترتفع المخاطر المرتبطة بالشراء.", "يتوافر المنتج بسهولة", "لا توجد بدائل للمنتج.", "تتوافر المعلومات بوفرة."], "a": 0 }
+            ],
+            tf: [
+  { "t": "يمثل العملاء أحد عناصر تحقيق ميزة تنافسية تسويقية للمنظمة.", "o": ["صح", "خطأ"], "a": 1 },
+  { "t": "يعتمد تقسيم السوق الصناعي على المتغيرات الديموغرافية للافراد فقط.", "o": ["صح", "خطأ"], "a": 1 },
+  { "t": "يتصف قادة الرأى بالقدرة على الإقناع.", "o": ["صح", "خطأ"], "a": 0 },
+  { "t": "يعد المناخ السائد في المنطقة من المتغيرات التي يمكن الاستناد إليها في التجزئة... الجغرافية.", "o": ["صح", "خطأ"], "a": 0 },
+  { "t": "التسويق عملية متكاملة تستهدف خلق القيمة للعملاء وتقديمها وتبادلها، بما يسهم في بناء علاقات معهم وتحقيق أهداف المنظمة.", "o": ["صح", "خطأ"], "a": 0 },
+  { "t": "يشترط لإتمام عملية التبادل وجود طرفين بائع ومشترى.", "o": ["صح", "خطأ"], "a": 0 },
+  { "t": "لا تتطلب عملية تطوير المنتجات الجديدة إجراء دراسات عن....... احتياجات المستهلكين.", "o": ["صح", "خطأ"], "a": 1 },
+  { "t": "يعد التسويق نشا رطا يقتصر على الإعلان والبيع فقط.", "o": ["صح", "خطأ"], "a": 1 },
+  { "t": "تتعد دراسة وتحليل البيئة التسويقية أول مرحلة من مراحل التخطيط الاستراتيجي للنشاط التسويقي.", "o": ["صح", "خطأ"], "a": 0 },
+  { "t": "تتساوى البيئة التسويقية الجزئية والكلية في طبيعة عناصرهما ودرجة إمكانية المنظمة التأثير فيها.", "o": ["صح", "خطأ"], "a": 1 },
+  { "t": "يعد حذف المنتجات غير المربحة أحد القرارات الاستراتيجية لسياسة المنتج.", "o": ["صح", "خطأ"], "a": 0 },
+  { "t": "يعتبر عدم إهتمام العملاء بالإختلافات بين أسعار الماركات المختلفة من الأركان الرئيسية لمرحلة التوجه بالإنتاج.", "o": ["صح", "خطأ"], "a": 0 },
+  { "t": "تؤدّ زيادة عدد المنتجات التي تقدمها المنظمة بالضرورة إلى زيادة أرباحها.", "o": ["صح", "خطأ"], "a": 1 },
+  { "t": "تستخدم استراتيجية السحب للتأثير على المستهلكين عبر الإعلان المباشر، دون الحاجة إلى الوسطاء.", "o": ["صح", "خطأ"], "a": 1 },
+  { "t": "يتمثل الترويج في قنوات التوزيع التي يجب إستخدامها للوصول إلى كل مجموعة من المستهلكين في المكان والزمان المناسبين.", "o": ["صح", "خطأ"], "a": 1 },
+  { "t": "ترتبط المنفعة الشكلية بنقل ملكية السلع من المنتج. إلى المستهلك الخير.", "o": ["صح", "خطأ"], "a": 1 },
+  { "t": "تؤثر الظروف الاقتصادية» مثل الدخل والسعار، في القدرة الشرائية للمستهلك.", "o": ["صح", "خطأ"], "a": 0 },
+  { "t": "يستخدم تحليل EIA لتقييم الأثر البيئي للمشروعات والمنتجات على البيئة الطبيعية.", "o": ["صح", "خطأ"], "a": 0 },
+  { "t": "في ضوء ثقافة وشخصية الفرد تتحدد رغباته.", "o": ["صح", "خطأ"], "a": 0 },
+  { "t": "تعكس البيئة الاجتماعية قيم واتجاهات وسلوك الفراد.", "o": ["صح", "خطأ"], "a": 0 },
+  { "t": "تنخفض القوى الشرائية للأفراد في حاله التضخم الأقتصادى.", "o": ["صح", "خطأ"], "a": 0 },
+  { "t": "نموذج PESTEL يعد أحد أدوات التحليل الاستراتيجي المستخدمة لعمل مسح أو تحليل لبعض العوامل الخارجية العامة والتي", "o": ["صح", "خطأ"], "a": 0 },
+  { "t": "يحقق المفهوم الاجتماعي للتسويق الأرباح من خلال تحديد احتياجات العملء.", "o": ["صح", "خطأ"], "a": 1 },
+  { "t": "تهدف الأسعار الترويجية إلى زيادة المبيعات في الأجل القصير.", "o": ["صح", "خطأ"], "a": 0 },
+  { "t": "يجب أن تكون القطاعات السوقية متطابقة في احتياجاتها حتى يمكن تجزئة السوق بصورة فعالة.", "o": ["صح", "خطأ"], "a": 1 },
+  { "t": "يتأثر النشاط التسويقي بثقافة المجتمع.", "o": ["صح", "خطأ"], "a": 0 },
+  { "t": "تقوم الشركات المسئولة عن التوزيع المادى بعمل بحوث التسويق.", "o": ["صح", "خطأ"], "a": 1 },
+  { "t": "تصميم منتجات جذابة وعلى درجة عالية من المان من مهام إدارة التمويل.", "o": ["صح", "خطأ"], "a": 1 },
+  { "t": "يجب على الشركات دراسة منافسيها بدقه.", "o": ["صح", "خطأ"], "a": 0 },
+  { "t": "يمكن قياس القطاع السوقي الفعال وتقدير حجمه وقوته الشرائية.", "o": ["صح", "خطأ"], "a": 0 },
+  { "t": "يقتصر نطاق التسويق على السلع المادية، ول يمتد ليشمل الخدمات والفكار.", "o": ["صح", "خطأ"], "a": 1 },
+  { "t": "تعبر البيئة الخارجية عن الدارات الخرى بالمنظمة.", "o": ["صح", "خطأ"], "a": 1 },
+  { "t": "تيعد الستخبارات التسويقية. نشا رطا مؤقترا لمعالجة مشكلت محددة، بينما تيعد بحوث التسويق نشا رطا مستم ررا لدعم التكيف مع التغير", "o": ["صح", "خطأ"], "a": 1 },
+  { "t": "تبدأ عملية الشراء عندما يشعر المستهلك بالحاجة إلى سلعة معينة", "o": ["صح", "خطأ"], "a": 0 },
+  { "t": "تيعد سجلت المبيعات والمخزون من مصادر المعلومات الداخلية للمنظمة.", "o": ["صح", "خطأ"], "a": 0 },
+  { "t": "يجب على المنظمة إيقاف إنتاج المنتج فور دخوله مرحلة النحدار دون دراسة البدائل المتاحة.", "o": ["صح", "خطأ"], "a": 1 },
+  { "t": "قد يقبل مستهلكان على شراء المنتج نفسه، إل أن دوافع الشراء والمنافع التي يسعى ك يل منهما إلى تحقيقها قد تختلف من مستهلك", "o": ["صح", "خطأ"], "a": 0 },
+  { "t": "تتعد الكلمة المنطوقة وسيلة غير مؤثرة في أتخاذ قرار الشراء", "o": ["صح", "خطأ"], "a": 1 },
+  { "t": "سلع التسوق هي السلع التي يميل المستهلك إلى شراءها بعد إجراء الدراسة والبحث وعمليات المقارنة بين السلع المعروضة في", "o": ["صح", "خطأ"], "a": 0 },
+  { "t": "يمكن تحليل البيانات قبل تحديد المشكلة البحثية وأهدافها دون التأثير في كفاءة البحث.", "o": ["صح", "خطأ"], "a": 1 },
+  { "t": "ظهرت المنافع التي يقدمها التسويق نتيجة إجتماع دائرتي النتاج والتسويق معار.", "o": ["صح", "خطأ"], "a": 0 },
+  { "t": "يمكن للمؤسسة تعديل منتجاتها لمواجهة التغيرات في أذواق المستهلكين.", "o": ["صح", "خطأ"], "a": 0 },
+  { "t": "تختلف أهمية البحث عن المعلومات باختلف نوع المنتج ودرجة المخاطرة المتوقعة.", "o": ["صح", "خطأ"], "a": 0 },
+  { "t": "يهدف البحث السببي إلى اختبار ما إذا كان التغير في أحد المتغيرات يؤدّ إلى تغير في متغير آخر.", "o": ["صح", "خطأ"], "a": 0 },
+  { "t": "ل يعد التمييز بين البيئة التسويقية الجزئية والكلية مه رما عند اتخاذ القرار التسويقي.", "o": ["صح", "خطأ"], "a": 1 },
+  { "t": "البحث عن المعلومات التسويقية لقيمة له إذا لم تستخدم لتقييم البدائل المتاحة.", "o": ["صح", "خطأ"], "a": 0 }
+            ]
+        };
 
         let currentMode = 'mcq', rawQuestions = [], activeQuestions = [], wrongList = [], bookmarkedList = [];
         let curr = 0, correct = 0, wrong = 0, isShuffle = false, showNum = true, isTimer = false, timerInt = null, timeLeft = 0, isQuizRunning = false;
@@ -292,10 +286,13 @@
         }
 
         function getTrialsUsed() {
+            // مشترك على مستوى المتصفح بالكامل في جميع المواد
             return parseInt(localStorage.getItem("basmagia_free_trials_used") || "0");
         }
 
-        function updateTrialNoticeUI() {}
+        function updateTrialNoticeUI() {
+            // نبقي الأمر مفاجأة للطالب فلا نعرض له أي تنبيه مسبق في الإعدادات
+        }
 
         function showTrialExhaustedScreen() {
             if (timerInt) clearInterval(timerInt);
@@ -307,26 +304,26 @@
             const savedUser = JSON.parse(sessionStorage.getItem("basmagia_user") || "{}");
             document.getElementById('quiz-container').innerHTML = `
                 <div class="text-center py-4 px-2 space-y-3 my-auto">
-                    <div class="w-16 h-16 rounded-2xl bg-amber-500/20 border-2 border-amber-400/50 flex items-center justify-center text-3xl mx-auto shadow-lg shadow-amber-500/20"></div>
+                    <div class="w-16 h-16 rounded-2xl bg-amber-500/20 border-2 border-amber-400/50 flex items-center justify-center text-3xl mx-auto shadow-lg shadow-amber-500/20">🔒</div>
                     <span class="text-[10px] font-extrabold bg-rose-500/20 text-rose-300 border border-rose-400/30 px-3 py-0.5 rounded-full">انتهت التجربة المجانية للمنصة</span>
                     <h3 class="text-base sm:text-xl font-black text-white">لقد استنفدت محاولات التجربة المجانية!</h3>
                     <p class="text-xs text-slate-300 leading-relaxed max-w-md mx-auto">
                         يا بطل، لقد قمت بتجربة نظام الاختبار المجاني مرتين بنجاح.<br>
-                        لفتح <b>بنك الأسئلة الكامل (${rawQuestions.length} سؤال)</b> في مادة اللغة الإنجليزية وجميع المواد بلا حدود، اشترك الآن واستلم كود التفعيل الخاص بجهازك فوراً.
+                        لفتح <b>بنك الأسئلة الكامل (${rawQuestions.length} سؤال)</b> في مادة مبادئ التسويق وجميع المواد بلا حدود، اشترك الآن واستلم كود التفعيل الخاص بجهازك فوراً.
                     </p>
                     <div class="bg-slate-900/90 border border-white/10 rounded-2xl p-3 text-right text-[11px] text-slate-200 space-y-1 max-w-md mx-auto">
-                        <div> فتح جميع أسئلة الاختيارات والصح والخطأ بلا حدود</div>
-                        <div> تفعيل فوري للكود على هاتفك أو جهازك الشخصي</div>
-                        <div> متاح اشتراك مادة منفردة أو الباقة الشاملة للفرقة</div>
+                        <div>✨ فتح جميع أسئلة الاختيارات والصح والخطأ بلا حدود</div>
+                        <div>✨ تفعيل فوري للكود على هاتفك أو جهازك الشخصي</div>
+                        <div>✨ متاح اشتراك مادة منفردة أو الباقة الشاملة للفرقة</div>
                     </div>
                     <div class="space-y-2 pt-1 max-w-md mx-auto">
                         <a href="https://wa.me/201286094595?text=${encodeURIComponent('السلام عليكم يا أ. بسام، أنا الطالب (' + (savedUser.name || '') + ') أنهيت التجربة المجانية وأريد الاشتراك والحصول على كود التفعيل الكامل.')}" target="_blank"
                            class="glow-btn w-full py-3 rounded-xl font-black text-xs sm:text-sm text-white flex justify-center items-center gap-2 shadow-lg">
-                            <span></span>
+                            <span>💬</span>
                             <span>تواصل عبر واتساب لاستلام كود التفعيل الآن</span>
                         </a>
                         <a href="../index.html" class="block w-full py-2.5 rounded-xl font-bold text-xs bg-white/10 hover:bg-white/15 text-cyan-300 border border-cyan-400/30">
-                             لدي كود تفعيل بالفعل — اضغط هنا لإدخاله
+                            🔑 لدي كود تفعيل بالفعل — اضغط هنا لإدخاله
                         </a>
                     </div>
                 </div>
@@ -340,6 +337,7 @@
             rawQuestions = banks[m].map((q, i) => ({...q, id: i + 1}));
             document.getElementById('avail-count').innerText = rawQuestions.length;
             document.getElementById('q-start').value = 1;
+            // نظهر للطالب العدد الكلي للأسئلة بشكل طبيعي حتى لا يعلم مسبقاً أنها 10 أسئلة فقط!
             document.getElementById('q-end').value = rawQuestions.length;
         }
 
@@ -351,16 +349,9 @@
             showNum = !showNum;
             document.getElementById('box-qnum').classList.toggle('active', showNum);
             document.getElementById('txt-qnum').innerText = showNum ? 'ظاهر' : 'مخفي';
-            document.getElementById('bar-qnum').innerText = showNum ? ' الرقم: ظاهر' : ' الرقم: مخفي';
+            document.getElementById('bar-qnum').innerText = showNum ? '🆔 الرقم: ظاهر' : '🆔 الرقم: مخفي';
         }
-        function quickToggleQNum() {
-            toggleQNum();
-            if (isQuizRunning && curr < activeQuestions.length) {
-                const q = activeQuestions[curr];
-                const qEl = document.getElementById('question-text');
-                if (qEl) qEl.innerText = (showNum ? q.id + '. ' : '') + q.t;
-            }
-        }
+        function quickToggleQNum() { toggleQNum(); if(isQuizRunning) loadQTextOnly(); }
         function toggleTimer() { isTimer = !isTimer; document.getElementById('box-timer').classList.toggle('active', isTimer); document.getElementById('txt-timer').innerText = isTimer ? 'مفعل' : 'معطل'; document.getElementById('timer-row').classList.toggle('hidden', !isTimer); document.getElementById('timer-row').classList.toggle('flex', isTimer); }
 
         function openSetup() {
@@ -380,9 +371,20 @@
             document.getElementById('quiz-stage').classList.remove('hidden');
             document.getElementById('quiz-stage').classList.add('flex');
             document.getElementById('reopen-setup').classList.remove('hidden');
-            loadQ();
+            loadQTextOnly();
         }
 
+        function loadQTextOnly() {
+            if (curr < activeQuestions.length) {
+                const q = activeQuestions[curr];
+                const qEl = document.getElementById('question-text');
+                if (qEl) qEl.innerText = (showNum ? q.id + '. ' : '') + q.t;
+            }
+        }
+
+        // ==========================================
+        // ⭐ زر حفظ السؤال الصعب للمراجعة (Bookmark)
+        // ==========================================
         window.toggleBookmark = function(qId) {
             const q = activeQuestions[curr];
             const btn = document.getElementById('bookmark-btn');
@@ -404,18 +406,18 @@
 
         window.showBookmarks = function() {
             document.getElementById('quiz-container').innerHTML = `
-                <div class="space-y-2 text-left overflow-y-auto max-h-64 pr-1" dir="ltr">
-                    <h4 class="text-amber-300 font-black mb-2 text-center text-xs sm:text-sm" dir="rtl"> الأسئلة الصعبة المحفوظة للمراجعة (${bookmarkedList.length})</h4>
+                <div class="space-y-2 text-right overflow-y-auto max-h-64 pr-1">
+                    <h4 class="text-amber-300 font-black mb-2 text-center text-xs sm:text-sm">⭐ الأسئلة الصعبة المحفوظة للمراجعة (${bookmarkedList.length})</h4>
                     ${bookmarkedList.map(w => `
-                        <div class="bg-white/5 border-l-4 border-amber-400 rounded-xl p-3 text-xs space-y-1">
-                            <div class="font-black text-white">Q${w.id}: ${w.t}</div>
-                            <div class="text-emerald-400 font-bold mt-1"> Correct: ${w.o[w.a]}</div>
+                        <div class="bg-white/5 border-r-4 border-amber-400 rounded-xl p-3 text-xs space-y-1">
+                            <div class="font-black text-white">س${w.id}: ${w.t}</div>
+                            <div class="text-emerald-400 font-bold mt-1">✅ الإجابة الصحيحة: ${w.o[w.a]}</div>
                         </div>
                     `).join('')}
                 </div>
                 <div class="flex gap-2 mt-3">
-                    ${isQuizRunning && curr < activeQuestions.length ? `<button onclick="loadQ()" class="bg-emerald-500 text-slate-950 flex-1 py-2.5 rounded-xl font-black text-xs"> العودة لاستكمال السؤال</button>` : ''}
-                    <button onclick="startQuizNow()" class="glow-btn flex-1 py-2.5 rounded-xl font-black text-xs text-white"> إعادة الاختبار</button>
+                    ${isQuizRunning && curr < activeQuestions.length ? `<button onclick="loadQ()" class="bg-emerald-500 text-slate-950 flex-1 py-2.5 rounded-xl font-black text-xs">← العودة لاستكمال السؤال الحالي</button>` : ''}
+                    <button onclick="startQuizNow()" class="glow-btn flex-1 py-2.5 rounded-xl font-black text-xs text-white">🔄 إعادة الاختبار</button>
                 </div>
             `;
         };
@@ -445,6 +447,7 @@
             document.getElementById('quiz-stage').classList.remove('hidden');
             document.getElementById('quiz-stage').classList.add('flex');
             document.getElementById('reopen-setup').classList.remove('hidden');
+            
             if (timerInt) clearInterval(timerInt);
             const tDisp = document.getElementById('timer-disp');
             if (isTimer) {
@@ -452,7 +455,7 @@
                 tDisp.classList.remove('hidden');
                 timerInt = setInterval(() => {
                     timeLeft--;
-                    tDisp.innerText = ' ' + Math.floor(timeLeft/60).toString().padStart(2,'0') + ':' + (timeLeft%60).toString().padStart(2,'0');
+                    tDisp.innerText = '⏳ ' + Math.floor(timeLeft/60).toString().padStart(2,'0') + ':' + (timeLeft%60).toString().padStart(2,'0');
                     if (timeLeft <= 0) { clearInterval(timerInt); finishQuiz(false); }
                 }, 1000);
             } else { tDisp.classList.add('hidden'); }
@@ -463,91 +466,93 @@
             if (timerInt) clearInterval(timerInt);
             isQuizRunning = false;
             document.getElementById('progress-fill').style.width = '100%';
+            
             const answeredCount = stoppedAtTrialLimit ? 10 : activeQuestions.length;
             if (correct > 0 && typeof submitLeaderboardScore === "function") {
-                submitLeaderboardScore('اللغة الإنجليزية', correct, answeredCount);
+                submitLeaderboardScore('مبادئ التسويق', correct, answeredCount);
             }
+
             const usedNow = getTrialsUsed();
             const trialInfoHTML = isTrialRestricted()
                 ? `<div class="bg-amber-500/15 border-2 border-amber-400/45 rounded-2xl p-3 text-xs font-bold text-amber-200 space-y-1">
-                    <div class="text-amber-300 font-black text-sm"> تنبيه: الحد الأقصى للتجربة المجانية هو 10 أسئلة فقط!</div>
+                    <div class="text-amber-300 font-black text-sm">⚡ تنبيه: الحد الأقصى للتجربة المجانية هو 10 أسئلة فقط!</div>
                     <p class="text-[11px] text-slate-200 leading-relaxed">
                         ${usedNow === 1
                             ? 'لقد أنهيت 10 أسئلة كعينة مجانية. يمكنك تجربة اختبار آخر لمرة واحدة إضافية في هذه المادة أو أي مادة أخرى، أو الاشتراك لفتح البنك كاملاً!'
-                            : ' لقد أنهيت آخر محاولة تجريبية مجانية لك! اشترك الآن للحصول على كود التفعيل وفتح جميع الأسئلة بلا حدود.'}
+                            : '🔒 لقد أنهيت آخر محاولة تجريبية مجانية لك! اشترك الآن للحصول على كود التفعيل وفتح جميع الأسئلة بلا حدود.'}
                     </p>
                    </div>`
                 : '';
+
             document.getElementById('quiz-container').innerHTML = `
                 <div class="text-center py-2 space-y-2.5">
-                    <div class="text-3xl flex justify-center"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:34px;height:34px"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 5.5H5.5A2.5 2.5 0 0 0 8 10M16 5.5h2.5A2.5 2.5 0 0 1 16 10"/><path d="M12 13v3.5M9 20h6M10 20l.5-3.5h3l.5 3.5"/></svg></div>
+                    <div class="text-3xl">${stoppedAtTrialLimit ? '🎁' : '🏆'}</div>
                     <h3 class="text-lg font-black text-white">${stoppedAtTrialLimit ? 'انتهت عينة التجربة المجانية (10 أسئلة)!' : 'انتهى الاختبار بنجاح!'}</h3>
                     <p class="text-xs text-slate-300">نتيجتك: <b class="text-emerald-400">${correct}</b> صح من <b class="text-cyan-300">${answeredCount}</b></p>
                     ${trialInfoHTML}
                     <div class="flex flex-wrap gap-2 justify-center">
-                        <button onclick="startQuizNow()" class="glow-btn text-white font-black px-4 py-2 rounded-xl text-xs">${isTrialRestricted() && usedNow >= 2 ? ' فتح باقي الأسئلة والاشتراك' : (isTrialRestricted() ? ' بدء تجربة مجانية أخرى' : ' إعادة الاختبار')}</button>
-                        ${wrongList.length > 0 ? `<button onclick="showMistakes()" class="bg-rose-500/20 border border-rose-400/40 text-rose-300 font-black px-3.5 py-2 rounded-xl text-xs"> الأخطاء (${wrongList.length})</button>` : ''}
-                        ${bookmarkedList.length > 0 ? `<button onclick="showBookmarks()" class="bg-amber-500/20 border border-amber-400/40 text-amber-300 font-black px-3.5 py-2 rounded-xl text-xs"> المحفوظة (${bookmarkedList.length})</button>` : ''}
-                        <button onclick="openSetup()" class="bg-white/10 text-white font-bold px-3.5 py-2 rounded-xl text-xs"> الإعدادات</button>
+                        <button onclick="startQuizNow()" class="glow-btn text-white font-black px-4 py-2 rounded-xl text-xs">${isTrialRestricted() && usedNow >= 2 ? '🔒 فتح باقي الأسئلة والاشتراك' : (isTrialRestricted() ? '🎁 بدء تجربة مجانية أخرى' : '🔄 إعادة الاختبار')}</button>
+                        ${wrongList.length > 0 ? `<button onclick="showMistakes()" class="bg-rose-500/20 border border-rose-400/40 text-rose-300 font-black px-3.5 py-2 rounded-xl text-xs">📋 الأخطاء (${wrongList.length})</button>` : ''}
+                        ${bookmarkedList.length > 0 ? `<button onclick="showBookmarks()" class="bg-amber-500/20 border border-amber-400/40 text-amber-300 font-black px-3.5 py-2 rounded-xl text-xs">⭐ المحفوظة (${bookmarkedList.length})</button>` : ''}
                     </div>
 
-                    <div id="feedback-box" class="bg-slate-900/90 border border-cyan-400/30 rounded-2xl p-3 text-right space-y-2 mt-2">
+                 <div id="feedback-box" class="bg-slate-900/90 border border-cyan-400/30 rounded-2xl p-3 text-right space-y-2 mt-2">
                         <div class="flex items-center justify-between">
-                            <span class="text-xs font-black text-cyan-300"> سيب بصمتك وقول كلمة حلوة أو دعوة من قلبك قبل ما تمشي:</span>
+                            <span class="text-xs font-black text-cyan-300">✨ سيب بصمتك وقول كلمة حلوة أو دعوة من قلبك قبل ما تمشي:</span>
                             <div class="flex gap-1 text-sm cursor-pointer" id="star-rating">
-                                <span onclick="setRating(1)"></span><span onclick="setRating(2)"></span><span onclick="setRating(3)"></span><span onclick="setRating(4)"></span><span onclick="setRating(5)"></span>
+                                <span onclick="setRating(1)">⭐</span><span onclick="setRating(2)">⭐</span><span onclick="setRating(3)">⭐</span><span onclick="setRating(4)">⭐</span><span onclick="setRating(5)">⭐</span>
                             </div>
 
                         </div>
                         <textarea id="feedback-text" rows="2" placeholder="اكتب رأيك أو أي سؤال وقف معاك..." class="liquid-input w-full rounded-xl p-2 text-xs text-white outline-none resize-none"></textarea>
-                        <button onclick="submitStudentFeedback('مبادئ القانون', ${correct}, ${answeredCount})" id="send-fb-btn" class="w-full py-2 rounded-xl font-black text-xs bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition">
-                            ابعت الرساله من هنا
+                        <button onclick="submitStudentFeedback('مبادئ التسويق', ${correct}, ${answeredCount})" id="send-fb-btn" class="w-full py-2 rounded-xl font-black text-xs bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition">
+                            📩 إرسال الرأي للإدارة
                         </button>
                     </div>
                 </div>`;
         }
 
-
         window.showMistakes = function() {
             document.getElementById('quiz-container').innerHTML = `
-                <div class="space-y-2 text-left overflow-y-auto max-h-64 pr-1" dir="ltr">
+                <div class="space-y-2 text-right overflow-y-auto max-h-64 pr-1">
                     ${wrongList.map(w => `
-                        <div class="bg-white/5 border-l-4 border-rose-500 rounded-xl p-3 text-xs space-y-1">
-                            <div class="font-black text-white">Q${w.id}: ${w.q}</div>
-                            <div class="text-rose-400"> Your Answer: ${w.sel}</div>
-                            <div class="text-emerald-400 font-bold"> Correct: ${w.cor}</div>
+                        <div class="bg-white/5 border-r-4 border-rose-500 rounded-xl p-3 text-xs space-y-1">
+                            <div class="font-black text-white">س${w.id}: ${w.q}</div>
+                            <div class="text-rose-400">❌ إجابتك: ${w.sel}</div>
+                            <div class="text-emerald-400 font-bold">✅ الصواب: ${w.cor}</div>
                         </div>
                     `).join('')}
                 </div>
-                <button onclick="startQuizNow()" class="glow-btn w-full py-2.5 rounded-xl font-black text-xs text-white mt-3"> إعادة الاختبار</button>
+                <button onclick="startQuizNow()" class="glow-btn w-full py-2.5 rounded-xl font-black text-xs text-white mt-3">🔄 إعادة الاختبار</button>
             `;
         };
 
         function loadQ() {
+            // مفاجأة الطالب في الوضع التجريبي بعد حل 10 أسئلة أن الحد الأقصى للتجربة هو 10 أسئلة!
             if (isTrialRestricted() && curr >= 10) return finishQuiz(true);
             if (curr >= activeQuestions.length) return finishQuiz(false);
 
             const q = activeQuestions[curr];
             document.getElementById('q-curr').innerText = curr + 1;
             document.getElementById('progress-fill').style.width = ((curr / activeQuestions.length) * 100) + '%';
+            
             const isBookmarked = bookmarkedList.find(b => b.id === q.id);
-
             document.getElementById('quiz-container').innerHTML = `
-                <div class="flex items-start justify-between gap-2.5 mb-2.5 p-3 sm:p-3.5 bg-white/[0.045] border border-white/12 rounded-2xl shadow-inner relative shrink-0" dir="ltr">
-                    <div id="question-text" class="text-sm sm:text-lg font-black text-left leading-relaxed flex-1 text-white">${(showNum ? q.id + '. ' : '') + q.t}</div>
+                <div class="flex items-start justify-between gap-2.5 mb-2.5 p-3 sm:p-3.5 bg-white/[0.045] border border-white/12 rounded-2xl shadow-inner relative shrink-0">
+                    <div id="question-text" class="text-sm sm:text-lg font-black text-right leading-relaxed flex-1 text-white">${(showNum ? q.id + '. ' : '') + q.t}</div>
                     <button onclick="toggleBookmark(${q.id})" id="bookmark-btn" title="حفظ السؤال للمراجعة" class="bg-white/5 hover:bg-white/10 border border-white/15 rounded-xl px-2.5 py-1.5 text-xs transition shrink-0 flex items-center gap-1 ${isBookmarked ? 'text-amber-400 opacity-100 border-amber-400/40' : 'text-white opacity-45 hover:opacity-100'}">
-                        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>
-                        <span class="text-[11px] font-bold hidden sm:inline">Save</span>
+                        <span>⭐</span>
+                        <span class="text-[11px] font-bold hidden sm:inline">حفظ</span>
                     </button>
                 </div>
-                <div id="options-container" class="space-y-2 shrink-0" dir="ltr"></div>
+                <div id="options-container" class="space-y-2 shrink-0"></div>
             `;
 
             const cont = document.getElementById('options-container');
-            const letters = ['A', 'B', 'C', 'D'];
+            const letters = ['أ', 'ب', 'ج', 'د'];
             q.o.forEach((opt, idx) => {
                 const btn = document.createElement('button');
-                btn.className = 'option-btn w-full p-2.5 sm:p-3 rounded-xl text-left font-bold text-xs sm:text-sm flex items-center gap-2.5';
+                btn.className = 'option-btn w-full p-2.5 sm:p-3 rounded-xl text-right font-bold text-xs sm:text-sm flex items-center gap-2.5';
                 btn.innerHTML = `<span class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-white/10 flex items-center justify-center text-xs font-black text-cyan-300 shrink-0">${letters[idx] || (idx+1)}</span><span class="leading-snug">${opt}</span>`;
                 btn.onclick = () => {
                     document.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
@@ -566,10 +571,10 @@
         }
     </script>
 
+    <!-- ربط Firebase لإرسال الفيدباك ولوحة الشرف والإشعارات العاجلة -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-        import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyD8H-9qYQwmOxrc0KguLaMXC4TnEzkzVAE",
@@ -579,53 +584,37 @@
             messagingSenderId: "856738838094",
             appId: "1:856738838094:web:9d2b84baf32567522cf51f"
         };
-
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
-
-        const auth = getAuth(app);
-        // جلسة صامتة للطالب: الكتابة على Firestore مسموحة للمستخدم المسجل بس
-        window.__authReady = new Promise((resolve) => {
-            const unsub = onAuthStateChanged(auth, (u) => {
-                if (u) { unsub(); resolve(u); return; }
-                signInAnonymously(auth).then((c) => { unsub(); resolve(c.user); }).catch(() => { unsub(); resolve(null); });
-            });
-        });
-        // أي فشل في الحفظ يظهر بدل ما يختفي
-        window.fsFail = window.fsFail || function (e) {
-            console.error("Firestore write failed:", e);
-            const code = (e && (e.code || e.message)) || "unknown";
-            let msg = "تعذر الحفظ في قاعدة البيانات.";
-            if (String(code).indexOf("permission-denied") !== -1) msg = "مفيش صلاحية للحفظ. سجّل دخول الأدمن تاني وجرّب.";
-            try { alert(msg + "\n(" + code + ")"); } catch (err) {}
-        };
-
         const savedUser = JSON.parse(sessionStorage.getItem("basmagia_user") || "{}");
-        const fp = btoa(unescape(encodeURIComponent("DEV-" + navigator.userAgent.length + "-" + screen.width + "x" + screen.height))).substring(0, 16);
 
+        // شريط الإشعارات العاجل
         onSnapshot(doc(db, 'platform_settings', 'broadcast'), (docSnap) => {
             const bar = document.getElementById("live-broadcast-bar");
             const txt = document.getElementById("live-broadcast-text");
             if (docSnap.exists() && docSnap.data().active && docSnap.data().message) {
-                if (txt) txt.innerText = " " + docSnap.data().message;
+                if (txt) txt.innerText = "📢 " + docSnap.data().message;
                 bar.classList.remove("hidden");
             } else {
                 bar.classList.add("hidden");
             }
         });
 
+        // نبض المتواجدين الآن
+        const fp = btoa(unescape(encodeURIComponent("DEV-" + navigator.userAgent.length + "-" + screen.width + "x" + screen.height))).substring(0, 16);
         const pingOnline = () => {
             setDoc(doc(db, 'online_users', fp), {
                 deviceId: fp,
                 studentName: savedUser.name || "طالب",
-                deviceType: /Mobile|Android|iP(hone|od)/i.test(navigator.userAgent) ? "موبايل " : "كمبيوتر ",
-                page: "يمتحن: اللغة الإنجليزية",
+                deviceType: /Mobile|Android|iP(hone|od)/i.test(navigator.userAgent) ? "موبايل 📱" : "كمبيوتر 💻",
+                page: "يمتحن: مبادئ التسويق",
                 lastSeen: Date.now()
             }).catch(() => {});
         };
         setTimeout(pingOnline, 1500);
         setInterval(pingOnline, 45000);
 
+        // تسجيل النتيجة في لوحة الشرف
         window.submitLeaderboardScore = async function(subject, score, total) {
             try {
                 const pct = total > 0 ? Math.round((score / total) * 100) : 0;
@@ -642,35 +631,33 @@
             } catch(e) {}
         };
 
+        // إرسال رأي الطالب
         let selectedStars = 5;
         window.setRating = function(n) {
             selectedStars = n;
             const spans = document.querySelectorAll("#star-rating span");
             spans.forEach((s, idx) => { s.style.opacity = idx < n ? "1" : "0.25"; });
         };
-
         window.submitStudentFeedback = async function(subjectName, cor, tot) {
             const txtEl = document.getElementById("feedback-text");
             const msg = txtEl ? txtEl.value.trim() : "";
             if (!msg) return;
             const btn = document.getElementById("send-fb-btn");
-            btn.disabled = true;
-            btn.innerText = "جاري الإرسال...";
+            btn.disabled = true; btn.innerText = "جاري الإرسال...";
             try {
                 await setDoc(doc(db, 'student_feedbacks', "FB-" + Date.now()), {
                     timestamp: Date.now(),
                     dateStr: new Date().toLocaleDateString("ar-EG"),
                     timeStr: new Date().toLocaleTimeString("ar-EG", { hour: '2-digit', minute: '2-digit' }),
-                    studentName: savedUser.name || "طالب بالفرقة الأولى",
+                    studentName: savedUser.name || "طالب",
                     subject: subjectName,
                     score: `${cor}/${tot}`,
                     rating: selectedStars,
                     message: msg
                 });
-                document.getElementById("feedback-box").innerHTML = `<div class="text-emerald-300 font-black text-xs text-center py-2"> شكراً لك! وصلت ملاحظتك للإدارة بنجاح </div>`;
+                document.getElementById("feedback-box").innerHTML = `<div class="text-emerald-300 font-black text-xs text-center py-2">✅ شكراً لك! وصلت ملاحظتك للإدارة بنجاح ❤️</div>`;
             } catch (e) {
-                btn.disabled = false;
-                btn.innerText = " دعوه حلوه منك بقا";
+                btn.disabled = false; btn.innerText = "📩 إرسال الرأي للإدارة";
             }
         };
     </script>
