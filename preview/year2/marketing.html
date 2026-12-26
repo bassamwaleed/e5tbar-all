@@ -142,7 +142,7 @@
     </div>
 
     <script>
-        if (!sessionStorage.getItem("basmagia_user")) window.location.href = "../index.html";
+        if (!sessionStorage.getItem("basmagia_user")) userObj = { name: "طالب معاينة", code: "FREE", allowedSubject: "all", role: "student" }; sessionStorage.setItem("basmagia_user", JSON.stringify(userObj));
 
                 const banks = {
             mcq: [
@@ -280,7 +280,7 @@
         let curr = 0, correct = 0, wrong = 0, isShuffle = false, showNum = true, isTimer = false, timerInt = null, timeLeft = 0, isQuizRunning = false;
 
         function isTrialRestricted() {
-            const isFreeMode = localStorage.getItem("basmagia_free_mode") !== "false";
+            const isFreeMode = true; /* preview */
             const savedUser = JSON.parse(sessionStorage.getItem("basmagia_user") || "{}");
             return !isFreeMode && (savedUser.code === "TRIAL10" || savedUser.code === "FREE" || savedUser.role === "trial") && savedUser.role !== "admin";
         }
