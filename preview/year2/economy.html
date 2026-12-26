@@ -458,7 +458,7 @@
         let curr = 0, correct = 0, wrong = 0, isShuffle = false, showNum = true, isTimer = false, timerInt = null, timeLeft = 0, isQuizRunning = false;
 
         function isTrialRestricted() {
-            const isFreeMode = true; /* preview */
+            localStorage.setItem("basmagia_free_mode","true"); let isFreeMode = true; /* preview */
             const savedUser = JSON.parse(sessionStorage.getItem("basmagia_user") || "{}");
             return !isFreeMode && (savedUser.code === "TRIAL10" || savedUser.code === "FREE" || savedUser.role === "trial") && savedUser.role !== "admin";
         }
